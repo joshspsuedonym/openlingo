@@ -1,5 +1,7 @@
 # OpenLingo
 
+**Use it online:** https://joshspsuedonym.github.io/openlingo/
+
 Free, offline language courses for **Serbian**, **Russian**, **Mandarin Chinese** and **French**.
 
 > [!WARNING]
