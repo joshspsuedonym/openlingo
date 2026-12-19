@@ -7,6 +7,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const ctx = { window: {} };
 vm.createContext(ctx);
 for (const f of ['sr', 'sr-ext', 'ru', 'ru-ext', 'zh', 'zh-ext', 'fr']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'js/grammar.js'), 'utf8'), ctx);
+const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;
 const PUNCT = /[.,!?;:«»"“”„…()¿¡，。？！、：；—–]/g;
 let errors = 0, warns = 0;
@@ -93,6 +95,50 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   if (c.letters) c.letters.forEach(x => { if (x.length !== 5) err(`${id} letter row ${x[0]} has ${x.length} fields`); });
   if (!c.sources || !c.sources.length) err(`${id} lists no sources`);
   console.log(`${id}: ${c.units.length} units, ${nW} words, ${nS} sentences`);
+}
+
+// grammar topics, drills and verb tables
+const LATIN = /[a-zA-Zčćžšđ]/, CYR = /[Ѐ-ӿ]/;
+const noHint = t => t.replace(/\([^)]*\)/g, '');      // English hints in brackets are allowed
+for (const id of ['sr', 'ru', 'zh', 'fr']) {
+  const G = GRAMMAR?.[id], zh = id === 'zh', fr = id === 'fr', cyr = id === 'sr' || id === 'ru';
+  if (!G) { err(`${id} has no grammar`); continue; }
+  const ids = new Set();
+  let nd = 0;
+  G.topics.forEach(t => {
+    if (!/^[a-z]{1,12}$/.test(t.id) || ids.has(t.id)) err(`${id} grammar topic id ${t.id} is not unique and lowercase`);
+    ids.add(t.id);
+    if (!['A1', 'A2'].includes(t.lv)) err(`${id} ${t.id} level ${t.lv}`);
+    if (/<(?!\/?(h3|p|b|i|table|tr|td)>)/.test(t.body)) err(`${id} ${t.id} body uses an unexpected tag or an attribute`);
+    if ((t.body.match(/<(\w+)>/g) || []).length !== (t.body.match(/<\/(\w+)>/g) || []).length) err(`${id} ${t.id} body has unbalanced tags`);
+    if (t.d.length < 4) err(`${id} ${t.id} has only ${t.d.length} drills`);
+    t.d.forEach(d => {
+      nd++;
+      const [s, o, en] = d, where = `${id} ${t.id}: ${s}`;
+      if (o.length !== 3) err(`${where} needs 3 options`);
+      if (new Set(o.map(x => x.trim())).size !== o.length) err(`${where} repeats an option`);
+      if (s !== '___' && s.split('___').length !== 2) err(`${where} needs exactly one gap`);
+      if (!en || !/^[A-Za-z]/.test(en)) err(`${where} needs an English meaning`);
+      if (zh) {
+        if (d.length !== 5 || d[4].length !== o.length) err(`${where} needs pinyin for the sentence and each option`);
+        else if ((s === '___') !== (d[3] === '___')) err(`${where} sentence and pinyin gaps don't match`);
+        d[4].forEach((p, i) => { if (/[一-鿿]/.test(p)) err(`${where} option pinyin holds characters: ${p}`); if (!/[一-鿿]/.test(o[i])) err(`${where} option is not Chinese: ${o[i]}`); });
+      }
+      if (cyr) [noHint(s), ...o].forEach(x => { if (LATIN.test(x)) err(`${where} has Latin letters in "${x}"`); });
+      if (cyr && !CYR.test(noHint(s) + o[0])) err(`${where} is not Cyrillic`);
+      if (fr && [s, ...o].some(x => /’/.test(x))) err(`${where} uses a curly apostrophe`);
+      if (id === 'sr' && [s, ...o].some(x => /[ыэъёщ]/.test(x))) err(`${where} has Russian-only letters`);
+      if (id === 'ru' && [s, ...o].some(x => /[јљњћђџ]/.test(x))) err(`${where} has Serbian-only letters`);
+    });
+  });
+  (G.verbs || []).forEach(v => {
+    if (v[2].length !== 6 || v[2].some(f => !f)) err(`${id} verb ${v[0]} needs 6 present forms`);
+    if (fr) { if (!['avoir', 'être'].includes(v[3]) || !v[4]) err(`${id} verb ${v[0]} needs an auxiliary and a participle`); }
+    else if (!Array.isArray(v[3]) || v[3].length !== 3) err(`${id} verb ${v[0]} needs 3 past forms`);
+    if (cyr && [v[0], ...v[2], ...v[3]].some(f => LATIN.test(f))) err(`${id} verb ${v[0]} has Latin letters`);
+  });
+  if (!zh && (G.pron || []).length !== 6) err(`${id} grammar needs 6 pronouns`);
+  console.log(`${id} grammar: ${G.topics.length} topics, ${nd} drills, ${(G.verbs || []).length} verbs`);
 }
 console.log(`\n${errors} errors, ${warns} warnings`);
 process.exit(errors ? 1 : 0);

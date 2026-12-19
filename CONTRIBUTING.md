@@ -12,6 +12,7 @@ npm test                 # check the course data (Node 18+, no install needed)
 npm install              # only needed for the browser test
 npx playwright install chromium
 npm run e2e              # play every lesson, story and checkpoint in a real browser
+npm run modes            # play every grammar topic, verb drill and practice mode
 ```
 
 Run `npm test` before every pull request. It must report `0 errors`; please fix warnings too.
@@ -22,6 +23,7 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | `js/courses/sr.js`, `ru.js`, `zh.js` | Units 1–6, lessons 1–2 of each course |
 | `js/courses/*-ext.js` | Third lessons for units 1–6, units 7–10, and the stories |
 | `js/courses/fr.js` | The whole French course |
+| `js/grammar.js` | Grammar topics, drills and verb tables |
 | `js/app.js` | The app: exercises, grading, spaced repetition, views |
 | `css/style.css`, `css/fonts.css` | Styles and the bundled Rubik font |
 | `tests/validate.mjs` | Data checks |
@@ -53,6 +55,21 @@ In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a no
 
 **Stories**: `story: { title, lines: [[speaker, text, English]], q: [[question, [right, wrong, wrong]]] }`.
 Chinese lines are `[speaker, characters, pinyin, English]`.
+
+**Grammar** (`js/grammar.js`, `window.OL_GRAMMAR.<id>`)
+```js
+pron: ['ја', 'ти', 'он / она', 'ми', 'ви', 'они'],           // six persons, used by the verb tables
+topics: [{ id: 'acc', t: 'Accusative: the object', lv: 'A1', body: '<p>…</p>', d: [
+  ['Пијем ___.', ['воду', 'вода', 'води'], 'I drink water.'],  // sentence with one ___, right answer first, English
+  ['___', ['Ја сам гладан.', 'Ја гладан.', 'Ја је гладан.'], 'I am hungry.'],   // '___' alone: choose the correct sentence
+] }],
+verbs: [['говорити', 'to speak', [6 present forms], [past m, past f, past pl]]],
+```
+- Topic `id`s are short lowercase words and must never change (progress refers to them).
+- Every wrong option must be really wrong, not just less common. When in doubt, leave it out.
+- Chinese drills add the sentence's pinyin and each option's pinyin: `[s, opts, en, pinyin, [optPinyin]]`.
+- French verbs are `[inf, en, [6 forms], 'avoir' | 'être', participle]`. A gap may attach to the next word (`"___ami"` with `"l'"`).
+- Serbian and Russian drills must contain no Latin letters except English hints in brackets.
 
 ## Rules
 - **Never reorder or delete existing lessons.** Saved progress refers to lessons by position

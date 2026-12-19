@@ -1,0 +1,162 @@
+// Plays every grammar topic, verb drill and practice mode (writing, speaking, handwriting,
+// flashcards, conversations) in every course, and checks the target-language answer checker.
+// Run: npm run modes  (set CHROME_PATH to use a browser you already have)
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
+const SHOTS = path.join(here, 'screenshots');
+fs.mkdirSync(SHOTS, { recursive: true });
+
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
+const page = await ctx.newPage();
+const errors = [];
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+page.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) errors.push('network request: ' + r.url()); });
+await page.goto(URL);
+const shot = n => page.screenshot({ path: `${SHOTS}/${n}.png` });
+const shotted = new Set();
+const counts = {};
+
+// answers the current exercise correctly (or wrongly once, to see the feedback)
+async function step(wrong, tag) {
+  const k = await page.evaluate(() => { const s = window.__OL.sess; return s.cur ? s.cur.k : null; });
+  counts[k] = (counts[k] || 0) + 1;
+  const key = tag + '-' + k;
+  if (!shotted.has(key)) { shotted.add(key); await shot('m-' + key); }
+  if (k === 'mc') {
+    const ans = await page.evaluate(() => window.__OL.sess.cur.ans);
+    const pickI = wrong ? (ans + 1) % (await page.$$('.opt')).length : ans;
+    await page.click(`.opt[data-opt="${pickI}"]`); await page.click('#sx-check');
+  } else if (k === 'write') {
+    const a = await page.evaluate(() => window.__OL.sess.cur.answers[0].replace(/\|/g, ''));
+    await page.fill('#sx-text', wrong ? 'xyz' : a); await page.click('#sx-check');
+  } else if (k === 'speak') {
+    // Real recording needs the operating system's microphone permission, which a test browser
+    // can't grant; check that the self-check buttons work while the microphone is pending.
+    await page.click('#sp-mic');
+    await page.waitForFunction(() => /microphone|Recording|record/i.test(document.querySelector('.sp-status')?.textContent || ''), null, { timeout: 5000 });
+    if (!shotted.has(key + '2')) { shotted.add(key + '2'); await shot('m-' + key + '-after'); }
+    await page.click(wrong ? '#sx-selfbad' : '#sx-selfok');
+  } else if (k === 'draw') {
+    const b = await page.$eval('#dp', el => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
+    await page.mouse.move(b[0] + b[2] * 0.3, b[1] + b[3] * 0.3); await page.mouse.down();
+    await page.mouse.move(b[0] + b[2] * 0.6, b[1] + b[3] * 0.7, { steps: 6 }); await page.mouse.up();
+    await page.click('#sx-check');
+    if (!shotted.has(key + '2')) { shotted.add(key + '2'); await shot('m-' + key + '-reveal'); }
+    await page.click(wrong ? '#sx-selfbad' : '#sx-selfok');
+  } else if (k === 'card') {
+    await page.click('#sx-flip');
+    if (!shotted.has(key + '2')) { shotted.add(key + '2'); await shot('m-' + key + '-back'); }
+    await page.click(wrong ? '#sx-again' : '#sx-good');
+    return 'next';
+  } else throw new Error('unexpected exercise ' + k);
+  const good = await page.$('.sx-foot.good');
+  if (!wrong && !good) throw new Error(`${tag} expected correct, foot: ` + (await page.textContent('#sx-foot')).slice(0, 200));
+  if (wrong && good) throw new Error(`${tag} expected wrong`);
+  if (wrong && !shotted.has(key + 'w')) { shotted.add(key + 'w'); await shot('m-' + key + '-wrong'); }
+  await page.click('#sx-next');
+  return 'next';
+}
+async function play(tag, wrongAt = -1) {
+  for (let i = 0; i < 60; i++) {
+    if (await page.$('.end')) { const t = await page.textContent('.end h2'); await page.click('#end-close'); return t; }
+    await step(i === wrongAt, tag);
+  }
+  throw new Error(tag + ' never ended');
+}
+
+for (const cid of ['sr', 'ru', 'zh', 'fr']) {
+  await page.evaluate(() => { location.hash = 'learn'; });
+  if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
+  else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
+  await page.waitForSelector('.path');
+  // unlock unit 1's conversation as if its lessons were done
+  await page.evaluate(id => { const S = window.__OL.S(); S.c[id] ||= { les: {}, cp: {}, srs: {}, acc: {}, xp: 0 }; S.c[id].cp[0] = true; }, cid);
+
+  await page.evaluate(() => { location.hash = 'grammar'; });
+  await page.waitForSelector('.gtopic');
+  const topics = await page.$$eval('.gtopic [data-gram]', b => b.map(x => x.dataset.gram));
+  await page.click('.gtopic summary');
+  await shot(`m-${cid}-grammar`);
+  if (await page.$('.verb-table')) { await page.$eval('.verb-table', el => el.scrollIntoView()); await shot(`m-${cid}-verbs`); }
+  for (const [n, id] of topics.entries()) {
+    await page.evaluate(() => { location.hash = 'grammar'; });
+    await page.$eval(`.gtopic [data-gram="${id}"]`, b => b.click());
+    await play(`${cid}-gram`, n === 0 ? 1 : -1);
+  }
+  await page.click('[data-gram="all"]'); console.log(cid, 'mixed grammar:', await play(`${cid}-gramall`));
+  if (await page.$('[data-conj="all"]')) {
+    await page.click('[data-conj="all"]'); console.log(cid, 'verbs:', await play(`${cid}-conj`, 2));
+    await page.selectOption('#verb-sel', '2'); await page.click('[data-conj="2"]'); await play(`${cid}-conj1`);
+  }
+  await page.evaluate(() => { location.hash = 'practice'; });
+  await page.waitForSelector('.prac-grid');
+  await shot(`m-${cid}-practice`);
+  for (const kind of ['writing', 'speaking', 'draw', 'cards']) {
+    if (!await page.$(`[data-start-kind="${kind}"]`)) continue;
+    await page.click(`[data-start-kind="${kind}"]`);
+    console.log(cid, kind + ':', await play(`${cid}-${kind}`, 1));
+    await page.evaluate(() => { location.hash = 'practice'; });
+  }
+  await page.click('[data-roleplay]'); await shot(`m-${cid}-rp-sheet`);
+  await page.click('[data-start-rp="0"]'); console.log(cid, 'conversation:', await play(`${cid}-rp`, 0));
+  const audioOff = await page.$eval('[data-audio]', b => b.disabled);
+  const plan = await page.evaluate(id => { const c = window.__OL.COURSES[id], p = window.__OL.audioPlan(c);
+    const ok = p.items.every(it => { const idx = p.steps.map((s, i) => s.it === it ? [s.t, i] : null).filter(Boolean); return idx.length === 4 && idx[0][0] === 'intro'; });
+    return { items: p.items.length, steps: p.steps.length, ok }; }, cid);
+  console.log(cid, 'audio plan:', JSON.stringify(plan), audioOff ? '(no voices here, so the button is disabled)' : '');
+  if (!plan.ok || plan.items < 4) errors.push(cid + ' audio plan is wrong');
+  const st = await page.evaluate(id => window.__OL.S().c[id].gram, cid);
+  if (Object.keys(st || {}).length !== topics.length) errors.push(cid + ' grammar topics not all marked done');
+}
+
+// target-language answer checking
+const checks = await page.evaluate(() => {
+  const { checkTarget, COURSES } = window.__OL;
+  const zhItem = { pins: ['wǒ', 'shì', 'xuésheng'] };
+  const T = (id, text, ans, exp, item, wantNote, strict) => { const r = checkTarget(COURSES[id], text, ans, item, strict); return { id, text, ok: r.ok === exp && (!wantNote || !!(r.note || r.typo)), r }; };
+  return [
+    T('ru', 'Я студент', ['Я студент.'], true),
+    T('ru', 'ya student', ['Я студент.'], true, null, true),
+    T('ru', 'Мы живем в Москве', ['Мы живём в Москве.'], true),
+    T('ru', 'Я студентка', ['Я студент.'], false),
+    T('fr', 'Je suis etudiant', ['Je suis étudiant.'], true, null, true),
+    T('fr', "j'ai vingt ans", ["J'ai vingt ans."], true),
+    T('fr', 'parle', ['parles'], false, null, false, true),
+    T('fr', 'etes', ['êtes'], true, null, true, true),
+    T('ru', 'говорит', ['говорят'], false, null, false, true),
+    T('fr', 'Il est tres fatigue', ['Il est très fatigué.'], true, null, true),
+    T('sr', 'Ja sam student', ['Ја сам студент.'], true),
+    T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
+    T('sr', 'Живим у Београду', ['Живим у Београду.'], true),
+    T('sr', 'Ja sam studentkinja', ['Ја сам студент.'], false),
+    T('zh', '我是学生', ['我|是|学生。'], true, zhItem),
+    T('zh', 'wo shi xuesheng', ['我|是|学生。'], true, zhItem, true),
+    T('zh', 'wǒ shì xuésheng', ['我|是|学生。'], true, zhItem),
+    T('zh', 'wǒ shí xuésheng', ['我|是|学生。'], true, zhItem, true),
+    T('zh', 'ni shi xuesheng', ['我|是|学生。'], false, zhItem),
+    T('zh', '你是学生', ['我|是|学生。'], false, zhItem),
+  ];
+});
+const bad = checks.filter(c => !c.ok);
+console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
+
+// mobile and dark screens
+await page.setViewportSize({ width: 390, height: 844 });
+await page.evaluate(() => { location.hash = 'grammar'; }); await shot('m-mobile-grammar');
+await page.evaluate(() => { location.hash = 'practice'; }); await shot('m-mobile-practice');
+await page.click('[data-start-kind="writing"]'); await shot('m-mobile-writing');
+await page.click('#sx-quit'); await page.click('#qd-quit');
+await page.emulateMedia({ colorScheme: 'dark' });
+await page.click('[data-start-kind="cards"]'); await page.click('#sx-flip'); await shot('m-mobile-dark-card');
+await page.click('#sx-quit'); await page.click('#qd-quit');
+
+console.log('exercises played', JSON.stringify(counts));
+console.log('page errors', errors.length ? errors : 'none');
+await browser.close();
+process.exit(errors.length || bad.length ? 1 : 0);

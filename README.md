@@ -42,6 +42,23 @@ requests: the font is bundled, and progress is saved only in your browser's loca
   "My answer should be accepted" remembers your alternative translation
 - "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
 
+### More ways to learn (Practice and Grammar tabs)
+- **Grammar:** 10 topics per language (A1–A2) with explanations, tables and fill-in-the-gap drills
+  (about 250 drills in all), plus verb tables (present and past) and conjugation drills for 14–15
+  common verbs per language. Chinese has no conjugation, so it gets particles, measure words and word order instead.
+- **Audio lessons**, in the style of Pimsleur: hands-free, about 8 minutes. You hear an English phrase,
+  say it out loud in the pause, then hear the answer; phrases come back at growing intervals.
+- **Speaking:** say sentences out loud. By default you record yourself and compare with the original,
+  and nothing leaves your device. Optionally the browser's speech recognition can check you
+  (in Chrome and Edge this sends your audio to Google or Microsoft; Safari uses Apple).
+- **Conversations**, in the style of Babbel: take one part in a unit dialogue and choose what to say.
+- **Writing:** dictation and translation typed in the target language, with on-screen keys for
+  Cyrillic letters and French accents. Russian typed in Latin letters is accepted with a hint;
+  Chinese accepts characters or pinyin, with or without tone marks.
+- **Handwriting** (Serbian, Russian, Chinese): trace a word, then write it from memory, and compare.
+  It is self-checked: the app doesn't recognise handwriting or stroke order.
+- **Flashcards:** recall, flip, and rate Again / Good / Easy; ratings feed the same spaced repetition.
+
 Audio uses your system voices. On a Mac: System Settings › Accessibility › Spoken Content ›
 System voice › Manage Voices, and add Russian, Chinese (China mainland), French and Serbian or Croatian.
 
@@ -59,6 +76,7 @@ No native speaker has reviewed the content yet (see the warning at the top).
 ```sh
 npm test          # validate the course data
 npm run e2e       # play through every course in a browser (needs `npm install` first)
+npm run modes     # play every grammar topic and practice mode in a browser
 ```
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the data format and how to add lessons.
 Corrections from native speakers are especially welcome.
@@ -67,7 +85,9 @@ Corrections from native speakers are especially welcome.
 - `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`: course content
   (the `-ext` files add lessons 3, units 7–10 and stories; new lessons are appended so saved progress stays valid)
 - `js/app.js`: the app; `css/style.css`: styles; `css/fonts.css` + `fonts/`: the bundled Rubik font
-- `tests/validate.mjs`: checks course data; `tests/e2e.mjs`: browser playthrough
+- `js/grammar.js`: grammar topics, drills and verb tables for all four languages
+- `tests/validate.mjs`: checks course and grammar data; `tests/e2e.mjs`: browser playthrough;
+  `tests/modes.mjs`: grammar and practice modes
 
 ## License
 Code and course content: [MIT](LICENSE). The Rubik font is © The Rubik Project Authors,
