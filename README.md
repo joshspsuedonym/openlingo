@@ -1,0 +1,72 @@
+# OpenLingo
+
+Free, offline language courses for **Serbian**, **Russian**, **Mandarin Chinese** and **French**.
+
+> [!WARNING]
+> **This project is vibe-coded: the app and all of the course content were written with an AI model (Claude), and mistakes are likely.**
+> No native speaker or teacher has reviewed the sentences, translations, grammar tips or pronunciation notes yet.
+> Treat it as practice material, double-check anything important against a textbook or a native speaker,
+> and please [open an issue](../../issues) or a pull request when you spot an error. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Open `index.html` in any modern browser. No install, no account, no tracking and no network
+requests: the font is bundled, and progress is saved only in your browser's local storage.
+
+## What's inside
+- A learning path per language covering the CEFR A1 topics: 10 units, 30 lessons, 10 stories and
+  10 unit checkpoints. Each lesson has 3 levels. About 200 words and 170 sentences per course.
+  1. Greetings (hello, introductions, nationalities)
+  2. Family (family, friends, age and looks)
+  3. Food and drink (drinks, food, at the restaurant)
+  4. Numbers and time (numbers, days, up to 100)
+  5. Around town (places, directions, transport)
+  6. Daily life (activities, languages, work and study)
+  7. Shopping (colours, clothes, prices)
+  8. Home and routine (at home, my day, telling the time)
+  9. Weather and free time (weather, seasons, hobbies)
+  10. Past and future (past tense, plans, travel)
+- Grammar tips for every unit, in the order the syllabi below introduce it
+  (e.g. cases for Serbian and Russian, measure words and 了/过 for Chinese, passé composé for French)
+- Stories: a short dialogue per unit, revealed line by line with audio, hover hints and a
+  tap-to-translate button, followed by comprehension questions
+- Exercises: new-word cards, multiple choice, matching pairs, word-bank translation both ways,
+  "tap what you hear" listening, typed translation, pinyin choice (Chinese)
+- Hover hints on every word of a sentence, and pronunciation help
+  (pinyin, Russian transliteration, Serbian Cyrillic/Latin switch)
+- Hearts, XP, daily goal, streak, achievements, weekly chart
+- Spaced-repetition review of words and sentences (Leitner boxes), with a "weakest words" list
+- Alphabet drills (Serbian Cyrillic, Russian), tone training (Chinese), and a French sound guide
+  with spelling-pattern and "which word do you hear" drills
+- Mistakes come back at the end of a lesson; typos in longer words are forgiven;
+  "My answer should be accepted" remembers your alternative translation
+- "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
+
+Audio uses your system voices. On a Mac: System Settings › Accessibility › Spoken Content ›
+System voice › Manage Voices, and add Russian, Chinese (China mainland), French and Serbian or Croatian.
+
+## Sources
+The scope and order follow published syllabi; links are also in the app under Settings.
+- All courses: Council of Europe CEFR A1 descriptors; research on spaced retrieval practice
+- Serbian: University of Belgrade A1 description; Danilović, *Korak po korak*
+- Russian: TORFL (ТРКИ) A1, St Petersburg State University; Klett, *Поехали! A1*
+- Chinese: HSK 3.0 band 1 vocabulary; *Integrated Chinese* Level 1
+- French: DELF A1 (France Éducation International); French pronunciation guides
+
+No native speaker has reviewed the content yet (see the warning at the top).
+
+## Development
+```sh
+npm test          # validate the course data
+npm run e2e       # play through every course in a browser (needs `npm install` first)
+```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the data format and how to add lessons.
+Corrections from native speakers are especially welcome.
+
+## Files
+- `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`: course content
+  (the `-ext` files add lessons 3, units 7–10 and stories; new lessons are appended so saved progress stays valid)
+- `js/app.js`: the app; `css/style.css`: styles; `css/fonts.css` + `fonts/`: the bundled Rubik font
+- `tests/validate.mjs`: checks course data; `tests/e2e.mjs`: browser playthrough
+
+## License
+Code and course content: [MIT](LICENSE). The Rubik font is © The Rubik Project Authors,
+under the [SIL Open Font License 1.1](fonts/OFL.txt).

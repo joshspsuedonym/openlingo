@@ -1,0 +1,98 @@
+// Checks the course data for structural mistakes. Run: node tests/validate.mjs
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ctx = { window: {} };
+vm.createContext(ctx);
+for (const f of ['sr', 'sr-ext', 'ru', 'ru-ext', 'zh', 'zh-ext', 'fr']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+const COURSES = ctx.window.OL_COURSES;
+const PUNCT = /[.,!?;:«»"“”„…()¿¡，。？！、：；—–]/g;
+let errors = 0, warns = 0;
+const err = m => { errors++; console.log('ERROR', m); };
+const warn = m => { warns++; console.log('warn ', m); };
+const TONE = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g;
+
+for (const id of ['sr', 'ru', 'zh', 'fr']) {
+  const c = COURSES[id], zh = id === 'zh', fr = id === 'fr';
+  const words = new Map(), gl = c.gloss;
+  const enOf = new Map();
+  let nW = 0, nS = 0;
+  const allWords = c.units.flatMap(U => U.lessons.flatMap(L => L.words));
+  const wordKeys = new Set(allWords.map(w => w[0].toLowerCase()));
+  c.units.forEach((U, u) => {
+    if (!U.tips || !U.title || !U.desc) err(`${id} unit ${u} missing title/desc/tips`);
+    if (U.lessons.length !== 3) err(`${id} unit ${u} has ${U.lessons.length} lessons`);
+    if ((U.tips.match(/<h3>/g) || []).length < 2) warn(`${id} unit ${u} tips look thin`);
+    if (/<(?!\/?(h3|p|b|i|table|tr|td)>)/.test(U.tips)) err(`${id} unit ${u} tips use an unexpected tag or an attribute`);
+    const st = U.story;
+    if (!st) err(`${id} unit ${u} has no story`);
+    else {
+      if (st.lines.length < 4) err(`${id} story ${u} is too short`);
+      st.lines.forEach(x => {
+        if (x.length !== (zh ? 4 : 3)) err(`${id} story ${u} line has ${x.length} fields: ${x[1]}`);
+        if (zh && /[一-鿿]/.test(x[2])) err(`${id} story ${u} pinyin field holds characters: ${x[2]}`);
+        if (!fr && !zh && !/[Ѐ-ӿ]/.test(x[1])) err(`${id} story ${u} line not Cyrillic: ${x[1]}`);
+        if (!/[.!?…]$/.test(x[x.length - 1])) err(`${id} story ${u} English should end with punctuation: ${x[x.length - 1]}`);
+      });
+      if (!st.q || st.q.length < 2) err(`${id} story ${u} needs at least 2 questions`);
+      (st.q || []).forEach(([q, o]) => { if (o.length !== 3 || new Set(o).size !== 3) err(`${id} story ${u} question options: ${q}`); });
+    }
+    U.lessons.forEach((L, l) => {
+      if (L.words.length < 5) err(`${id} ${u}.${l} has only ${L.words.length} words (match needs 5)`);
+      if (L.sents.length < 4) err(`${id} ${u}.${l} has only ${L.sents.length} sentences`);
+      L.words.forEach(w => {
+        nW++;
+        if (words.has(w[0])) err(`${id} duplicate word ${w[0]}`);
+        words.set(w[0], w);
+        const e = zh ? w[2] : w[1];
+        if (enOf.has(e)) warn(`${id} two words share the meaning "${e}": ${enOf.get(e)} / ${w[0]}`);
+        enOf.set(e, w[0]);
+        if (zh) {
+          if (/[一-鿿]/.test(w[1]) || !w[2]) err(`${id} word ${w[0]} bad shape`);
+          const syl = [...w[0]].filter(ch => /[一-鿿]/.test(ch)).length;
+          const marks = (w[1].match(TONE) || []).length;
+          if (marks > syl) err(`${id} ${w[0]} has more tone marks than syllables`);
+        } else if (fr) { if (/[Ѐ-ӿ]/.test(w[0]) || /’/.test(w[0])) err(`${id} word ${w[0]} has a bad character`); }
+        else if (!/[Ѐ-ӿ]/.test(w[0])) err(`${id} word ${w[0]} not Cyrillic`);
+      });
+      L.sents.forEach(s => {
+        nS++;
+        if (zh) {
+          const t = s[0].split('|'), r = s[1].split('|');
+          if (t.length !== r.length) err(`${id} pinyin count mismatch: ${s[0]} / ${s[1]}`);
+          t.forEach((tok, i) => {
+            const k = tok.replace(PUNCT, '');
+            const hanzi = [...k].filter(ch => /[一-鿿]/.test(ch)).length;
+            const marks = (r[i] || '').match(TONE)?.length || 0;
+            if (marks > hanzi) err(`${id} ${k} (${r[i]}) more tone marks than characters`);
+            if (!gl[k] && !wordKeys.has(k)) warn(`${id} no hint for ${k}`);
+          });
+        } else {
+          if (fr && /’/.test(s[0])) err(`${id} curly apostrophe in ${s[0]}`);
+          s[0].replace(PUNCT, ' ').split(/\s+/).filter(Boolean).forEach(tok => {
+            const k = tok.toLowerCase();
+            if (!gl[k] && !wordKeys.has(k)) warn(`${id} no hint for "${tok}" in "${s[0]}"`);
+          });
+        }
+        const en = zh ? s[2] : s[1];
+        if (!/^[A-Z]/.test(en)) err(`${id} English should start with a capital: ${en}`);
+        if (!/[.!?]$/.test(en)) err(`${id} English should end with punctuation: ${en}`);
+        const alts = s.slice(zh ? 3 : 2);
+        const seen = new Set();
+        [en, ...alts.filter(a => a[0] !== '=')].forEach(a => { const k = a.toLowerCase(); if (seen.has(k)) warn(`${id} duplicate alt ${a}`); seen.add(k); });
+        alts.filter(a => a[0] === '=').forEach(a => {
+          const base = (zh ? s[0].split('|') : s[0].replace(PUNCT, ' ').split(/\s+/)).map(x => x.replace(PUNCT, '').toLowerCase()).filter(Boolean).sort().join(' ');
+          const alt = (zh ? a.slice(1).split('|') : a.slice(1).replace(PUNCT, ' ').split(/\s+/)).map(x => x.replace(PUNCT, '').toLowerCase()).filter(Boolean).sort().join(' ');
+          if (base !== alt) err(`${id} alternative word order uses different words: ${a}`);
+        });
+      });
+    });
+  });
+  if (c.letters) c.letters.forEach(x => { if (x.length !== 5) err(`${id} letter row ${x[0]} has ${x.length} fields`); });
+  if (!c.sources || !c.sources.length) err(`${id} lists no sources`);
+  console.log(`${id}: ${c.units.length} units, ${nW} words, ${nS} sentences`);
+}
+console.log(`\n${errors} errors, ${warns} warnings`);
+process.exit(errors ? 1 : 0);

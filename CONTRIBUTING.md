@@ -1,0 +1,66 @@
+# Contributing to OpenLingo
+
+Thanks for helping. The most valuable contributions are **corrections from native speakers**:
+an unnatural sentence, a wrong translation, a missing accepted answer or a mistake in a grammar tip.
+Small pull requests are welcome, and so are issues that just quote the line and say what's wrong.
+
+## Running it
+No build step. Open `index.html` in a browser.
+
+```sh
+npm test                 # check the course data (Node 18+, no install needed)
+npm install              # only needed for the browser test
+npx playwright install chromium
+npm run e2e              # play every lesson, story and checkpoint in a real browser
+```
+
+Run `npm test` before every pull request. It must report `0 errors`; please fix warnings too.
+
+## Where things are
+| Path | What |
+| --- | --- |
+| `js/courses/sr.js`, `ru.js`, `zh.js` | Units 1–6, lessons 1–2 of each course |
+| `js/courses/*-ext.js` | Third lessons for units 1–6, units 7–10, and the stories |
+| `js/courses/fr.js` | The whole French course |
+| `js/app.js` | The app: exercises, grading, spaced repetition, views |
+| `css/style.css`, `css/fonts.css` | Styles and the bundled Rubik font |
+| `tests/validate.mjs` | Data checks |
+| `tests/e2e.mjs` | Browser playthrough |
+
+## Course data formats
+Each course file adds to `window.OL_COURSES.<id>`.
+
+**Words**
+```js
+['кафа', 'coffee']                                  // Serbian, Russian, French: [target, English, ...more accepted English]
+['咖啡', 'kāfēi', 'coffee']                          // Chinese: [characters, pinyin, English, ...]
+```
+In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a note and is not required when typing.
+
+**Sentences**
+```js
+['Ја пијем воду.', 'I drink water.', 'I am drinking water.', '=Воду пијем.']
+['我|喝|水。', 'wǒ|hē|shuǐ', 'I drink water.', 'I am drinking water.']
+```
+- After the English, list **every natural English translation** a learner might give. Missing ones are the most common bug.
+- `=` marks another correct word order in the target language. It must use exactly the same words.
+- Chinese splits words with `|`, and the pinyin must have the same number of `|` parts.
+- Serbian is written in Cyrillic; the Latin version is generated automatically.
+- French uses straight apostrophes (`'`) and a space before `? ! :` as in French typography.
+
+**Hover hints**: every word in a sentence needs a hint, either as a lesson word or in the course's `gloss` map
+(`'воду': 'water (object form)'`). The validator lists any that are missing.
+
+**Stories**: `story: { title, lines: [[speaker, text, English]], q: [[question, [right, wrong, wrong]]] }`.
+Chinese lines are `[speaker, characters, pinyin, English]`.
+
+## Rules
+- **Never reorder or delete existing lessons.** Saved progress refers to lessons by position
+  (`unit.lesson`) and to words by their text. Add new lessons at the end of a unit, and new units at the end of a course.
+- Keep sentences short and built from words the learner has already met in that unit or earlier.
+- Write original sentences. Don't copy exercises from textbooks or other apps.
+- Grammar tips are small HTML snippets: only `<h3> <p> <b> <i> <table> <tr> <td>`.
+
+## Adding a language
+Copy `js/courses/fr.js` as a template, add the script tag in `index.html`, add the course id to
+`ORDER` in `js/app.js` (and a flag in `FLAG`), and add the id to the list in `tests/validate.mjs`.
