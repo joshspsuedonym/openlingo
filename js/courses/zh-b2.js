@@ -359,7 +359,7 @@ C.units.push(
       ['有人|在|楼下|偷了|我|的|自行车。', 'yǒu rén|zài|lóuxià|tōule|wǒ|de|zìxíngchē', 'Someone stole my bike downstairs.', 'Somebody stole my bike outside the building.', 'Someone stole my bicycle downstairs.'],
       ['两天|以后|警察|逮捕了|小偷。', 'liǎng tiān|yǐhòu|jǐngchá|dàibǔle|xiǎotōu', 'Two days later the police arrested the thief.', 'The police arrested the thief two days later.'],
       ['我|马上|报警|了。', 'wǒ|mǎshàng|bàojǐng|le', 'I called the police right away.', 'I immediately called the police.', 'I reported it to the police straight away.'],
-      ['他|被|判了|五年|监狱。', 'tā|bèi|pànle|wǔ nián|jiānyù', 'He was sentenced to five years in prison.', 'He got five years in prison.'],
+      ['他|被|判|入狱|五年。', 'tā|bèi|pàn|rùyù|wǔ nián', 'He was sentenced to five years in prison.', 'He got five years in prison.'],
       ['城市|里|的|犯罪|减少|了。', 'chéngshì|li|de|fànzuì|jiǎnshǎo|le', 'Crime in the city has gone down.', 'Crime in the city has decreased.', 'Crime in the city has fallen.'],
       ['早知道|这样，|我|就|不|把|自行车|放|在|外面|了。', 'zǎo zhīdào|zhèyàng|wǒ|jiù|bù|bǎ|zìxíngchē|fàng|zài|wàimiàn|le', 'If I had known, I would not have left my bike outside.', 'Had I known, I would not have left the bike outside.', 'If I had known this, I would not have left my bike outside.'],
     ]),
@@ -545,7 +545,7 @@ C.units.push(
       ['语言|是|身份|的|重要|部分。', 'yǔyán|shì|shēnfen|de|zhòngyào|bùfen', 'Language is an important part of identity.'],
       ['我们|应该|保护|文化遗产。', 'wǒmen|yīnggāi|bǎohù|wénhuà yíchǎn', 'We should protect cultural heritage.', 'We should protect our cultural heritage.'],
       ['中国|有|五十六|个|民族。', 'Zhōngguó|yǒu|wǔshíliù|ge|mínzú', 'China has fifty-six ethnic groups.', 'There are fifty-six ethnic groups in China.'],
-      ['他|说起|家乡|很|骄傲。', 'tā|shuōqǐ|jiāxiāng|hěn|jiāo\'ào', 'He talks about his hometown with pride.', 'He is very proud when he talks about his hometown.'],
+      ['他|一|说起|家乡|就|很|骄傲。', 'tā|yì|shuōqǐ|jiāxiāng|jiù|hěn|jiāo\'ào', 'Whenever he talks about his hometown, he is very proud.', 'He talks about his hometown with pride.', 'He is very proud when he talks about his hometown.'],
     ]),
   ], { title: '爷爷的故事', lines: [
     ['小乐', '爷爷，我们家是从哪儿来的？', 'Yéye, wǒmen jiā shì cóng nǎr lái de?', 'Grandpa, where does our family come from?'],
@@ -622,6 +622,7 @@ C.units.push(
 );
 
 Object.assign(C.gloss, {
+  '判': 'to sentence (in court)', '入狱': 'to go to prison',
   "管理": "to manage / management",
   "方面": "aspect / area — 在……方面 = in the area of",
   "两个": "two (of something)",

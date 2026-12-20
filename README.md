@@ -9,6 +9,7 @@ Free, offline language courses for **Serbian**, **Russian**, **Mandarin Chinese*
 > [!WARNING]
 > **This project is vibe-coded: the app and all of the course content were written with an AI model (Claude), and mistakes are likely.**
 > No native speaker or teacher has reviewed the sentences, translations, grammar tips or pronunciation notes yet.
+> (The AI did one proofreading pass over all four courses, which caught a few unnatural sentences, but that is no substitute for a native speaker.)
 > Treat it as practice material, double-check anything important against a textbook or a native speaker,
 > and please [open an issue](../../issues) or a pull request when you spot an error. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -57,6 +58,9 @@ requests: the font is bundled, and progress is saved only in your browser's loca
 - "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
 
 ### More ways to learn (Practice and Grammar tabs)
+- **Reading:** 6 longer texts per language (letters, articles and opinion pieces, A2 to B2), 12–14 sentences each,
+  with hover hints (Serbian, Russian, French), pinyin (Chinese), an English toggle per sentence, read-aloud and comprehension questions.
+  Each text opens once you pass the matching unit's checkpoint.
 - **Grammar:** 21 topics per language (A1–B2) with explanations, tables and fill-in-the-gap drills
   (about 470 drills in all), plus verb tables (present and past) and conjugation drills for 14–15
   common verbs per language. Chinese has no conjugation, so it gets particles, measure words and word order instead.
@@ -84,7 +88,7 @@ The scope and order follow published syllabi; links are also in the app under Se
 - Chinese: HSK 3.0 band 1 vocabulary; *Integrated Chinese* Level 1
 - French: DELF A1 (France Éducation International); French pronunciation guides
 
-No native speaker has reviewed the content yet (see the warning at the top).
+No native speaker has reviewed the content yet (see the warning at the top). An AI proofreading pass found and fixed a handful of unnatural sentences in December 2026.
 
 ## Development
 ```sh
@@ -96,7 +100,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the data format and how to add lesson
 Corrections from native speakers are especially welcome.
 
 ## Files
-- `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`: course content
+- `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`, then `*-a2.js`, `*-b1.js`, `*-b2.js` and the reading texts in `*-read.js`: course content
   (the `-ext` files add lessons 3, units 7–10 and stories; new lessons are appended so saved progress stays valid)
 - `js/app.js`: the app; `css/style.css`: styles; `css/fonts.css` + `fonts/`: the bundled Rubik font
 - `js/grammar.js`: grammar topics, drills and verb tables for all four languages

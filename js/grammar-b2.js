@@ -21,7 +21,7 @@ G.sr.topics.push(
       ['Лопов је ___ после два дана.', ['ухапшен', 'ухапшена', 'ухапшено'], 'The thief was arrested two days later.'],
       ['Пут је ___ због снега.', ['затворен', 'затворена', 'затворени'], 'The road is closed because of the snow.'],
       ['Вакцина је ___ за мање од годину дана.', ['развијена', 'развијен', 'развијено'], 'The vaccine was developed in less than a year.'],
-      ['Сви билети су ___.', ['продати', 'продат', 'продата'], 'All the tickets have been sold.'],
+      ['Све карте су ___.', ['продате', 'продат', 'продато'], 'All the tickets have been sold.'],
       ['Писмо је ___ на ћирилици.', ['написано', 'написан', 'написана'], 'The letter is written in Cyrillic.'],
     ] },
   { id: 'although', t: 'Although and despite: иако, упркос', lv: 'B2',

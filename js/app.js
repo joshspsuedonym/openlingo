@@ -152,6 +152,7 @@ function sanitize(o) {
       les: own(c.les, (k, v) => /^\d{1,2}\.\d{1,2}$/.test(k) ? int(v, undefined, 0, 3) : undefined),
       cp: own(c.cp, (k, v) => /^\d{1,2}$/.test(k) && v === true ? true : undefined),
       story: own(c.story, (k, v) => /^\d{1,2}$/.test(k) && v === true ? true : undefined),
+      read: own(c.read, (k, v) => /^\d{1,2}$/.test(k) && v === true ? true : undefined),
       gram: own(c.gram, (k, v) => /^[a-z]{1,12}$/.test(k) && v === true ? true : undefined),
       srs: own(c.srs, (k, v) => /^[ws]:/.test(k) && k.length < 200 ? (r => ({ b: int(r.b, 0, 0, 6), due: num(r.due, 0), n: int(r.n, 0), w: int(r.w, 0) }))(obj(v)) : undefined),
       acc: own(c.acc, (k, v) => /^s:[\d.]+$/.test(k) && Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => x.slice(0, 300)).slice(0, 20) : undefined),
@@ -486,13 +487,24 @@ function buildStory(c, u) {
   });
   return [{ k: 'story', title: show(st.title, c), lines, shown: 1, speak: lines[0].t }, ...qs];
 }
-function storyLines(c, lines, n) {
+function buildReading(c, i) {
+  const rd = c.readings[i], zh = c.id === 'zh';
+  const lines = rd.lines.map(x => zh ? { who: '', t: x[0], r: x[1], e: x[2] } : { who: '', t: x[0], r: null, e: x[1] });
+  const again = `<details class="st-again"><summary>Read the text again</summary>${storyLines(c, lines, lines.length, true)}</details>`;
+  const qs = rd.q.map(([q, o]) => {
+    const opts = shuffle(o);
+    return { k: 'mc', title: q, prompt: again, opts: opts.map(x => ({ html: esc(x) })), ans: opts.indexOf(o[0]), sol: esc(o[0]) };
+  });
+  return [{ k: 'story', read: true, title: show(rd.title, c), lines, shown: lines.length }, ...qs];
+}
+const readWords = (c, rd) => rd.lines.reduce((n, x) => n + (c.id === 'zh' ? [...x[0]].filter(ch => /[\u4e00-\u9fff]/.test(ch)).length : x[0].split(/\s+/).length), 0);
+function storyLines(c, lines, n, read) {
   const names = [...new Set(lines.map(x => x.who))];
-  return `<div class="story">${lines.slice(0, n).map((x, i) => {
+  return `<div class="story${read ? ' reading' : ''}" lang="${c.id}">${lines.slice(0, n).map((x, i) => {
     const r = roman(x.t, x.r, c);
     return `<div class="st-line ${names.indexOf(x.who) % 2 ? 'b' : 'a'} ${i === n - 1 ? 'last' : ''}">
       <button class="say small" data-say="${esc(x.t)}" aria-label="Play this line">${I.speaker}</button>
-      <div class="st-body"><b class="st-who">${esc(x.who)}</b><p class="tgt-line">${hinted({ t: x.t }, c)}</p>${r ? `<small class="rom">${esc(r)}</small>` : ''}<p class="st-en">${esc(x.e)}</p></div>
+      <div class="st-body">${x.who ? `<b class="st-who">${esc(x.who)}</b>` : ''}<p class="tgt-line">${hinted({ t: x.t }, c)}</p>${r ? `<small class="rom">${esc(r)}</small>` : ''}<p class="st-en">${esc(x.e)}</p></div>
       <button class="st-tr" data-line aria-pressed="false" aria-label="Show the English translation">EN</button></div>`;
   }).join('')}</div>`;
 }
@@ -968,6 +980,7 @@ function startSession(kind, o = {}) {
   else if (kind === 'practice') { list = buildPractice(c); if (!list) { toast('Finish a lesson first, then practice what you learned.'); return; } }
   else if (kind === 'letters') list = buildLetters(c);
   else if (kind === 'story') list = buildStory(c, o.u);
+  else if (kind === 'reading') list = buildReading(c, o.i);
   else if (kind === 'grammar') list = buildGrammar(c, o.id);
   else if (kind === 'conj') list = buildConj(c, o.v);
   else if (kind === 'writing') list = buildWriting(c);
@@ -1019,7 +1032,7 @@ function drawSession() {
   if (e.k === 'draw') setupDraw(e);
 }
 function renderBody(e, c) {
-  if (e.k === 'story') return `<p class="muted st-help">${c.id === 'zh' ? 'Listen and read along with the pinyin. Tap EN for a translation.' : 'Listen and read. Hover a word for its meaning; tap EN for a translation.'}</p>${storyLines(c, e.lines, e.shown)}`;
+  if (e.k === 'story') return `<p class="muted st-help">${e.read ? `Read the whole text, then answer the questions. ${c.id === 'zh' ? 'The pinyin is under each sentence.' : 'Hover a word for its meaning.'} Tap a speaker to hear a sentence, or EN for its translation.` : c.id === 'zh' ? 'Listen and read along with the pinyin. Tap EN for a translation.' : 'Listen and read. Hover a word for its meaning; tap EN for a translation.'}</p>${storyLines(c, e.lines, e.shown, e.read)}`;
   if (e.k === 'mc') {
     return `${e.prompt || ''}${e.speak && !e.prompt.includes('data-say') && e.prompt ? `<div class="say-row"><button class="say" data-say="${esc(e.speak)}" aria-label="Play audio">${I.speaker}</button></div>` : ''}
       <div class="opts ${e.grid ? 'grid' : ''}">${e.opts.map((o, i) => `<button class="opt ${e.sel === i ? 'sel' : ''}" data-opt="${i}"><kbd>${i + 1}</kbd><span>${o.html}</span></button>`).join('')}</div>`;
@@ -1092,7 +1105,7 @@ function drawFoot(res) {
       f.innerHTML = '<div class="foot-in"><span class="muted">Compare with the model</span><span class="foot-pair"><button class="btn ghost" id="sx-selfbad">Not yet</button><button class="btn primary" id="sx-selfok">Looks right</button></span></div>';
       setTimeout(() => $('#sx-selfok')?.focus(), 30); return;
     }
-    if (e.k === 'story') { f.innerHTML = `<div class="foot-in"><span class="muted">Line ${e.shown} of ${e.lines.length}</span><button class="btn primary" id="sx-story">${e.shown < e.lines.length ? 'Continue' : 'Answer questions'}</button></div>`; setTimeout(() => $('#sx-story')?.focus(), 30); return; }
+    if (e.k === 'story') { f.innerHTML = `<div class="foot-in"><span class="muted">${e.read ? `${e.lines.length} sentences` : `Line ${e.shown} of ${e.lines.length}`}</span><button class="btn primary" id="sx-story">${e.shown < e.lines.length ? 'Continue' : 'Answer questions'}</button></div>`; setTimeout(() => $('#sx-story')?.focus(), 30); return; }
     const skipListen = e.k === 'bank' && e.mode === 'listen' ? '<button class="btn ghost" id="sx-nolisten">Can’t listen now</button>' : '<button class="btn ghost" id="sx-skip">Skip</button>';
     f.innerHTML = `<div class="foot-in">${skipListen}<button class="btn primary" id="sx-check" ${hasAnswer(e) ? '' : 'disabled'}>Check</button></div>`;
     return;
@@ -1200,7 +1213,7 @@ function failSession(text, heartsOut) {
 const EXTRA = {
   grammar: [10, 'Grammar practice complete!'], conj: [10, 'Verb practice complete!'], writing: [10, 'Writing practice complete!'],
   speaking: [10, 'Speaking practice complete!'], draw: [10, 'Handwriting practice complete!'], cards: [10, 'Flashcards complete!'],
-  roleplay: [15, 'Conversation complete!'], audio: [15, 'Audio lesson complete!'],
+  roleplay: [15, 'Conversation complete!'], audio: [15, 'Audio lesson complete!'], reading: [15, 'Reading complete!'],
 };
 function finish() {
   const s = sess, c = s.c, cs = CS(c.id), newAch = [];
@@ -1227,6 +1240,7 @@ function finish() {
   else if (EXTRA[s.kind]) {
     [xp, headline] = EXTRA[s.kind];
     if (s.kind === 'grammar' && s.o.id !== 'all') (cs.gram ||= {})[s.o.id] = true;
+    if (s.kind === 'reading') (cs.read ||= {})[s.o.i] = true;
     if (hearts() < MAXH) { S.hearts++; if (S.hearts >= MAXH) S.heartAt = Date.now(); }
   }
   S.xp += xp; cs.xp += xp; S.days[dayKey()] = (S.days[dayKey()] || 0) + xp;
@@ -1580,6 +1594,7 @@ function viewPractice() {
     </div>
     <h2 class="sec-h">Reading and writing</h2>
     <div class="prac-grid">
+      ${(c.readings || []).length ? card('data-reading', 'book', 'Reading', `${c.readings.length} longer texts with questions, A2 to B2`) : ''}
       ${card('data-start-kind="writing"', 'pen', 'Writing', `${canListen(c) ? 'Dictation and translation' : 'Translation'}, typed in ${esc(c.name)}`)}
       ${c.id !== 'fr' ? card('data-start-kind="draw"', 'brush', 'Handwriting', c.id === 'zh' ? 'Trace characters, then write them from memory' : 'Write Cyrillic words by hand') : ''}
       ${card('data-go-grammar', 'grammar', 'Grammar', 'Explanations, tables and drills')}
@@ -1612,6 +1627,14 @@ function openRoleplay() {
     return `<button class="rp-row" data-start-rp="${u}" ${open ? '' : 'disabled'}><b>${esc(show(U.story.title, c))}</b><span>Unit ${u + 1} · ${esc(U.title)}${open ? '' : ' · finish the unit’s lessons to unlock'}</span></button>`;
   }).join('');
   sheet(`<h3>Conversations</h3><p class="muted">Take one part in a unit dialogue: listen to the other person, then choose what you say.</p><div class="rp-list">${rows}</div><div class="end-btns"><button class="btn ghost" data-close>Close</button></div>`);
+}
+function openReading() {
+  const c = C(), cs = CS(c.id);
+  const rows = c.readings.map((rd, i) => {
+    const open = !!cs.cp[rd.u];
+    return `<button class="rp-row" data-start-read="${i}" ${open ? '' : 'disabled'}><b lang="${c.id}">${esc(show(rd.title, c))}${cs.read?.[i] ? ` <span class="g-done" aria-label="Read">${I.check}</span>` : ''}</b><span>${rd.lv} · ${esc(rd.en)} · about ${readWords(c, rd)} ${c.id === 'zh' ? 'characters' : 'words'}${open ? '' : ` · opens after the unit ${rd.u + 1} checkpoint`}</span></button>`;
+  }).join('');
+  sheet(`<h3>Reading</h3><p class="muted">Longer texts at your level. Read the whole text, then answer questions about it. Each one opens when you pass the checkpoint of the unit it builds on.</p><div class="rp-list">${rows}</div><div class="end-btns"><button class="btn ghost" data-close>Close</button></div>`);
 }
 function bars(n) { return `<span class="bars" aria-label="Strength ${n} of 4">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`; }
 function wordRow(c, w, open) {
@@ -1768,6 +1791,8 @@ document.addEventListener('click', ev => {
   if (d.startKind) return startSession(d.startKind);
   if (d.audio !== undefined) return startAudio();
   if (d.roleplay !== undefined) return openRoleplay();
+  if (d.reading !== undefined) return openReading();
+  if (d.startRead !== undefined) return startSession('reading', { i: +d.startRead });
   if (d.startRp !== undefined) return startSession('roleplay', { u: +d.startRp });
   if (d.goGrammar !== undefined) { location.hash = 'grammar'; return; }
   if (d.gram) return startSession('grammar', { id: d.gram });

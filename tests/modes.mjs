@@ -1,5 +1,5 @@
 // Plays every grammar topic, verb drill and practice mode (writing, speaking, handwriting,
-// flashcards, conversations) in every course, and checks the target-language answer checker.
+// flashcards, conversations, reading) in every course, and checks the target-language answer checker.
 // Run: npm run modes  (set CHROME_PATH to use a browser you already have)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -49,6 +49,10 @@ async function step(wrong, tag) {
     await page.click('#sx-check');
     if (!shotted.has(key + '2')) { shotted.add(key + '2'); await shot('m-' + key + '-reveal'); }
     await page.click(wrong ? '#sx-selfbad' : '#sx-selfok');
+  } else if (k === 'story') {
+    if (!shotted.has(key + 'en')) { shotted.add(key + 'en'); await page.click('.st-line .st-tr'); await shot('m-' + key + '-en'); }
+    await page.click('#sx-story');
+    return 'next';
   } else if (k === 'card') {
     await page.click('#sx-flip');
     if (!shotted.has(key + '2')) { shotted.add(key + '2'); await shot('m-' + key + '-back'); }
@@ -111,6 +115,22 @@ for (const cid of ['sr', 'ru', 'zh', 'fr']) {
     return { items: p.items.length, steps: p.steps.length, ok }; }, cid);
   console.log(cid, 'audio plan:', JSON.stringify(plan), audioOff ? '(no voices here, so the button is disabled)' : '');
   if (!plan.ok || plan.items < 4) errors.push(cid + ' audio plan is wrong');
+  // reading texts: locked until their unit's checkpoint, then playable
+  await page.evaluate(() => { location.hash = 'practice'; });
+  await page.click('[data-reading]'); await shot(`m-${cid}-read-sheet`);
+  const nRead = await page.$$eval('[data-start-read]', b => b.length);
+  if (!await page.$('[data-start-read]:disabled')) errors.push(cid + ' readings should start locked');
+  await page.evaluate(id => { const S = window.__OL.S(); for (let u = 0; u < 40; u++) S.c[id].cp[u] = true; }, cid);
+  for (let i = 0; i < nRead; i++) {
+    await page.evaluate(() => { location.hash = 'learn'; }); await page.evaluate(() => { location.hash = 'practice'; });
+    await page.click('[data-reading]');
+    await page.click(`[data-start-read="${i}"]`);
+    const r = await play(`${cid}-read`, i === 0 ? 2 : -1);
+    if (i === 0) console.log(cid, 'reading:', r);
+  }
+  const nDone = await page.evaluate(id => Object.keys(window.__OL.S().c[id].read || {}).length, cid);
+  console.log(cid, `readings: ${nDone} of ${nRead} done`);
+  if (nDone !== nRead || nRead < 4) errors.push(cid + ' readings not all marked done');
   const st = await page.evaluate(id => window.__OL.S().c[id].gram, cid);
   if (Object.keys(st || {}).length !== topics.length) errors.push(cid + ' grammar topics not all marked done');
 }

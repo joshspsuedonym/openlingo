@@ -599,7 +599,7 @@ C.units.push(
     L('Finding agreement', [
       ['компромисс', 'compromise'],
       ['договориться', 'to agree (on)', 'to agree', 'to agree on', 'to arrange'],
-      ['предложение', 'suggestion (proposal); sentence', 'suggestion', 'proposal', 'offer', 'sentence'],
+      ['предложение', 'suggestion (proposal)', 'suggestion', 'proposal', 'offer', 'sentence'],
       ['уступка', 'concession'],
       ['общий', 'common (shared)', 'common', 'shared', 'joint', 'general'],
       ['наконец', 'finally (at last)', 'finally', 'at last'],

@@ -26,6 +26,7 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | `js/courses/*-a2.js` | Units 11–20 (A2) of each course, with stories and hints |
 | `js/courses/*-b1.js` | Units 21–30 (B1) of each course, with stories and hints |
 | `js/courses/*-b2.js` | Units 31–40 (B2) of each course, with longer stories and hints |
+| `js/courses/*-read.js` | Reading texts (6 per course, A2–B2) and their extra hover hints |
 | `js/grammar.js` | Grammar topics (A1 and some A2), drills and verb tables |
 | `js/grammar-ext.js` | More A2 and B1 grammar topics with drills |
 | `js/grammar-b2.js` | B2 grammar topics with drills |
@@ -60,6 +61,10 @@ In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a no
 
 **Stories**: `story: { title, lines: [[speaker, text, English]], q: [[question, [right, wrong, wrong]]] }`.
 Chinese lines are `[speaker, characters, pinyin, English]`.
+
+**Readings**: `C.readings.push({ title, en, lv, u, lines: [[text, English]], q: [[question, [right, wrong, wrong]]] })`.
+`u` is the 0-based unit whose checkpoint unlocks the text; keep the list in order and never reorder it (progress is stored by position).
+Chinese lines are `[characters, pinyin, English]`.
 
 **Grammar** (`js/grammar.js`, `window.OL_GRAMMAR.<id>`)
 ```js

@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'fr', 'fr-a2', 'fr-b1', 'fr-b2']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-read', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-read', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-read', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-read']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
 for (const f of ['grammar', 'grammar-ext', 'grammar-b2']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
 const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;
@@ -92,6 +92,28 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
       });
     });
   });
+  // reading texts (Practice → Reading)
+  const R = c.readings || [];
+  if (R.length < 4) err(`${id} has only ${R.length} reading texts`);
+  let rTok = 0, rHint = 0;
+  R.forEach((rd, i) => {
+    if (!rd.title || !rd.en || !['A1', 'A2', 'B1', 'B2'].includes(rd.lv)) err(`${id} reading ${i} needs title, en and a level`);
+    if (!Number.isInteger(rd.u) || rd.u < 0 || rd.u >= c.units.length) err(`${id} reading ${i} opens after a unit that does not exist: ${rd.u}`);
+    if (i && rd.u < R[i - 1].u) err(`${id} reading ${i} opens before the one above it`);
+    if (rd.lines.length < 10) err(`${id} reading ${i} has only ${rd.lines.length} sentences`);
+    rd.lines.forEach(x => {
+      if (x.length !== (zh ? 3 : 2)) err(`${id} reading ${i} line has ${x.length} fields: ${x[0]}`);
+      if (zh && /[一-鿿]/.test(x[1])) err(`${id} reading ${i} pinyin field holds characters: ${x[1]}`);
+      if (!fr && !zh && (!/[Ѐ-ӿ]/.test(x[0]) || /[A-Za-z]/.test(x[0]))) err(`${id} reading ${i} line not all Cyrillic: ${x[0]}`);
+      if (fr && /’/.test(x[0])) err(`${id} curly apostrophe in reading: ${x[0]}`);
+      if (!/[.!?…,”]$/.test(x[x.length - 1])) err(`${id} reading ${i} English should end with punctuation: ${x[x.length - 1]}`);
+      if (!zh) x[0].replace(PUNCT, ' ').split(/\s+/).filter(Boolean).forEach(tok => { rTok++; const k = tok.toLowerCase(); if (gl[k] || wordKeys.has(k)) rHint++; });
+    });
+    if (!rd.q || rd.q.length < 3) err(`${id} reading ${i} needs at least 3 questions`);
+    (rd.q || []).forEach(([q, o]) => { if (o.length !== 3 || new Set(o).size !== 3) err(`${id} reading ${i} question options: ${q}`); });
+  });
+  if (rTok && rHint / rTok < 0.97) warn(`${id} reading hints cover only ${Math.round(rHint / rTok * 100)}% of words`);
+  console.log(`${id}: ${R.length} reading texts${rTok ? `, hints on ${Math.round(rHint / rTok * 100)}% of their words` : ''}`);
   if (c.letters) c.letters.forEach(x => { if (x.length !== 5) err(`${id} letter row ${x[0]} has ${x.length} fields`); });
   if (!c.sources || !c.sources.length) err(`${id} lists no sources`);
   console.log(`${id}: ${c.units.length} units, ${nW} words, ${nS} sentences`);

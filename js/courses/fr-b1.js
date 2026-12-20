@@ -95,7 +95,7 @@ C.units.push(
       ['gratuit', 'free (of charge)', 'free'],
       ['progrès', 'progress'],
     ], [
-      ['Je me suis inscrit à une formation de programmeur.', 'I signed up for a programming course.', 'I enrolled in a programming course.', 'I signed up for a training course in programming.'],
+      ['Je me suis inscrit à une formation en programmation.', 'I signed up for a programming course.', 'I enrolled in a programming course.', 'I signed up for a training course in programming.'],
       ['Les cours commencent à huit heures du matin.', 'Classes start at eight in the morning.', 'Lessons start at eight in the morning.', 'The classes start at eight in the morning.'],
       ['Le professeur nous donne beaucoup de devoirs.', 'The teacher gives us a lot of homework.', 'The teacher gives us lots of homework.'],
       ['La formation est gratuite pour les étudiants.', 'The course is free for students.', 'The training is free for students.'],
@@ -291,7 +291,7 @@ C.units.push(
       ['L\'exposition est ouverte jusqu\'à la fin du mois.', 'The exhibition is open until the end of the month.'],
       ['Ce tableau a été peint il y a cent ans.', 'This painting was painted a hundred years ago.', 'This painting was painted one hundred years ago.'],
       ['L\'artiste dont tout le monde parle sera là au vernissage.', 'The artist everyone is talking about will be at the opening.', 'The artist that everyone is talking about will be at the opening.'],
-      ['Le concert était complet en une journée.', 'The concert sold out in one day.', 'The concert was sold out in one day.', 'The concert was sold out in a day.'],
+      ['Le concert a affiché complet en une journée.', 'The concert sold out in one day.', 'The concert was sold out in one day.', 'The concert was sold out in a day.', 'The concert sold out in a day.'],
     ]),
   ], { title: 'Théâtre ou concert ?', lines: [
     ['Léa', 'Qu\'est-ce que tu fais vendredi soir ?', 'What are you doing on Friday evening?'],
@@ -409,7 +409,7 @@ C.units.push(
       ['Je te dois combien ?', 'How much do I owe you?'],
       ['Partageons l\'addition.', 'Let us split the bill.', 'Let us share the bill.'],
       ['En France, on laisse souvent un petit pourboire.', 'In France people often leave a small tip.', 'In France, people often leave a small tip.', 'In France you often leave a small tip.'],
-      ['Je n\'ai pas de monnaie, vous pouvez me rendre la monnaie ?', 'I do not have any change, can you give me change?', 'I have no change, can you give me change?'],
+      ['Je n\'ai pas de monnaie, vous avez la monnaie sur cinquante euros ?', 'I do not have any change, do you have change for fifty euros?', 'I have no change, do you have change for fifty euros?', 'I do not have any change, have you got change for fifty euros?'],
       ['J\'ai oublié mon portefeuille à la maison.', 'I left my wallet at home.', 'I forgot my wallet at home.'],
     ]),
   ], { title: 'Qui paie ?', lines: [
@@ -597,6 +597,7 @@ C.units.push(
 );
 
 Object.assign(C.gloss, {
+  'programmation': 'programming', 'affiché': 'shown (a afficher complet = sold out)',
   "aidés": "helped (plural)",
   "amis": "friends",
   "amoureuse": "in love (f.)",
