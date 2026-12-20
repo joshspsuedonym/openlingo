@@ -1,7 +1,7 @@
 // OpenLingo service worker: keeps the app working offline. Files are served from the cache
 // and refreshed from the network in the background, so an update shows on the next visit.
 // tests/validate.mjs checks that FILES lists every script and stylesheet in index.html.
-const V = 'openlingo-1';
+const V = 'openlingo-2';
 const FILES = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ const FILES = [
   'js/courses/sr-b1.js',
   'js/courses/sr-b2.js',
   'js/courses/sr-c1.js',
+  'js/courses/sr-c2.js',
   'js/courses/sr-read.js',
   'js/courses/sr-words.js',
   'js/courses/sr-read2.js',
@@ -27,6 +28,7 @@ const FILES = [
   'js/courses/ru-b1.js',
   'js/courses/ru-b2.js',
   'js/courses/ru-c1.js',
+  'js/courses/ru-c2.js',
   'js/courses/ru-read.js',
   'js/courses/ru-words.js',
   'js/courses/ru-read2.js',
@@ -37,6 +39,7 @@ const FILES = [
   'js/courses/zh-b1.js',
   'js/courses/zh-b2.js',
   'js/courses/zh-c1.js',
+  'js/courses/zh-c2.js',
   'js/courses/zh-read.js',
   'js/courses/zh-words.js',
   'js/courses/zh-read2.js',
@@ -46,6 +49,7 @@ const FILES = [
   'js/courses/fr-b1.js',
   'js/courses/fr-b2.js',
   'js/courses/fr-c1.js',
+  'js/courses/fr-c2.js',
   'js/courses/fr-read.js',
   'js/courses/fr-words.js',
   'js/courses/fr-read2.js',

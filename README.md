@@ -19,8 +19,8 @@ On the live site the app also works offline after the first visit, and you can i
 or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
 
 ## What's inside
-- A learning path per language covering the CEFR A1, A2, B1, B2 and C1 topics: 50 units, 150 lessons, 50 stories and
-  50 unit checkpoints. Each lesson has 3 levels. About 930–950 words and 830–840 sentences per course in the lessons,
+- A learning path per language covering the CEFR A1, A2, B1, B2, C1 and C2 topics: 60 units, 180 lessons, 60 stories and
+  60 unit checkpoints. Each lesson has 3 levels. About 1,080–1,100 words and 960–980 sentences per course in the lessons,
   plus about 800–880 more in the word packs.
   Units 1–10 (A1):
   1. Greetings (hello, introductions, nationalities)
@@ -48,6 +48,8 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
   Units 41–50 (C1): leadership, persuasion and rhetoric, law and official language, the mind,
   international relations, technology and ethics, language and literature (idioms, register, the literary
   past tenses), medicine and bioethics, cities and architecture, and values and ideas.
+
+  Units 51–60 (C2): nuance and irony, academic writing, negotiation and diplomacy, the courtroom, science and knowledge, proverbs and idioms (chengyu in Chinese), everyday slang, poetry and style, memory and legacy, and fine distinctions between near-synonyms and registers.
 - Grammar tips for every unit, in the order the syllabi below introduce it
   (e.g. cases for Serbian and Russian, measure words and 了/过 for Chinese, passé composé for French)
 - Stories: a short dialogue per unit, revealed line by line with audio, hover hints and a
@@ -63,7 +65,7 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
 - Mistakes come back at the end of a lesson; typos in longer words are forgiven;
   "My answer should be accepted" remembers your alternative translation
 - "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
-- Each unit shows its CEFR level (A1–C1) on the learning path
+- Each unit shows its CEFR level (A1–C2) on the learning path
 - Checked with axe for WCAG 2 AA in light and dark mode: colour contrast, labels and roles
 
 ### More ways to learn (Practice and Grammar tabs)
