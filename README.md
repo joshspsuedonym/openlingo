@@ -16,8 +16,9 @@ Open `index.html` in any modern browser. No install, no account, no tracking and
 requests: the font is bundled, and progress is saved only in your browser's local storage.
 
 ## What's inside
-- A learning path per language covering the CEFR A1 topics: 10 units, 30 lessons, 10 stories and
-  10 unit checkpoints. Each lesson has 3 levels. About 200 words and 170 sentences per course.
+- A learning path per language covering the CEFR A1 and A2 topics: 20 units, 60 lessons, 20 stories and
+  20 unit checkpoints. Each lesson has 3 levels. About 400 words and 350 sentences per course.
+  Units 1–10 (A1):
   1. Greetings (hello, introductions, nationalities)
   2. Family (family, friends, age and looks)
   3. Food and drink (drinks, food, at the restaurant)
@@ -28,6 +29,9 @@ requests: the font is bundled, and progress is saved only in your browser's loca
   8. Home and routine (at home, my day, telling the time)
   9. Weather and free time (weather, seasons, hobbies)
   10. Past and future (past tense, plans, travel)
+
+  Units 11–20 (A2): health, travel, work, services (bank, post office, repairs), cooking, feelings and
+  opinions, comparisons, nature and the environment, technology and the news, and life stories.
 - Grammar tips for every unit, in the order the syllabi below introduce it
   (e.g. cases for Serbian and Russian, measure words and 了/过 for Chinese, passé composé for French)
 - Stories: a short dialogue per unit, revealed line by line with audio, hover hints and a

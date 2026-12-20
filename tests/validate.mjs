@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['sr', 'sr-ext', 'ru', 'ru-ext', 'zh', 'zh-ext', 'fr']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+for (const f of ['sr', 'sr-ext', 'sr-a2', 'ru', 'ru-ext', 'ru-a2', 'zh', 'zh-ext', 'zh-a2', 'fr', 'fr-a2']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'js/grammar.js'), 'utf8'), ctx);
 const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;

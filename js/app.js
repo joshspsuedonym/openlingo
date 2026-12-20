@@ -29,7 +29,7 @@ const translit = (s, map) => String(s).replace(/[Ѐ-ӿ]/g, ch => {
 });
 
 // ---------- English answer checking
-const CONTR = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are', "what's": 'what is', "where's": 'where is', "that's": 'that is', "there's": 'there is', "how's": 'how is', "don't": 'do not', "doesn't": 'does not', "isn't": 'is not', "aren't": 'are not', "can't": 'cannot', "won't": 'will not', "i'd": 'i would', "you'd": 'you would', "we'd": 'we would', "let's": 'let us', "i've": 'i have', "we've": 'we have' };
+const CONTR = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are', "what's": 'what is', "where's": 'where is', "that's": 'that is', "there's": 'there is', "how's": 'how is', "don't": 'do not', "doesn't": 'does not', "isn't": 'is not', "aren't": 'are not', "can't": 'cannot', "won't": 'will not', "i'd": 'i would', "you'd": 'you would', "we'd": 'we would', "let's": 'let us', "i've": 'i have', "we've": 'we have', "didn't": 'did not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "couldn't": 'could not', "wouldn't": 'would not', "shouldn't": 'should not', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "it'll": 'it will', "they've": 'they have', "you've": 'you have' };
 const NUM = { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
 function normEn(s) {
   s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1439,7 +1439,7 @@ function viewWelcome() {
     <div class="wel-hero">
       <div class="logo big">${I.fish}<span>OpenLingo</span></div>
       <h1>Learn Serbian, Russian, Chinese or French, a few minutes a day.</h1>
-      <p>Ten units per course, from greetings to talking about the past, following the CEFR A1 level. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, handwriting, flashcards and spaced review. Free and open, with no account: your progress stays on this computer.</p>
+      <p>Twenty units per course, from greetings to telling your life story, covering the CEFR A1 and A2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, handwriting, flashcards and spaced review. Free and open, with no account: your progress stays on this computer.</p>
       <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
     </div>
     <h2 class="wel-h">I want to learn</h2>
@@ -1679,7 +1679,7 @@ function viewSettings() {
       <div class="end-btns left"><button class="btn light" id="data-copy">Copy my progress</button><button class="btn light" id="data-load">Restore from box</button><button class="btn ghost danger-text" id="data-reset">Reset all progress</button></div>
     </section>
     <section class="set-group"><h2>How the courses are built</h2>
-      <p class="muted small">Each course has ten units covering the CEFR A1 topics: introductions, family, food, numbers and time, the city, daily life, shopping, home and routine, weather and hobbies, and the past and future. Grammar is introduced in the order used by the syllabi below. Review uses spaced retrieval: items you miss come back the same day, and items you know return after 1, 2, 4, 8, 16 and 32 days. OpenLingo is vibe-coded: the app and all course content were written with an AI model (Claude), and no native speaker has checked them yet, so mistakes are likely. Please <a href="https://github.com/joshspsuedonym/openlingo/issues" target="_blank" rel="noopener">report anything that looks wrong</a>.</p>
+      <p class="muted small">Each course has twenty units. Units 1–10 cover the CEFR A1 topics: introductions, family, food, numbers and time, the city, daily life, shopping, home and routine, weather and hobbies, and the past and future. Units 11–20 cover A2: health, travel, work, services, cooking, feelings and opinions, comparisons, nature, technology and the news, and life stories. Grammar is introduced in the order used by the syllabi below. Review uses spaced retrieval: items you miss come back the same day, and items you know return after 1, 2, 4, 8, 16 and 32 days. OpenLingo is vibe-coded: the app and all course content were written with an AI model (Claude), and no native speaker has checked them yet, so mistakes are likely. Please <a href="https://github.com/joshspsuedonym/openlingo/issues" target="_blank" rel="noopener">report anything that looks wrong</a>.</p>
       <h3 class="src-h">${esc(C().name)} sources</h3>${srcList(SOURCES[C().id] || [])}
       <h3 class="src-h">Method</h3>${srcList(SOURCES.all)}
     </section>

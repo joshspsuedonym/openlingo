@@ -22,7 +22,8 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | --- | --- |
 | `js/courses/sr.js`, `ru.js`, `zh.js` | Units 1–6, lessons 1–2 of each course |
 | `js/courses/*-ext.js` | Third lessons for units 1–6, units 7–10, and the stories |
-| `js/courses/fr.js` | The whole French course |
+| `js/courses/fr.js` | French units 1–10 (A1) |
+| `js/courses/*-a2.js` | Units 11–20 (A2) of each course, with stories and hints |
 | `js/grammar.js` | Grammar topics, drills and verb tables |
 | `js/app.js` | The app: exercises, grading, spaced repetition, views |
 | `css/style.css`, `css/fonts.css` | Styles and the bundled Rubik font |
