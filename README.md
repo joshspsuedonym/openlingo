@@ -16,8 +16,8 @@ Open `index.html` in any modern browser. No install, no account, no tracking and
 requests: the font is bundled, and progress is saved only in your browser's local storage.
 
 ## What's inside
-- A learning path per language covering the CEFR A1, A2 and B1 topics: 30 units, 90 lessons, 30 stories and
-  30 unit checkpoints. Each lesson has 3 levels. About 580 words and 510 sentences per course.
+- A learning path per language covering the CEFR A1, A2, B1 and B2 topics: 40 units, 120 lessons, 40 stories and
+  40 unit checkpoints. Each lesson has 3 levels. About 760 words and 680 sentences per course.
   Units 1–10 (A1):
   1. Greetings (hello, introductions, nationalities)
   2. Family (family, friends, age and looks)
@@ -36,6 +36,10 @@ requests: the font is bundled, and progress is saved only in your browser's loca
   Units 21–30 (B1): housing, education, complaints and online shopping, relationships, culture,
   community and rules, money, dreams and “what would you do”, telling stories and reported speech,
   and giving advice.
+
+  Units 31–40 (B2): careers, the media, science and health, climate and energy, society and migration,
+  rights and justice, the economy, arts and criticism, history and identity, and debate. Their stories
+  are longer (eight lines).
 - Grammar tips for every unit, in the order the syllabi below introduce it
   (e.g. cases for Serbian and Russian, measure words and 了/过 for Chinese, passé composé for French)
 - Stories: a short dialogue per unit, revealed line by line with audio, hover hints and a
@@ -53,8 +57,8 @@ requests: the font is bundled, and progress is saved only in your browser's loca
 - "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
 
 ### More ways to learn (Practice and Grammar tabs)
-- **Grammar:** 18 topics per language (A1–B1) with explanations, tables and fill-in-the-gap drills
-  (about 410 drills in all), plus verb tables (present and past) and conjugation drills for 14–15
+- **Grammar:** 21 topics per language (A1–B2) with explanations, tables and fill-in-the-gap drills
+  (about 470 drills in all), plus verb tables (present and past) and conjugation drills for 14–15
   common verbs per language. Chinese has no conjugation, so it gets particles, measure words and word order instead.
 - **Audio lessons**, in the style of Pimsleur: hands-free, about 8 minutes. You hear an English phrase,
   say it out loud in the pause, then hear the answer; phrases come back at growing intervals.

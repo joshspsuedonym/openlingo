@@ -25,8 +25,10 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | `js/courses/fr.js` | French units 1–10 (A1) |
 | `js/courses/*-a2.js` | Units 11–20 (A2) of each course, with stories and hints |
 | `js/courses/*-b1.js` | Units 21–30 (B1) of each course, with stories and hints |
+| `js/courses/*-b2.js` | Units 31–40 (B2) of each course, with longer stories and hints |
 | `js/grammar.js` | Grammar topics (A1 and some A2), drills and verb tables |
 | `js/grammar-ext.js` | More A2 and B1 grammar topics with drills |
+| `js/grammar-b2.js` | B2 grammar topics with drills |
 | `js/app.js` | The app: exercises, grading, spaced repetition, views |
 | `css/style.css`, `css/fonts.css` | Styles and the bundled Rubik font |
 | `tests/validate.mjs` | Data checks |
