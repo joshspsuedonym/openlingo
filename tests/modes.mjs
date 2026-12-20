@@ -130,7 +130,7 @@ for (const cid of ['sr', 'ru', 'zh', 'fr']) {
   await page.click('[data-reading]'); await shot(`m-${cid}-read-sheet`);
   const nRead = await page.$$eval('[data-start-read]', b => b.length);
   if (!await page.$('[data-start-read]:disabled')) errors.push(cid + ' readings should start locked');
-  await page.evaluate(id => { const S = window.__OL.S(); for (let u = 0; u < 40; u++) S.c[id].cp[u] = true; }, cid);
+  await page.evaluate(id => { const S = window.__OL.S(); for (let u = 0; u < window.OL_COURSES[id].units.length; u++) S.c[id].cp[u] = true; }, cid);
   for (let i = 0; i < nRead; i++) {
     await page.evaluate(() => { location.hash = 'learn'; }); await page.evaluate(() => { location.hash = 'practice'; });
     await page.click('[data-reading]');

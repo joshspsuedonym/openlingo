@@ -1657,7 +1657,7 @@ function viewPractice() {
     </div>
     <h2 class="sec-h">Reading and writing</h2>
     <div class="prac-grid">
-      ${(c.readings || []).length ? card('data-reading', 'book', 'Reading', `${c.readings.length} longer texts with questions, A1 to B2`) : ''}
+      ${(c.readings || []).length ? card('data-reading', 'book', 'Reading', `${c.readings.length} longer texts with questions, A1 to C2`) : ''}
       ${card('data-start-kind="writing"', 'pen', 'Writing', `${canListen(c) ? 'Dictation and translation' : 'Translation'}, typed in ${esc(c.name)}`)}
       ${c.id !== 'fr' ? card('data-start-kind="draw"', 'brush', 'Handwriting', c.id === 'zh' ? 'Trace characters, then write them from memory' : 'Write Cyrillic words by hand') : ''}
       ${card('data-go-grammar', 'grammar', 'Grammar', 'Explanations, tables and drills')}

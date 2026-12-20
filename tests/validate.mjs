@@ -6,8 +6,8 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-c1', 'sr-read', 'sr-words', 'sr-read2', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-c1', 'ru-read', 'ru-words', 'ru-read2', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-c1', 'zh-read', 'zh-words', 'zh-read2', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-c1', 'fr-read', 'fr-words', 'fr-read2']) if (!/-(words|read2|c1)$/.test(f) || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
-for (const f of ['grammar', 'grammar-ext', 'grammar-b2']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
+for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-c1', 'sr-read', 'sr-words', 'sr-read2', 'sr-read3', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-c1', 'ru-read', 'ru-words', 'ru-read2', 'ru-read3', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-c1', 'zh-read', 'zh-words', 'zh-read2', 'zh-read3', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-c1', 'fr-read', 'fr-words', 'fr-read2', 'fr-read3']) if (!/-(words|read2|read3|c1)$/.test(f) || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+for (const f of ['grammar', 'grammar-ext', 'grammar-b2', 'grammar-c1']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
 const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;
 const PUNCT = /[.,!?;:«»"“”„…()¿¡，。？！、：；—–]/g;
@@ -98,7 +98,7 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   if (R.length < 4) err(`${id} has only ${R.length} reading texts`);
   let rTok = 0, rHint = 0;
   R.forEach((rd, i) => {
-    if (!rd.title || !rd.en || !['A1', 'A2', 'B1', 'B2'].includes(rd.lv)) err(`${id} reading ${i} needs title, en and a level`);
+    if (!rd.title || !rd.en || !['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(rd.lv)) err(`${id} reading ${i} needs title, en and a level`);
     if (!Number.isInteger(rd.u) || rd.u < 0 || rd.u >= c.units.length) err(`${id} reading ${i} opens after a unit that does not exist: ${rd.u}`);
     if (rd.lines.length < 10) err(`${id} reading ${i} has only ${rd.lines.length} sentences`);
     rd.lines.forEach(x => {
@@ -151,7 +151,7 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   G.topics.forEach(t => {
     if (!/^[a-z]{1,12}$/.test(t.id) || ids.has(t.id)) err(`${id} grammar topic id ${t.id} is not unique and lowercase`);
     ids.add(t.id);
-    if (!['A1', 'A2', 'B1', 'B2'].includes(t.lv)) err(`${id} ${t.id} level ${t.lv}`);
+    if (!['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(t.lv)) err(`${id} ${t.id} level ${t.lv}`);
     if (/<(?!\/?(h3|p|b|i|table|tr|td)>)/.test(t.body)) err(`${id} ${t.id} body uses an unexpected tag or an attribute`);
     if ((t.body.match(/<(\w+)>/g) || []).length !== (t.body.match(/<\/(\w+)>/g) || []).length) err(`${id} ${t.id} body has unbalanced tags`);
     if (t.d.length < 4) err(`${id} ${t.id} has only ${t.d.length} drills`);
