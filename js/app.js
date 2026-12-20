@@ -102,6 +102,14 @@ function prep(c) {
       return s;
     });
   }));
+  (c.packs || []).forEach((P, p) => {
+    P.words = P.words.map(a => {
+      const w = zh ? { t: a[0], r: a[1], e: a[2], a: a.slice(3) } : { t: a[0], r: null, e: a[1], a: a.slice(2) };
+      Object.assign(w, { id: 'w:' + w.t, u: P.u, l: 0, kind: 'w', pk: p });
+      c.words.push(w); c.wordMap[w.t.toLowerCase()] ??= w;
+      return w;
+    });
+  });
   if (zh) c.words.forEach(w => { c.tokPin[w.t] ??= w.r; });
   c.enPool = [...new Set(c.sents.flatMap(s => enToks(s.e)))];
 }
@@ -153,6 +161,7 @@ function sanitize(o) {
       cp: own(c.cp, (k, v) => /^\d{1,2}$/.test(k) && v === true ? true : undefined),
       story: own(c.story, (k, v) => /^\d{1,2}$/.test(k) && v === true ? true : undefined),
       read: own(c.read, (k, v) => /^\d{1,2}$/.test(k) && v === true ? true : undefined),
+      lis: own(c.lis, (k, v) => /^[sr]\d{1,2}$/.test(k) && v === true ? true : undefined),
       gram: own(c.gram, (k, v) => /^[a-z]{1,12}$/.test(k) && v === true ? true : undefined),
       srs: own(c.srs, (k, v) => /^[ws]:/.test(k) && k.length < 200 ? (r => ({ b: int(r.b, 0, 0, 6), due: num(r.due, 0), n: int(r.n, 0), w: int(r.w, 0) }))(obj(v)) : undefined),
       acc: own(c.acc, (k, v) => /^s:[\d.]+$/.test(k) && Array.isArray(v) ? v.filter(x => typeof x === 'string').map(x => x.slice(0, 300)).slice(0, 20) : undefined),
@@ -238,6 +247,20 @@ function speak(text, slow = false, c = C()) {
     const u = new SpeechSynthesisUtterance(t);
     u.voice = v; u.lang = v.lang; u.rate = slow ? 0.55 : S.settings.rate;
     speechSynthesis.speak(u);
+  } catch (e) { return false; }
+  return true;
+}
+
+function sayAll(texts, slow = false, c = C()) {
+  const v = voiceFor(c);
+  if (!v) return false;
+  try {
+    speechSynthesis.cancel();
+    texts.forEach(text => {
+      const u = new SpeechSynthesisUtterance(sayText(text, c, v));
+      u.voice = v; u.lang = v.lang; u.rate = slow ? 0.7 : S.settings.rate;
+      speechSynthesis.speak(u);
+    });
   } catch (e) { return false; }
   return true;
 }
@@ -473,7 +496,7 @@ function buildPractice(c) {
   const score = x => { const r = srs[x.id]; return (r.due <= now ? 0 : 1e13) + r.b * 1e11 + r.due / 100 + Math.random() * 1e9; };
   const sorted = seenItems.sort((a, b) => score(a) - score(b));
   const words = sorted.filter(x => x.kind === 'w').slice(0, 8), sents = sorted.filter(x => x.kind === 's').slice(0, 6);
-  return buildMixed(c, words.length ? words : c.words.filter(w => w.u === 0), sents.length ? sents : c.sents.filter(s => s.u === 0), 6, Math.min(5, Math.max(3, sents.length)), true);
+  return buildMixed(c, words.length ? words : c.words.filter(w => w.u === 0 && w.pk === undefined), sents.length ? sents : c.sents.filter(s => s.u === 0), 6, Math.min(5, Math.max(3, sents.length)), true);
 }
 const dueCount = c => { const srs = CS(c.id).srs, now = Date.now(); return Object.values(srs).filter(r => r.due <= now).length; };
 
@@ -496,6 +519,38 @@ function buildReading(c, i) {
     return { k: 'mc', title: q, prompt: again, opts: opts.map(x => ({ html: esc(x) })), ans: opts.indexOf(o[0]), sol: esc(o[0]) };
   });
   return [{ k: 'story', read: true, title: show(rd.title, c), lines, shown: lines.length }, ...qs];
+}
+function buildPack(c, p) {
+  const P = c.packs[p], srs = CS(c.id).srs;
+  const fresh = P.words.filter(w => !srs[w.id]);
+  const seen = P.words.filter(w => srs[w.id]).sort((a, b) => srs[a.id].b - srs[b.id].b || srs[a.id].due - srs[b.id].due);
+  let set = [...shuffle(fresh).slice(0, 6), ...seen].slice(0, 8);
+  if (set.length < 5) set = [...set, ...shuffle(P.words.filter(w => !set.includes(w)))].slice(0, 5);
+  const out = set.map(w => mkWordMC(c, w, !srs[w.id]));
+  out.push(mkMatch(c, set));
+  shuffle(set).forEach((w, i) => out.push(i % 2 && canType(w) ? mkTypeWord(c, w) : mkWordRev(c, w)));
+  return out;
+}
+const packLearned = (c, P) => P.words.filter(w => (CS(c.id).srs[w.id]?.b | 0) >= 1).length;
+// Listening: a unit dialogue ('s' + unit) or a reading text ('r' + index), heard before it is read.
+function listenSrc(c, key) {
+  const zh = c.id === 'zh', i = +key.slice(1);
+  if (key[0] === 's') {
+    const st = c.units[i].story;
+    return { title: st.title, q: st.q, dlg: true, lines: st.lines.map(x => zh ? { who: x[0], t: x[1], r: x[2], e: x[3] } : { who: x[0], t: x[1], r: null, e: x[2] }) };
+  }
+  const rd = c.readings[i];
+  return { title: rd.title, q: rd.q, dlg: false, lines: rd.lines.map(x => zh ? { who: '', t: x[0], r: x[1], e: x[2] } : { who: '', t: x[0], r: null, e: x[1] }) };
+}
+const playBtns = () => `<div class="listen-all"><button class="btn primary" data-sayall>${I.speaker}<span>Play</span></button><button class="btn ghost" data-sayall data-slow="1">${I.slow}<span>Slowly</span></button></div>`;
+function buildListen(c, key) {
+  const L = listenSrc(c, key);
+  const text = `<details class="st-again"><summary>Show the text</summary>${storyLines(c, L.lines, L.lines.length, !L.dlg)}</details>`;
+  const qs = L.q.map(([q, o]) => {
+    const opts = shuffle(o);
+    return { k: 'mc', title: q, prompt: playBtns() + text, opts: opts.map(x => ({ html: esc(x) })), ans: opts.indexOf(o[0]), sol: esc(o[0]), ll: L.lines };
+  });
+  return [{ k: 'story', read: true, listen: true, dlg: L.dlg, title: show(L.title, c), lines: L.lines, shown: L.lines.length, ll: L.lines }, ...qs];
 }
 const readWords = (c, rd) => rd.lines.reduce((n, x) => n + (c.id === 'zh' ? [...x[0]].filter(ch => /[\u4e00-\u9fff]/.test(ch)).length : x[0].split(/\s+/).length), 0);
 function storyLines(c, lines, n, read) {
@@ -564,9 +619,9 @@ function metItems(c, kind, min = 1) {
   const score = x => { const r = srs[x.id]; return (r.due <= now ? 0 : 1e13) + r.b * 1e11 + Math.random() * 1.5e11; };
   met.sort((a, b) => score(a) - score(b));
   if (met.length >= min) return met;
-  const fresh = all.filter(x => !srs[x.id] && lessonOpen(c, x.u, x.l));
+  const fresh = all.filter(x => !srs[x.id] && x.pk === undefined && lessonOpen(c, x.u, x.l));
   const out = [...met, ...fresh].slice(0, Math.max(min, met.length));
-  return out.length ? out : shuffle(all.filter(x => x.u === 0));
+  return out.length ? out : shuffle(all.filter(x => x.u === 0 && x.pk === undefined));
 }
 function solHtml(c, s) {
   const r = roman(s.t, s.r, c);
@@ -981,6 +1036,8 @@ function startSession(kind, o = {}) {
   else if (kind === 'letters') list = buildLetters(c);
   else if (kind === 'story') list = buildStory(c, o.u);
   else if (kind === 'reading') list = buildReading(c, o.i);
+  else if (kind === 'pack') list = buildPack(c, o.p);
+  else if (kind === 'listen') list = buildListen(c, o.key);
   else if (kind === 'grammar') list = buildGrammar(c, o.id);
   else if (kind === 'conj') list = buildConj(c, o.v);
   else if (kind === 'writing') list = buildWriting(c);
@@ -1032,6 +1089,7 @@ function drawSession() {
   if (e.k === 'draw') setupDraw(e);
 }
 function renderBody(e, c) {
+  if (e.k === 'story' && e.listen) return `<p class="muted st-help">Listen to the whole ${e.dlg ? 'conversation' : 'text'} first, without reading. Play it as often as you like. Then answer the questions; you can still listen, and open the text if you get stuck.</p>${playBtns()}<details class="st-again"><summary>Show the text</summary>${storyLines(c, e.lines, e.lines.length, !e.dlg)}</details>`;
   if (e.k === 'story') return `<p class="muted st-help">${e.read ? `Read the whole text, then answer the questions. ${c.id === 'zh' ? 'The pinyin is under each sentence.' : 'Hover a word for its meaning.'} Tap a speaker to hear a sentence, or EN for its translation.` : c.id === 'zh' ? 'Listen and read along with the pinyin. Tap EN for a translation.' : 'Listen and read. Hover a word for its meaning; tap EN for a translation.'}</p>${storyLines(c, e.lines, e.shown, e.read)}`;
   if (e.k === 'mc') {
     return `${e.prompt || ''}${e.speak && !e.prompt.includes('data-say') && e.prompt ? `<div class="say-row"><button class="say" data-say="${esc(e.speak)}" aria-label="Play audio">${I.speaker}</button></div>` : ''}
@@ -1105,7 +1163,7 @@ function drawFoot(res) {
       f.innerHTML = '<div class="foot-in"><span class="muted">Compare with the model</span><span class="foot-pair"><button class="btn ghost" id="sx-selfbad">Not yet</button><button class="btn primary" id="sx-selfok">Looks right</button></span></div>';
       setTimeout(() => $('#sx-selfok')?.focus(), 30); return;
     }
-    if (e.k === 'story') { f.innerHTML = `<div class="foot-in"><span class="muted">${e.read ? `${e.lines.length} sentences` : `Line ${e.shown} of ${e.lines.length}`}</span><button class="btn primary" id="sx-story">${e.shown < e.lines.length ? 'Continue' : 'Answer questions'}</button></div>`; setTimeout(() => $('#sx-story')?.focus(), 30); return; }
+    if (e.k === 'story') { f.innerHTML = `<div class="foot-in"><span class="muted">${e.listen ? `${e.lines.length} ${e.dlg ? 'lines' : 'sentences'}` : e.read ? `${e.lines.length} sentences` : `Line ${e.shown} of ${e.lines.length}`}</span><button class="btn primary" id="sx-story">${e.shown < e.lines.length ? 'Continue' : 'Answer questions'}</button></div>`; setTimeout(() => $('#sx-story')?.focus(), 30); return; }
     const skipListen = e.k === 'bank' && e.mode === 'listen' ? '<button class="btn ghost" id="sx-nolisten">Can’t listen now</button>' : '<button class="btn ghost" id="sx-skip">Skip</button>';
     f.innerHTML = `<div class="foot-in">${skipListen}<button class="btn primary" id="sx-check" ${hasAnswer(e) ? '' : 'disabled'}>Check</button></div>`;
     return;
@@ -1214,6 +1272,7 @@ const EXTRA = {
   grammar: [10, 'Grammar practice complete!'], conj: [10, 'Verb practice complete!'], writing: [10, 'Writing practice complete!'],
   speaking: [10, 'Speaking practice complete!'], draw: [10, 'Handwriting practice complete!'], cards: [10, 'Flashcards complete!'],
   roleplay: [15, 'Conversation complete!'], audio: [15, 'Audio lesson complete!'], reading: [15, 'Reading complete!'],
+  pack: [10, 'Word pack practice complete!'], listen: [15, 'Listening complete!'],
 };
 function finish() {
   const s = sess, c = s.c, cs = CS(c.id), newAch = [];
@@ -1241,6 +1300,7 @@ function finish() {
     [xp, headline] = EXTRA[s.kind];
     if (s.kind === 'grammar' && s.o.id !== 'all') (cs.gram ||= {})[s.o.id] = true;
     if (s.kind === 'reading') (cs.read ||= {})[s.o.i] = true;
+    if (s.kind === 'listen') (cs.lis ||= {})[s.o.key] = true;
     if (hearts() < MAXH) { S.hearts++; if (S.hearts >= MAXH) S.heartAt = Date.now(); }
   }
   S.xp += xp; cs.xp += xp; S.days[dayKey()] = (S.days[dayKey()] || 0) + xp;
@@ -1300,6 +1360,7 @@ function onSessClick(ev) {
     }
     return;
   }
+  if (t.dataset.sayall !== undefined) { if (sess?.cur?.ll && !sayAll(sess.cur.ll.map(x => x.t), !!t.dataset.slow, sess.c)) toast(`No ${sess.c.name} voice on this device. See Settings.`); return; }
   if (t.dataset.line !== undefined) { const ln = t.closest('.st-line'); ln.classList.toggle('show-en'); t.setAttribute('aria-pressed', ln.classList.contains('show-en')); return; }
   switch (t.id) {
     case 'sx-quit': if (au) auPause(); return quitAsk();
@@ -1584,6 +1645,7 @@ function viewPractice() {
     <div class="prac-grid">
       ${card('data-go-practice', 'dumbbell', 'Smart review', due ? `${due} item${due === 1 ? '' : 's'} due for review` : 'Strengthen what you have learned')}
       ${card('data-start-kind="cards"', 'cards', 'Flashcards', 'Recall each word, then rate how well you knew it')}
+      ${(c.packs || []).length ? card('data-packs', 'cards', 'Word packs', `${c.packs.length} themed packs, ${c.packs.reduce((n, P) => n + P.words.length, 0)} extra words`) : ''}
       ${card('data-letters-quiz', 'letters', c.id === 'zh' ? 'Tone training' : c.id === 'fr' ? 'Sound drill' : 'Alphabet drill', c.id === 'zh' ? 'Hear a syllable, pick the tone' : c.id === 'fr' ? 'Spelling patterns and words you hear' : 'Read letters and whole words', c.id === 'zh' && !hasVoice(c))}
     </div>
     <h2 class="sec-h">Listening and speaking</h2>
@@ -1591,10 +1653,11 @@ function viewPractice() {
       ${card('data-audio', 'headphones', 'Audio lesson', audioOk ? 'Hands-free, about 8 minutes: hear English, answer out loud, hear the answer' : `Needs ${hasVoice(c) ? 'an English' : `a ${esc(c.name)}`} voice on this device (see Settings)`, !audioOk)}
       ${card('data-start-kind="speaking"', 'mic', 'Speaking', autoSpeak ? 'Say sentences and have them checked' : 'Say sentences, record yourself and compare')}
       ${card('data-roleplay', 'chat', 'Conversations', 'Play one part in a unit dialogue')}
+      ${card('data-listening', 'headphones', 'Listening', hasVoice(c) ? 'Hear a dialogue or text first, answer, then read it' : `Needs a ${esc(c.name)} voice on this device (see Settings)`, !hasVoice(c))}
     </div>
     <h2 class="sec-h">Reading and writing</h2>
     <div class="prac-grid">
-      ${(c.readings || []).length ? card('data-reading', 'book', 'Reading', `${c.readings.length} longer texts with questions, A2 to B2`) : ''}
+      ${(c.readings || []).length ? card('data-reading', 'book', 'Reading', `${c.readings.length} longer texts with questions, A1 to B2`) : ''}
       ${card('data-start-kind="writing"', 'pen', 'Writing', `${canListen(c) ? 'Dictation and translation' : 'Translation'}, typed in ${esc(c.name)}`)}
       ${c.id !== 'fr' ? card('data-start-kind="draw"', 'brush', 'Handwriting', c.id === 'zh' ? 'Trace characters, then write them from memory' : 'Write Cyrillic words by hand') : ''}
       ${card('data-go-grammar', 'grammar', 'Grammar', 'Explanations, tables and drills')}
@@ -1628,9 +1691,24 @@ function openRoleplay() {
   }).join('');
   sheet(`<h3>Conversations</h3><p class="muted">Take one part in a unit dialogue: listen to the other person, then choose what you say.</p><div class="rp-list">${rows}</div><div class="end-btns"><button class="btn ghost" data-close>Close</button></div>`);
 }
+function openPacks() {
+  const c = C();
+  const rows = c.packs.map((P, p) => [P, p]).sort((a, b) => a[0].u - b[0].u).map(([P, p]) => {
+    const open = unitOpen(c, P.u), n = packLearned(c, P);
+    return `<button class="rp-row" data-start-pack="${p}" ${open ? '' : 'disabled'}><b>${esc(P.title)}${n === P.words.length ? ` <span class="g-done" aria-label="All learned">${I.check}</span>` : ''}</b><span>${P.lv} · ${n} of ${P.words.length} learned${open ? '' : ` · opens with unit ${P.u + 1}`}</span></button>`;
+  }).join('');
+  sheet(`<h3>Word packs</h3><p class="muted">Extra vocabulary by theme, on top of the lessons. Each session teaches a few new words from the pack and reviews the ones you know; after that they come back in Smart review and Flashcards.</p><div class="rp-list">${rows}</div><div class="end-btns"><button class="btn ghost" data-close>Close</button></div>`);
+}
+function openListening() {
+  const c = C(), cs = CS(c.id);
+  const row = (key, title, sub, open, lock) => `<button class="rp-row" data-start-listen="${key}" ${open ? '' : 'disabled'}><b lang="${c.id}">${esc(show(title, c))}${cs.lis?.[key] ? ` <span class="g-done" aria-label="Done">${I.check}</span>` : ''}</b><span>${sub}${open ? '' : ` · ${lock}`}</span></button>`;
+  const dlg = c.units.map((U, u) => U.story ? row('s' + u, U.story.title, `Unit ${u + 1} · ${esc(U.title)} · ${U.story.lines.length} lines`, cpOpen(c, u) || !!cs.cp[u], 'finish the unit’s lessons to unlock') : '').join('');
+  const txt = (c.readings || []).map((rd, i) => [rd, i]).sort((a, b) => a[0].u - b[0].u).map(([rd, i]) => row('r' + i, rd.title, `${rd.lv} · ${esc(rd.en)} · ${rd.lines.length} sentences`, !!cs.cp[rd.u], `opens after the unit ${rd.u + 1} checkpoint`)).join('');
+  sheet(`<h3>Listening</h3><p class="muted">Hear a whole dialogue or text before you see it, answer questions, then check with the text.</p><h4 class="sh-sub">Longer texts</h4><div class="rp-list">${txt}</div><h4 class="sh-sub">Dialogues</h4><div class="rp-list">${dlg}</div><div class="end-btns"><button class="btn ghost" data-close>Close</button></div>`);
+}
 function openReading() {
   const c = C(), cs = CS(c.id);
-  const rows = c.readings.map((rd, i) => {
+  const rows = c.readings.map((rd, i) => [rd, i]).sort((a, b) => a[0].u - b[0].u).map(([rd, i]) => {
     const open = !!cs.cp[rd.u];
     return `<button class="rp-row" data-start-read="${i}" ${open ? '' : 'disabled'}><b lang="${c.id}">${esc(show(rd.title, c))}${cs.read?.[i] ? ` <span class="g-done" aria-label="Read">${I.check}</span>` : ''}</b><span>${rd.lv} · ${esc(rd.en)} · about ${readWords(c, rd)} ${c.id === 'zh' ? 'characters' : 'words'}${open ? '' : ` · opens after the unit ${rd.u + 1} checkpoint`}</span></button>`;
   }).join('');
@@ -1649,6 +1727,10 @@ function viewWords() {
     const ws = U.lessons.flatMap(L => L.words).filter(match);
     if (!ws.length) return '';
     return `<h2 class="sec-h">Unit ${u + 1} · ${esc(U.title)}</h2><div class="word-list">${ws.map(w => wordRow(c, w, lessonOpen(c, w.u, w.l))).join('')}</div>`;
+  }).join('') + (c.packs || []).map(P => {
+    const ws = P.words.filter(match);
+    if (!ws.length) return '';
+    return `<h2 class="sec-h">Word pack · ${esc(P.title)}</h2><div class="word-list">${ws.map(w => wordRow(c, w, unitOpen(c, P.u))).join('')}</div>`;
   }).join('');
   return `<div class="page"><header class="page-h"><div><h1>Words</h1><p class="muted">${learnedWords(c)} of ${c.words.length} words learned. The bars show how well you know each one.</p></div></header>
     <input type="search" id="word-search" class="search" placeholder="Search in ${esc(c.name)} or English" value="${esc(wordQuery)}" aria-label="Search words">
@@ -1792,6 +1874,10 @@ document.addEventListener('click', ev => {
   if (d.audio !== undefined) return startAudio();
   if (d.roleplay !== undefined) return openRoleplay();
   if (d.reading !== undefined) return openReading();
+  if (d.packs !== undefined) return openPacks();
+  if (d.startPack !== undefined) return startSession('pack', { p: +d.startPack });
+  if (d.listening !== undefined) return openListening();
+  if (d.startListen !== undefined) return startSession('listen', { key: d.startListen });
   if (d.startRead !== undefined) return startSession('reading', { i: +d.startRead });
   if (d.startRp !== undefined) return startSession('roleplay', { u: +d.startRp });
   if (d.goGrammar !== undefined) { location.hash = 'grammar'; return; }

@@ -533,3 +533,9 @@ select { min-height: 44px; padding: 6px 12px; border: 2px solid var(--line); bor
 .au-show { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
 @media (max-width: 760px) { .nav a { font-size: 10px; padding: 6px 2px; } }
 .au-count { font-weight: 700; color: var(--mute); min-width: 64px; text-align: right; }
+
+/* listening practice */
+.listen-all { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+.listen-all .btn { display: inline-flex; align-items: center; gap: 8px; }
+.listen-all .btn svg { width: 20px; height: 20px; }
+.sh-sub { margin: 14px 0 0; font-size: 15px; }

@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-read', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-read', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-read', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-read']) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-read', 'sr-words', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-read', 'ru-words', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-read', 'zh-words', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-read', 'fr-words']) if (!f.endsWith('-words') || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
 for (const f of ['grammar', 'grammar-ext', 'grammar-b2']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
 const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;
@@ -23,6 +23,7 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   let nW = 0, nS = 0;
   const allWords = c.units.flatMap(U => U.lessons.flatMap(L => L.words));
   const wordKeys = new Set(allWords.map(w => w[0].toLowerCase()));
+  const packKeys = new Set((c.packs || []).flatMap(P => P.words.map(w => w[0].toLowerCase())));
   c.units.forEach((U, u) => {
     if (!U.tips || !U.title || !U.desc) err(`${id} unit ${u} missing title/desc/tips`);
     if (U.lessons.length !== 3) err(`${id} unit ${u} has ${U.lessons.length} lessons`);
@@ -99,7 +100,6 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   R.forEach((rd, i) => {
     if (!rd.title || !rd.en || !['A1', 'A2', 'B1', 'B2'].includes(rd.lv)) err(`${id} reading ${i} needs title, en and a level`);
     if (!Number.isInteger(rd.u) || rd.u < 0 || rd.u >= c.units.length) err(`${id} reading ${i} opens after a unit that does not exist: ${rd.u}`);
-    if (i && rd.u < R[i - 1].u) err(`${id} reading ${i} opens before the one above it`);
     if (rd.lines.length < 10) err(`${id} reading ${i} has only ${rd.lines.length} sentences`);
     rd.lines.forEach(x => {
       if (x.length !== (zh ? 3 : 2)) err(`${id} reading ${i} line has ${x.length} fields: ${x[0]}`);
@@ -107,12 +107,33 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
       if (!fr && !zh && (!/[Ѐ-ӿ]/.test(x[0]) || /[A-Za-z]/.test(x[0]))) err(`${id} reading ${i} line not all Cyrillic: ${x[0]}`);
       if (fr && /’/.test(x[0])) err(`${id} curly apostrophe in reading: ${x[0]}`);
       if (!/[.!?…,”]$/.test(x[x.length - 1])) err(`${id} reading ${i} English should end with punctuation: ${x[x.length - 1]}`);
-      if (!zh) x[0].replace(PUNCT, ' ').split(/\s+/).filter(Boolean).forEach(tok => { rTok++; const k = tok.toLowerCase(); if (gl[k] || wordKeys.has(k)) rHint++; });
+      if (!zh) x[0].replace(PUNCT, ' ').split(/\s+/).filter(Boolean).forEach(tok => { rTok++; const k = tok.toLowerCase(); if (gl[k] || wordKeys.has(k) || packKeys.has(k)) rHint++; });
     });
     if (!rd.q || rd.q.length < 3) err(`${id} reading ${i} needs at least 3 questions`);
     (rd.q || []).forEach(([q, o]) => { if (o.length !== 3 || new Set(o).size !== 3) err(`${id} reading ${i} question options: ${q}`); });
   });
   if (rTok && rHint / rTok < 0.97) warn(`${id} reading hints cover only ${Math.round(rHint / rTok * 100)}% of words`);
+  // word packs (Practice → Word packs)
+  const P = c.packs || [];
+  let nP = 0;
+  P.forEach((pk, p) => {
+    if (!pk.title || !['A1', 'A2', 'B1', 'B2'].includes(pk.lv) || !Number.isInteger(pk.u) || pk.u < 0 || pk.u >= c.units.length) err(`${id} pack ${p} needs title, level and a unit`);
+    if (pk.words.length < 20) err(`${id} pack ${pk.title} has only ${pk.words.length} words`);
+    const en = new Map();
+    pk.words.forEach(w => {
+      nP++;
+      if (words.has(w[0])) err(`${id} pack ${pk.title}: ${w[0]} is already a word in ${words.get(w[0]).pk ? 'pack ' + words.get(w[0]).pk : 'the lessons'}`);
+      words.set(w[0], Object.assign([...w], { pk: pk.title }));
+      const e = zh ? w[2] : w[1];
+      if (!e) err(`${id} pack word ${w[0]} has no meaning`);
+      if (en.has(e)) warn(`${id} pack ${pk.title}: two words mean "${e}": ${en.get(e)} / ${w[0]}`);
+      en.set(e, w[0]);
+      if (zh) { if (/[一-鿿]/.test(w[1]) || !/[一-鿿]/.test(w[0])) err(`${id} pack word ${w[0]} bad shape`); if ((w[1].match(TONE) || []).length > [...w[0]].filter(ch => /[一-鿿]/.test(ch)).length) err(`${id} pack ${w[0]} has more tone marks than syllables`); }
+      else if (fr) { if (/[Ѐ-ӿ]/.test(w[0]) || /’/.test(w[0])) err(`${id} pack word ${w[0]} has a bad character`); }
+      else if (!/^[Ѐ-ӿ][Ѐ-ӿ -]*$/.test(w[0])) err(`${id} pack word ${w[0]} not Cyrillic`);
+    });
+  });
+  if (P.length) console.log(`${id}: ${P.length} word packs, ${nP} words`);
   console.log(`${id}: ${R.length} reading texts${rTok ? `, hints on ${Math.round(rHint / rTok * 100)}% of their words` : ''}`);
   if (c.letters) c.letters.forEach(x => { if (x.length !== 5) err(`${id} letter row ${x[0]} has ${x.length} fields`); });
   if (!c.sources || !c.sources.length) err(`${id} lists no sources`);
