@@ -102,7 +102,7 @@ C.units.push(
       ["La bibliographie est classée par ordre alphabétique.", 'The bibliography is arranged in alphabetical order.', 'The bibliography is listed alphabetically.'],
       ["L'article a été accepté par le comité de lecture.", 'The article was accepted by the peer review board.', 'The paper was accepted by the editorial board.'],
       ["Le plagiat est considéré comme une faute grave.", 'Plagiarism is considered a serious offence.', 'Plagiarism is regarded as a grave fault.'],
-      ["Selon Dupont, à savoir, les sources sont peu fiables.", 'According to Dupont, namely, the sources are unreliable.', 'According to Dupont, that is, the sources are not very reliable.'],
+      ["Selon Dupont, les sources sont peu fiables, à savoir non vérifiées.", 'According to Dupont, the sources are unreliable, namely unverified.', 'According to Dupont, the sources are not very reliable, that is, not checked.'],
     ]),
   ], { title: 'Le rapport', lines: [
     ['Professeure', "J'ai lu votre mémoire. L'hypothèse est intéressante.", 'I have read your dissertation. The hypothesis is interesting.'],
@@ -292,7 +292,7 @@ C.units.push(
       ['à un cheveu', 'within a hair’s breadth', 'by a hair'],
       ['dresser', 'to stand up (raise)', 'to stand up', 'to raise'],
     ], [
-      ["Quand j'ai appris qu'il était vivant, on m'a ôté un poids.", 'When I learned he was alive, a weight was lifted off me.', 'When I found out he was alive, it took a weight off my mind.'],
+      ["Quand j'ai appris qu'il était vivant, ça m'a ôté un poids.", 'When I learned he was alive, a weight was lifted off me.', 'When I found out he was alive, it took a weight off my mind.'],
       ["Je veux en avoir le cœur net.", 'I want to get to the bottom of it.', 'I want to be sure about it.'],
       ["Cette musique me donne la chair de poule.", 'This music gives me goosebumps.', 'This music gives me goose bumps.'],
       ["Il est passé à un cheveu de la catastrophe.", 'He came within a hair’s breadth of disaster.', 'He came within a hair of catastrophe.'],
@@ -513,7 +513,7 @@ C.units.push(
       ['oreille', 'ear (for language)', 'ear', 'an ear'],
     ], [
       ["Ta prononciation est presque parfaite.", 'Your pronunciation is almost perfect.', 'Your pronunciation is nearly perfect.'],
-      ["Les liaisons sont le plus difficile en français.", 'Liaisons are the hardest thing in French.', 'Liaison is the hardest part of French.'],
+      ["Les liaisons sont ce qu'il y a de plus difficile en français.", 'Liaisons are the hardest thing in French.', 'Liaison is the hardest part of French.'],
       ["Elle parle couramment, mais on entend tout de même qu'elle n'est pas d'ici.", 'She speaks fluently, but you can still hear she is not from here.', 'She speaks fluently, yet one can still tell she is not from here.'],
       ["Même les locuteurs natifs ne connaissent pas toutes les règles.", 'Even native speakers do not know all the rules.', 'Not even native speakers know every rule.'],
       ["L'oreille se forme en lisant et en écoutant.", 'An ear for the language is formed by reading and listening.', 'Your ear develops through reading and listening.'],
@@ -528,6 +528,7 @@ C.units.push(
   ], q: [['What does the shopkeeper think at first?', ['That Emma is from Paris', 'That Emma is a tourist', 'That Emma is his neighbour']], ['How long has Emma studied French?', ['Five years', 'One year', 'Ten years']], ['What gives Emma away?', ['Liaisons when she is stressed', 'Her vocabulary', 'Her clothes']]] }),
 );
 Object.assign(C.gloss, {
+  "vérifiées": "verified",
   "tracasse": "bothers, nags",
   "réserves": "reservations",
   "mesurée": "measured (f.)",

@@ -102,7 +102,7 @@ C.units.push(
       ['Библиографија се наводи по абецедном реду.', 'The bibliography is listed in alphabetical order.', 'The bibliography is given in alphabetical order.'],
       ['Рад је прошао рецензију без већих примедби.', 'The paper passed peer review without major objections.', 'The paper went through review without any major comments.'],
       ['Плагијат се у науци сматра тешким прекршајем.', 'In science plagiarism is considered a serious offence.', 'Plagiarism is regarded as a grave offence in academia.'],
-      ['Према Петровићу, наиме, извори су непоуздани.', 'According to Petrović, namely, the sources are unreliable.', 'According to Petrović, that is, the sources are unreliable.'],
+      ['Према Петровићу, извори нису поуздани, наиме, нису проверени.', 'According to Petrović, the sources are not reliable: namely, they have not been checked.', 'According to Petrović the sources are unreliable, that is, they have not been verified.'],
     ]),
   ], { title: 'Рецензија', lines: [
     ['Професорка', 'Прочитала сам ваш рад. Хипотеза је занимљива.', 'I have read your paper. The hypothesis is interesting.'],
@@ -373,7 +373,7 @@ C.units.push(
 
   U('Poetry and style', 'Reading poems, metaphor and the sound of language', `
     <h3>Poetic word order</h3>
-    <p>Poetry inverts freely and drops auxiliaries: <b>Зашто ме ниси звала</b> → <b>Што не зва ме</b>. The aorist and short adjectives are common: <b>Све прође</b> (everything passed).</p>
+    <p>Poetry moves words around freely: <b>Где си, драга, ноћас?</b> (where are you tonight, my dear?) puts the address in the middle. The aorist and short adjective forms are common: <b>Све прође</b> (everything passed), <b>млад</b> instead of <b>млади</b>.</p>
     <h3>Talking about style</h3>
     <p><b>стих</b> (line of verse), <b>строфа</b> (stanza), <b>рима</b> (rhyme), <b>ритам</b> (rhythm), <b>песничка слика</b> (poetic image).</p>`, [
     L('Verse', [
@@ -525,6 +525,7 @@ C.units.push(
   ], q: [['What does the shopkeeper think at first?', ['That Ema is from Belgrade', 'That Ema is a tourist', 'That Ema is his neighbour']], ['How long has Ema studied Serbian?', ['Five years', 'One year', 'Ten years']], ['What gives Ema away?', ['Her stress when she is excited', 'Her vocabulary', 'Her clothes']]] }),
 );
 Object.assign(C.gloss, {
+  "проверени": "checked, verified",
   "мира": "peace (не да мира = will not let rest)",
   "изнео": "put forward, stated",
   "одређене": "certain",

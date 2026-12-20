@@ -36,7 +36,7 @@ C.units.push(
       ['他|没|听出|讽刺|的|意思，|还|生气|了。', 'tā|méi|tīngchū|fěngcì|de|yìsi|hái|shēngqì|le', 'He did not catch the irony and even got angry.', 'He missed the irony and got upset.'],
       ['她|的|语气|里|带着|一点|嘲笑。', 'tā|de|yǔqì|lǐ|dàizhe|yìdiǎn|cháoxiào', 'Her tone carried a little mockery.', 'There was a hint of mockery in her tone.'],
       ['别|说话|这么|尖刻，|我|只是|问问。', 'bié|shuōhuà|zhème|jiānkè|wǒ|zhǐshì|wènwen', 'Do not speak so caustically, I was only asking.', 'Do not be so cutting, I was just asking.'],
-      ['这|句|话|不能|从|字面|上|理解，|要|听|言外之意。', 'zhè|jù|huà|bùnéng|cóng|zìmiàn|shang|lǐjiě|yào|tīng|yán wài zhī yì', 'This sentence cannot be taken literally; you have to hear the implication.', 'You should not understand this literally; listen for what is left unsaid.'],
+      ['这|句|话|不能|从|字面|上|理解，|要|体会|言外之意。', 'zhè|jù|huà|bùnéng|cóng|zìmiàn|shang|lǐjiě|yào|tǐhuì|yán wài zhī yì', 'This sentence cannot be taken literally; you have to hear the implication.', 'You should not understand this literally; listen for what is left unsaid.'],
     ]),
     L('Understatement', [
       ['委婉', 'wěiwǎn', 'tactful (euphemistic)', 'tactful', 'euphemistic', 'indirect'],
@@ -395,7 +395,7 @@ C.units.push(
       ['拟人', 'nǐrén', 'personification'],
       ['用典', 'yòngdiǎn', 'to use allusions (allusion)', 'allusion', 'to use allusions'],
     ], [
-      ['"愁"|像|一|江|春水，|这|是|比喻。', 'chóu|xiàng|yì|jiāng|chūnshuǐ|zhè|shì|bǐyù', 'Sorrow like a river of spring water: this is a metaphor.', 'Comparing sorrow to a river in spring is a figure of speech.'],
+      ['"愁"|像|一|江|春水，|这|是|比喻。', 'chóu|xiàng|yì|jiāng|chūnshuǐ|zhè|shì|bǐyù', 'Sorrow like a river of spring water: this is a figure of speech.', 'Comparing sorrow to a river in spring is a simile.'],
       ['月亮|是|思乡|的|意象。', 'yuèliang|shì|sīxiāng|de|yìxiàng', 'The moon is an image of homesickness.', 'The moon is the image of longing for home.'],
       ['这|首|诗|的|意境|很|美。', 'zhè|shǒu|shī|de|yìjìng|hěn|měi', 'The mood of this poem is very beautiful.', 'This poem has a beautiful atmosphere.'],
       ['梅花|象征|坚强。', 'méihuā|xiàngzhēng|jiānqiáng', 'Plum blossom symbolises strength.', 'The plum blossom is a symbol of resilience.'],
@@ -416,7 +416,7 @@ C.units.push(
     ['老师', '"床前明月光"，这首诗的主要意象是什么？', '"Chuáng qián míng yuè guāng", zhè shǒu shī de zhǔyào yìxiàng shì shénme?', '"Before my bed, bright moonlight": what is the main image in this poem?'],
     ['小红', '是月亮。它象征思乡。', 'Shì yuèliang. Tā xiàngzhēng sīxiāng.', 'The moon. It symbolises homesickness.'],
     ['老师', '很好。那"疑是地上霜"呢？', 'Hěn hǎo. Nà "yí shì dì shàng shuāng" ne?', 'Very good. And "I take it for frost on the ground"?'],
-    ['小红', '是比喻，月光像霜一样。', 'Shì bǐyù, yuèguāng xiàng shuāng yíyàng.', 'It is a metaphor: the moonlight is like frost.'],
+    ['小红', '是比喻，月光像霜一样。', 'Shì bǐyù, yuèguāng xiàng shuāng yíyàng.', 'It is a simile: the moonlight is like frost.'],
     ['老师', '对。语言很简练，可是意境很深。', 'Duì. Yǔyán hěn jiǎnliàn, kěshì yìjìng hěn shēn.', 'Right. The language is very concise, but the mood is deep.'],
     ['小红', '难怪每个中国人都会背。', 'Nánguài měi ge Zhōngguórén dōu huì bèi.', 'No wonder every Chinese person can recite it.'],
   ], q: [['What is the poem’s main image?', ['The moon', 'A river', 'A mountain']], ['What does it symbolise?', ['Homesickness', 'Love', 'War']], ['What is the moonlight compared to?', ['Frost', 'Snow', 'Water']]] }),
@@ -525,6 +525,7 @@ C.units.push(
   ], q: [['What does the shop owner think at first?', ['That Emma is from Beijing', 'That Emma is a tourist', 'That Emma is his neighbour']], ['How long has Emma studied Chinese?', ['Five years', 'One year', 'Ten years']], ['What goes wrong when Emma is nervous?', ['Her tones', 'Her vocabulary', 'Her grammar']]] }),
 );
 Object.assign(C.gloss, {
+  "体会": "to sense, to appreciate",
   "表面上": "on the surface",
   "正常": "normal",
   "总": "always, keep",

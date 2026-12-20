@@ -102,7 +102,7 @@ C.units.push(
       ['Список литературы составляется в алфавитном порядке.', 'The bibliography is compiled in alphabetical order.', 'The reference list is arranged alphabetically.'],
       ['Рецензент не нашёл серьёзных недостатков.', 'The reviewer found no serious shortcomings.', 'The referee did not find any serious flaws.'],
       ['Некорректное заимствование считается грубым нарушением.', 'Improper borrowing is considered a gross violation.', 'Improper borrowing is regarded as a serious breach.'],
-      ['По мнению Петрова, а именно, источники ненадёжны.', 'In Petrov’s opinion, namely, the sources are unreliable.', 'According to Petrov, that is, the sources are unreliable.'],
+      ['По мнению Петрова, источники ненадёжны, а именно не проверены.', 'In Petrov’s opinion the sources are unreliable, namely unverified.', 'According to Petrov, the sources are unreliable, that is, not checked.'],
     ]),
   ], { title: 'Рецензия', lines: [
     ['Профессор', 'Я прочитала вашу статью. Гипотеза интересная.', 'I have read your article. The hypothesis is interesting.'],
@@ -449,9 +449,9 @@ C.units.push(
       ['бывший', 'former', 'ex-'],
     ], [
       ['Культурное наследие принадлежит всем нам.', 'Cultural heritage belongs to all of us.', 'The cultural heritage belongs to us all.'],
-      ['Наши предки жили землёй.', 'Our ancestors lived off the land.', 'Our forebears lived off the land.'],
+      ['Наши предки жили сельским хозяйством.', 'Our ancestors lived by farming.', 'Our forebears lived off the land.'],
       ['Этот обряд сохраняется только в деревнях.', 'This rite is preserved only in the villages.', 'This ritual survives only in villages.'],
-      ['В бывшем заводе теперь музей.', 'The former factory is now a museum.', 'There is now a museum in the former factory.'],
+      ['В здании бывшего завода теперь музей.', 'The former factory building is now a museum.', 'There is now a museum in the former factory.'],
     ]),
     L('Legacy', [
       ['архив', 'archive', 'archives'],
@@ -489,7 +489,7 @@ C.units.push(
     ], [
       ['Пожалуй, я с тобой соглашусь.', 'I suppose I will agree with you.', 'Perhaps I will agree with you.'],
       ['Именно это я и хотел сказать.', 'That is precisely what I wanted to say.', 'That is exactly what I meant to say.'],
-      ['Даже он не знал ответа, тем более я.', 'Even he did not know the answer, let alone me.', 'Not even he knew the answer, much less me.'],
+      ['Даже он не знал ответа, а я тем более.', 'Even he did not know the answer, let alone me.', 'Not even he knew the answer, much less me.'],
       ['Я лишь теперь понимаю, что ты имел в виду.', 'Only now do I understand what you meant.', 'I am only now realising what you meant.'],
       ['Всё-таки он лучше, чем я ожидал.', 'He is better than I expected, after all.', 'He is nevertheless better than I expected.'],
     ]),
@@ -528,6 +528,11 @@ C.units.push(
   ], q: [['What does the shopkeeper think at first?', ['That Emma is from Moscow', 'That Emma is a tourist', 'That Emma is his neighbour']], ['How long has Emma studied Russian?', ['Five years', 'One year', 'Ten years']], ['What gives Emma away?', ['Her stress when she is nervous', 'Her vocabulary', 'Her clothes']]] }),
 );
 Object.assign(C.gloss, {
+  "проверены": "checked, verified",
+  "сельским": "agricultural (сельское хозяйство = farming)",
+  "хозяйством": "economy (сельское хозяйство = farming)",
+  "здании": "building (in the)",
+  "бывшего": "former (of the)",
   "порядке": "order (в порядке = fine)",
   "тревожит": "worries, bothers",
   "высказал": "expressed, gave",
