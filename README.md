@@ -58,9 +58,15 @@ requests: the font is bundled, and progress is saved only in your browser's loca
 - "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
 
 ### More ways to learn (Practice and Grammar tabs)
-- **Reading:** 6 longer texts per language (letters, articles and opinion pieces, A2 to B2), 12–14 sentences each,
+- **Reading:** 20 texts per language, from A1 (my family, my day, my town) through A2–B1 (letters, a complaint, a concert review)
+  to B2 (articles and opinion pieces on remote work, sleep, emigration and cities), 10–14 sentences each,
   with hover hints (Serbian, Russian, French), pinyin (Chinese), an English toggle per sentence, read-aloud and comprehension questions.
   Each text opens once you pass the matching unit's checkpoint.
+- **Listening:** hear a unit dialogue or a reading text with the text hidden, at normal or slow speed, then answer the questions;
+  open the text only if you get stuck. Needs a voice for the language on your device.
+- **Word packs:** 20 themed vocabulary packs per language (A1–B2: everyday verbs, the home, health, work, media, politics,
+  the economy, abstract ideas and more), about 800–890 extra words per course on top of the lessons. Each session teaches a few
+  new words and reviews known ones; learned words then join Smart review and Flashcards.
 - **Grammar:** 21 topics per language (A1–B2) with explanations, tables and fill-in-the-gap drills
   (about 470 drills in all), plus verb tables (present and past) and conjugation drills for 14–15
   common verbs per language. Chinese has no conjugation, so it gets particles, measure words and word order instead.
@@ -100,7 +106,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the data format and how to add lesson
 Corrections from native speakers are especially welcome.
 
 ## Files
-- `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`, then `*-a2.js`, `*-b1.js`, `*-b2.js` and the reading texts in `*-read.js`: course content
+- `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`, then `*-a2.js`, `*-b1.js`, `*-b2.js` the reading texts in `*-read.js` and `*-read2.js`, and the word packs in `*-words.js`: course content
   (the `-ext` files add lessons 3, units 7–10 and stories; new lessons are appended so saved progress stays valid)
 - `js/app.js`: the app; `css/style.css`: styles; `css/fonts.css` + `fonts/`: the bundled Rubik font
 - `js/grammar.js`: grammar topics, drills and verb tables for all four languages

@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-read', 'sr-words', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-read', 'ru-words', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-read', 'zh-words', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-read', 'fr-words']) if (!f.endsWith('-words') || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-read', 'sr-words', 'sr-read2', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-read', 'ru-words', 'ru-read2', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-read', 'zh-words', 'zh-read2', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-read', 'fr-words', 'fr-read2']) if (!/-(words|read2)$/.test(f) || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
 for (const f of ['grammar', 'grammar-ext', 'grammar-b2']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
 const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;

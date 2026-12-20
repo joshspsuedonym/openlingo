@@ -32,6 +32,12 @@ async function step(wrong, tag) {
     const ans = await page.evaluate(() => window.__OL.sess.cur.ans);
     const pickI = wrong ? (ans + 1) % (await page.$$('.opt')).length : ans;
     await page.click(`.opt[data-opt="${pickI}"]`); await page.click('#sx-check');
+  } else if (k === 'match') {
+    const ids = await page.evaluate(() => window.__OL.sess.cur.pairs.map(p => p.id));
+    for (const id of ids) { await page.click(`.mt[data-m="l"][data-id="${id}"]`); await page.click(`.mt[data-m="r"][data-id="${id}"]`); }
+  } else if (k === 'type') {
+    const a = await page.evaluate(() => window.__OL.sess.cur.accepts[0]);
+    await page.fill('#sx-text', wrong ? 'xyz' : a); await page.click('#sx-check');
   } else if (k === 'write') {
     const a = await page.evaluate(() => window.__OL.sess.cur.answers[0].replace(/\|/g, ''));
     await page.fill('#sx-text', wrong ? 'xyz' : a); await page.click('#sx-check');
@@ -50,7 +56,11 @@ async function step(wrong, tag) {
     if (!shotted.has(key + '2')) { shotted.add(key + '2'); await shot('m-' + key + '-reveal'); }
     await page.click(wrong ? '#sx-selfbad' : '#sx-selfok');
   } else if (k === 'story') {
-    if (!shotted.has(key + 'en')) { shotted.add(key + 'en'); await page.click('.st-line .st-tr'); await shot('m-' + key + '-en'); }
+    if (!shotted.has(key + 'en')) {
+      shotted.add(key + 'en');
+      if (await page.evaluate(() => window.__OL.sess.cur.listen)) await page.click('#sx-body .st-again summary');   // listening hides the text
+      await page.click('.st-line .st-tr'); await shot('m-' + key + '-en');
+    }
     await page.click('#sx-story');
     return 'next';
   } else if (k === 'card') {
@@ -131,6 +141,23 @@ for (const cid of ['sr', 'ru', 'zh', 'fr']) {
   const nDone = await page.evaluate(id => Object.keys(window.__OL.S().c[id].read || {}).length, cid);
   console.log(cid, `readings: ${nDone} of ${nRead} done`);
   if (nDone !== nRead || nRead < 4) errors.push(cid + ' readings not all marked done');
+  // word packs: the sheet lists them, and a session puts pack words into spaced repetition
+  await page.evaluate(() => { location.hash = 'learn'; }); await page.evaluate(() => { location.hash = 'practice'; });
+  await page.click('[data-packs]'); await shot(`m-${cid}-packs-sheet`);
+  const nPack = await page.$$eval('[data-start-pack]', b => b.length);
+  const p0 = await page.$eval('[data-start-pack]:not([disabled])', b => b.dataset.startPack);
+  await page.click(`[data-start-pack="${p0}"]`);
+  console.log(cid, `pack (${nPack} packs):`, await play(`${cid}-pack`, 1));
+  const packSeen = await page.evaluate(([id, p]) => window.__OL.COURSES[id].packs[p].words.filter(w => window.__OL.S().c[id].srs[w.id]).length, [cid, +p0]);
+  if (packSeen < 5) errors.push(cid + ' pack words not added to review');
+  // listening: a dialogue and a text, heard first; works without a voice (questions still answerable)
+  for (const key of ['s0', 'r0']) {
+    await page.evaluate(([k]) => window.__OL.startSession('listen', { key: k }), [key]);
+    const r = await play(`${cid}-listen-${key}`, key === 's0' ? 1 : -1);
+    if (key === 's0') { console.log(cid, 'listening:', r); }
+  }
+  const lis = await page.evaluate(id => Object.keys(window.__OL.S().c[id].lis || {}).sort().join(','), cid);
+  if (lis !== 'r0,s0') errors.push(cid + ' listening not marked done: ' + lis);
   const st = await page.evaluate(id => window.__OL.S().c[id].gram, cid);
   if (Object.keys(st || {}).length !== topics.length) errors.push(cid + ' grammar topics not all marked done');
 }
