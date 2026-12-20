@@ -15,6 +15,8 @@ Free, offline language courses for **Serbian**, **Russian**, **Mandarin Chinese*
 
 Open `index.html` in any modern browser. No install, no account, no tracking and no network
 requests: the font is bundled, and progress is saved only in your browser's local storage.
+On the live site the app also works offline after the first visit, and you can install it on a phone
+or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
 
 ## What's inside
 - A learning path per language covering the CEFR A1, A2, B1, B2 and C1 topics: 50 units, 150 lessons, 50 stories and
@@ -61,6 +63,8 @@ requests: the font is bundled, and progress is saved only in your browser's loca
 - Mistakes come back at the end of a lesson; typos in longer words are forgiven;
   "My answer should be accepted" remembers your alternative translation
 - "Jump here" test to skip ahead, keyboard shortcuts (1–4, Enter, Backspace, Esc), dark mode
+- Each unit shows its CEFR level (A1–C1) on the learning path
+- Checked with axe for WCAG 2 AA in light and dark mode: colour contrast, labels and roles
 
 ### More ways to learn (Practice and Grammar tabs)
 - **Reading:** 25 texts per language, from A1 (my family, my day, my town) through A2–B1 (letters, a complaint, a concert review)
@@ -116,6 +120,7 @@ Corrections from native speakers are especially welcome.
 - `js/courses/sr.js` + `sr-ext.js`, `ru.js` + `ru-ext.js`, `zh.js` + `zh-ext.js`, `fr.js`, then `*-a2.js`, `*-b1.js`, `*-b2.js`, `*-c1.js`, the reading texts in `*-read.js`, `*-read2.js` and `*-read3.js`, and the word packs in `*-words.js`: course content
   (the `-ext` files add lessons 3, units 7–10 and stories; new lessons are appended so saved progress stays valid)
 - `js/app.js`: the app; `css/style.css`: styles; `css/fonts.css` + `fonts/`: the bundled Rubik font
+- `sw.js`: the service worker that caches the app for offline use; `manifest.webmanifest` + `icons/`: install icons and the link preview image
 - `js/grammar.js`: grammar topics, drills and verb tables for all four languages
 - `tests/validate.mjs`: checks course and grammar data; `tests/e2e.mjs`: browser playthrough;
   `tests/modes.mjs`: grammar and practice modes

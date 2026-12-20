@@ -183,5 +183,12 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   if (!zh && (G.pron || []).length !== 6) err(`${id} grammar needs 6 pronouns`);
   console.log(`${id} grammar: ${G.topics.length} topics, ${nd} drills, ${(G.verbs || []).length} verbs`);
 }
+// the service worker must cache every file index.html loads, or the app breaks offline
+{
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const need = [...html.matchAll(/(?:href|src)="((?:css|js|icons)\/[^"]+|manifest\.webmanifest)"/g)].map(m => m[1]);
+  need.forEach(f => { if (!sw.includes(`'${f}'`)) err(`sw.js does not cache ${f}`); });
+  [...sw.matchAll(/^  '([^']+)',$/gm)].map(m => m[1]).filter(f => f !== './').forEach(f => { if (!fs.existsSync(path.join(root, f))) err(`sw.js caches a missing file: ${f}`); });
+}
 console.log(`\n${errors} errors, ${warns} warnings`);
 process.exit(errors ? 1 : 0);

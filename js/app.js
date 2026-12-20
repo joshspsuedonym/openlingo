@@ -968,7 +968,7 @@ function startAudio() {
   $('#sess').hidden = false;
   $('#sess').innerHTML = `
     <div class="sx-top"><button class="icon-btn" id="sx-quit" aria-label="End the audio lesson">${I.x}</button>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="au-bar"><i id="au-fill"></i></div><span class="au-count" id="au-count"></span></div>
+      <div class="bar" role="progressbar" aria-label="Audio lesson progress" aria-valuemin="0" aria-valuemax="100" id="au-bar"><i id="au-fill"></i></div><span class="au-count" id="au-count"></span></div>
     <div class="sx-main"><div class="sx-inner au">
       <span class="au-ic">${I.headphones}</span>
       <h2 class="sx-title">Audio lesson</h2>
@@ -1075,7 +1075,7 @@ function drawSession() {
   $('#sess').innerHTML = `
     <div class="sx-top">
       <button class="icon-btn" id="sx-quit" aria-label="Quit">${I.x}</button>
-      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i>${sess.combo >= 3 ? `<b class="combo">${sess.combo} in a row</b>` : ''}</div>
+      <div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i>${sess.combo >= 3 ? `<b class="combo">${sess.combo} in a row</b>` : ''}</div>
       ${lifeHtml}
     </div>
     <div class="sx-main"><div class="sx-inner">
@@ -1551,7 +1551,7 @@ function viewLearn() {
     const off = OFF[idx++ % OFF.length];
     return `<section class="unit ${open ? '' : 'locked'}">
       <header class="ubar">
-        <div><small>Unit ${u + 1}</small><h2>${esc(U.title)}</h2><p>${esc(U.desc)}</p></div>
+        <div><small>Unit ${u + 1} · ${['A1', 'A2', 'B1', 'B2', 'C1'][Math.min(4, Math.floor(u / 10))]}</small><h2>${esc(U.title)}</h2><p>${esc(U.desc)}</p></div>
         <div class="ubar-btns"><button class="btn light" data-tips="${u}">${I.book}<span>Tips</span></button>${!open ? `<button class="btn light" data-jump="${u}">Jump here</button>` : ''}</div>
       </header>
       <div class="nodes">${nodes}${storyNode}
@@ -1714,7 +1714,7 @@ function openReading() {
   }).join('');
   sheet(`<h3>Reading</h3><p class="muted">Longer texts at your level. Read the whole text, then answer questions about it. Each one opens when you pass the checkpoint of the unit it builds on.</p><div class="rp-list">${rows}</div><div class="end-btns"><button class="btn ghost" data-close>Close</button></div>`);
 }
-function bars(n) { return `<span class="bars" aria-label="Strength ${n} of 4">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`; }
+function bars(n) { return `<span class="bars" role="img" aria-label="Strength ${n} of 4">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`; }
 function wordRow(c, w, open) {
   const r = roman(w.t, w.r, c);
   return `<div class="wrow ${open ? '' : 'dim'}"><button class="say small" data-say="${esc(w.t)}" aria-label="Play ${esc(w.t)}">${I.speaker}</button><div class="wt"><b>${esc(show(w.t, c))}</b>${r ? `<small>${esc(r)}</small>` : ''}</div><div class="we">${esc(w.e)}</div>${bars(strength(c, w))}</div>`;
@@ -1760,7 +1760,7 @@ function viewSettings() {
   const voiceRows = ORDER.map(id => { const c = COURSES[id], v = voiceFor(c); return `<div class="row-set"><span><b>${esc(c.name)}</b><small>${v ? `${esc(v.name)} (${esc(v.lang)})${id === 'sr' && !/^sr/i.test(v.lang) ? ': reads Serbian in Latin script' : ''}` : 'No voice installed: listening exercises are replaced'}</small></span><button class="btn light" data-say-test="${id}" ${v ? '' : 'disabled'}>Test</button></div>`; }).join('');
   return `<div class="page narrow"><header class="page-h"><div><h1>Settings</h1></div></header>
     <section class="set-group"><h2>Lessons</h2>
-      <div class="row-set"><span><b>Daily goal</b></span><select id="set-goal">${[10, 20, 30, 50].map(g => `<option value="${g}" ${st.goal === g ? 'selected' : ''}>${g} XP</option>`).join('')}</select></div>
+      <div class="row-set"><span><b>Daily goal</b></span><select id="set-goal" aria-label="Daily goal">${[10, 20, 30, 50].map(g => `<option value="${g}" ${st.goal === g ? 'selected' : ''}>${g} XP</option>`).join('')}</select></div>
       ${sw('set-sound', st.sound, 'Sound effects')}
       ${sw('set-autoplay', st.autoplay, 'Play audio automatically')}
       ${sw('set-unlimited', st.unlimited, 'Unlimited hearts', 'Mistakes never stop a lesson')}
@@ -1774,7 +1774,7 @@ function viewSettings() {
         : '<p class="muted small">This browser has no speech recognition, so speaking practice uses recording and comparing instead. Nothing leaves your device.</p>'}
     </section>
     <section class="set-group"><h2>Audio</h2>
-      <div class="row-set"><span><b>Speech speed</b></span><select id="set-rate">${[[0.7, 'Slow'], [0.9, 'Normal'], [1, 'Fast']].map(([r, n]) => `<option value="${r}" ${st.rate === r ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="row-set"><span><b>Speech speed</b></span><select id="set-rate" aria-label="Speech speed">${[[0.7, 'Slow'], [0.9, 'Normal'], [1, 'Fast']].map(([r, n]) => `<option value="${r}" ${st.rate === r ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       ${voiceRows}
       <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French and Serbian or Croatian. Reload OpenLingo afterwards.</p>
     </section>

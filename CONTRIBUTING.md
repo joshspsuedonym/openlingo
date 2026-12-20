@@ -20,6 +20,8 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 ## Where things are
 | Path | What |
 | --- | --- |
+| `sw.js` | Offline cache. If you add a script or stylesheet to `index.html`, add it to `FILES` here too and bump `V` (`npm test` checks the list) |
+| `manifest.webmanifest`, `icons/` | App install info, icons and the link preview image |
 | `js/courses/sr.js`, `ru.js`, `zh.js` | Units 1–6, lessons 1–2 of each course |
 | `js/courses/*-ext.js` | Third lessons for units 1–6, units 7–10, and the stories |
 | `js/courses/fr.js` | French units 1–10 (A1) |
