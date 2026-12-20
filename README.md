@@ -17,8 +17,9 @@ Open `index.html` in any modern browser. No install, no account, no tracking and
 requests: the font is bundled, and progress is saved only in your browser's local storage.
 
 ## What's inside
-- A learning path per language covering the CEFR A1, A2, B1 and B2 topics: 40 units, 120 lessons, 40 stories and
-  40 unit checkpoints. Each lesson has 3 levels. About 760 words and 680 sentences per course.
+- A learning path per language covering the CEFR A1, A2, B1, B2 and C1 topics: 50 units, 150 lessons, 50 stories and
+  50 unit checkpoints. Each lesson has 3 levels. About 930–950 words and 830–840 sentences per course in the lessons,
+  plus about 800–880 more in the word packs.
   Units 1–10 (A1):
   1. Greetings (hello, introductions, nationalities)
   2. Family (family, friends, age and looks)
@@ -41,6 +42,10 @@ requests: the font is bundled, and progress is saved only in your browser's loca
   Units 31–40 (B2): careers, the media, science and health, climate and energy, society and migration,
   rights and justice, the economy, arts and criticism, history and identity, and debate. Their stories
   are longer (eight lines).
+
+  Units 41–50 (C1): leadership, persuasion and rhetoric, law and official language, the mind,
+  international relations, technology and ethics, language and literature (idioms, register, the literary
+  past tenses), medicine and bioethics, cities and architecture, and values and ideas.
 - Grammar tips for every unit, in the order the syllabi below introduce it
   (e.g. cases for Serbian and Russian, measure words and 了/过 for Chinese, passé composé for French)
 - Stories: a short dialogue per unit, revealed line by line with audio, hover hints and a

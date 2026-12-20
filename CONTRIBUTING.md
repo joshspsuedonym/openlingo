@@ -26,6 +26,7 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | `js/courses/*-a2.js` | Units 11–20 (A2) of each course, with stories and hints |
 | `js/courses/*-b1.js` | Units 21–30 (B1) of each course, with stories and hints |
 | `js/courses/*-b2.js` | Units 31–40 (B2) of each course, with longer stories and hints |
+| `js/courses/*-c1.js` | Units 41–50 (C1) of each course |
 | `js/courses/*-read.js`, `*-read2.js` | Reading texts (20 per course, A1–B2) and their extra hover hints |
 | `js/courses/*-words.js` | Word packs: themed extra vocabulary (20 packs per course) |
 | `js/grammar.js` | Grammar topics (A1 and some A2), drills and verb tables |
