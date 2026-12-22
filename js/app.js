@@ -1551,7 +1551,7 @@ function viewLearn() {
     const off = OFF[idx++ % OFF.length];
     return `<section class="unit ${open ? '' : 'locked'}">
       <header class="ubar">
-        <div><small>Unit ${u + 1} · ${['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][Math.min(5, Math.floor(u / 10))]}</small><h2>${esc(U.title)}</h2><p>${esc(U.desc)}</p></div>
+        <div><h2>${esc(U.title)}</h2><p>${esc(U.desc)}</p><small>Unit ${u + 1} · ${['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][Math.min(5, Math.floor(u / 10))]}</small></div>
         <div class="ubar-btns"><button class="btn light" data-tips="${u}">${I.book}<span>Tips</span></button>${!open ? `<button class="btn light" data-jump="${u}">Jump here</button>` : ''}</div>
       </header>
       <div class="nodes">${nodes}${storyNode}
@@ -1805,7 +1805,7 @@ function openNode(u, l) {
   const c = C(), L = c.units[u].lessons[l], lv = lvl(c.id, u, l), open = lessonOpen(c, u, l);
   if (!open) return sheet(`<h3>${esc(L.title)}</h3><p class="muted">Finish the lessons before this one to unlock it.</p><div class="end-btns"><button class="btn ghost" data-close>OK</button></div>`);
   const words = L.words.map(w => `<span class="chip">${esc(show(w.t, c))}</span>`).join('');
-  sheet(`<small class="muted">Unit ${u + 1} · Lesson ${l + 1}</small><h3>${esc(L.title)}</h3>
+  sheet(`<h3>${esc(L.title)}</h3><small class="muted sheet-meta">Unit ${u + 1} · Lesson ${l + 1}</small>
     <div class="lv-dots">${[1, 2, 3].map(i => `<i class="${i <= lv ? 'on' : ''}"></i>`).join('')}<span>${lv >= 3 ? 'Mastered' : `Level ${lv} of 3`}</span></div>
     <p class="muted">${lv === 0 ? 'New words in this lesson:' : lv >= 3 ? 'You have mastered this lesson. Replay it any time for review.' : 'Each level asks for more: building sentences, then typing them.'}</p>
     <div class="chips">${words}</div>
