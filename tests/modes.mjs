@@ -203,6 +203,25 @@ const checks = await page.evaluate(() => {
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 
+// Spanish verb practice types some past forms, accents required; other courses only choose them
+const past = await page.evaluate(() => {
+  const { buildConj, checkTarget, COURSES } = window.__OL, plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const errs = []; let typed = 0, accented = 0;
+  for (const id of ['es', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
+    const c = COURSES[id], q = buildConj(c, null).filter(e => /past tense/.test(e.prompt)), w = q.filter(e => e.k === 'write');
+    if (q.length !== 3 || w.length !== (id === 'es' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
+    for (const e of w) {
+      const a = e.answers[0], ok = t => checkTarget(c, t, e.answers, e.item, e.mode === 'conj').ok;
+      typed++;
+      if (!c.gram.verbs.some(v => v[3].includes(a)) || !ok(a)) errs.push('rejected ' + a);
+      if (plain(a) !== a) { accented++; if (ok(plain(a))) errs.push('accepted without accent ' + a); }
+    }
+  }
+  return { typed, accented, errs: [...new Set(errs)] };
+});
+if (past.errs.length || !past.accented) throw new Error('typed past forms FAILED ' + JSON.stringify(past));
+console.log(`typed past forms: ${past.typed} passed, ${past.accented} with accents`);
+
 // mobile and dark screens
 await page.setViewportSize({ width: 390, height: 844 });
 await page.evaluate(() => { location.hash = 'grammar'; }); await shot('m-mobile-grammar');

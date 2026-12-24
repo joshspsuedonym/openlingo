@@ -687,13 +687,16 @@ function mkConj(c, v, i, typed) {
   const opts = shuffle([form, ...pick([...new Set(v[2].filter(f => f !== form))], 3)]);
   return { k: 'mc', title: 'Choose the right form', prompt, opts: opts.map(o => ({ html: esc(show(o, c)) })), ans: opts.indexOf(form), sol, speakAfter: say };
 }
-function mkPast(c, v) {
+function mkPast(c, v, typed) {
   const g = Math.random() * 3 | 0, i = g === 2 ? 5 : 2;
   let pron, right, wrong;
   if (c.id === 'es') {
     const k = Math.random() * 6 | 0;
     pron = c.gram.pron[k]; right = v[3][k];
     wrong = shuffle([...v[3], v[2][k]].filter(f => f !== right));
+    if (typed) return { k: 'write', mode: 'conj', title: 'Type the past form',
+      prompt: `<div class="conj-q"><span class="tgt">${esc(pron)}</span><span class="gap">?</span></div><p class="muted center">${esc(v[0])} · ${esc(v[1])} · past tense</p>`,
+      answers: [right], sol: esc(pron + ' ' + right), speakAfter: pronSay(pron) + ' ' + right };
   } else if (c.id === 'fr') {
     pron = ['il', 'elle', 'ils'][g];
     const etre = v[3] === 'être', aux = (etre ? FR_ETRE : FR_AVOIR)[i], auxW = (etre ? FR_AVOIR : FR_ETRE)[i];
@@ -715,7 +718,7 @@ function buildConj(c, vi) {
   if (!vs.length) return null;
   return Array.from({ length: 10 }, (_, k) => {
     const v = vi != null ? vs[vi] : rnd(vs);
-    return k % 3 === 2 ? mkPast(c, v) : mkConj(c, v, Math.random() * 6 | 0, k % 3 === 1);
+    return k % 3 === 2 ? mkPast(c, v, c.id === 'es' && k > 2) : mkConj(c, v, Math.random() * 6 | 0, k % 3 === 1);
   });
 }
 // ---- writing in the target language
