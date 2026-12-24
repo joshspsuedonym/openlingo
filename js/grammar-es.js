@@ -311,5 +311,13 @@ window.OL_GRAMMAR.es = {
     ['poner', 'to put', ['pongo', 'pones', 'pone', 'ponemos', 'ponéis', 'ponen'], ['puse', 'pusiste', 'puso', 'pusimos', 'pusisteis', 'pusieron']],
     ['pedir', 'to ask for', ['pido', 'pides', 'pide', 'pedimos', 'pedís', 'piden'], ['pedí', 'pediste', 'pidió', 'pedimos', 'pedisteis', 'pidieron']],
     ['dormir', 'to sleep', ['duermo', 'duermes', 'duerme', 'dormimos', 'dormís', 'duermen'], ['dormí', 'dormiste', 'durmió', 'dormimos', 'dormisteis', 'durmieron']],
+    ['trabajar', 'to work', ['trabajo', 'trabajas', 'trabaja', 'trabajamos', 'trabajáis', 'trabajan'], ['trabajé', 'trabajaste', 'trabajó', 'trabajamos', 'trabajasteis', 'trabajaron']],
+    ['comprar', 'to buy', ['compro', 'compras', 'compra', 'compramos', 'compráis', 'compran'], ['compré', 'compraste', 'compró', 'compramos', 'comprasteis', 'compraron']],
+    ['estudiar', 'to study', ['estudio', 'estudias', 'estudia', 'estudiamos', 'estudiáis', 'estudian'], ['estudié', 'estudiaste', 'estudió', 'estudiamos', 'estudiasteis', 'estudiaron']],
+    ['llegar', 'to arrive', ['llego', 'llegas', 'llega', 'llegamos', 'llegáis', 'llegan'], ['llegué', 'llegaste', 'llegó', 'llegamos', 'llegasteis', 'llegaron']],
+    ['aprender', 'to learn', ['aprendo', 'aprendes', 'aprende', 'aprendemos', 'aprendéis', 'aprenden'], ['aprendí', 'aprendiste', 'aprendió', 'aprendimos', 'aprendisteis', 'aprendieron']],
+    ['beber', 'to drink', ['bebo', 'bebes', 'bebe', 'bebemos', 'bebéis', 'beben'], ['bebí', 'bebiste', 'bebió', 'bebimos', 'bebisteis', 'bebieron']],
+    ['escribir', 'to write', ['escribo', 'escribes', 'escribe', 'escribimos', 'escribís', 'escriben'], ['escribí', 'escribiste', 'escribió', 'escribimos', 'escribisteis', 'escribieron']],
+    ['abrir', 'to open', ['abro', 'abres', 'abre', 'abrimos', 'abrís', 'abren'], ['abrí', 'abriste', 'abrió', 'abrimos', 'abristeis', 'abrieron']],
   ],
 };

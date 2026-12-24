@@ -81,7 +81,7 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
   new words and reviews known ones; learned words then join Smart review and Flashcards.
 - **Grammar:** 26–27 topics per language (A1–C2) with explanations, tables and fill-in-the-gap drills
   (about 700 drills in all). The C1 and C2 topics cover literary past tenses, participles, "no matter how"
-  constructions, register (formal, neutral and slang), written Chinese and four-character idioms, plus verb tables (present and past) and conjugation drills for 14–18
+  constructions, register (formal, neutral and slang), written Chinese and four-character idioms, plus verb tables (present and past) and conjugation drills for 14–26
   common verbs per language. Chinese has no conjugation, so it gets particles, measure words and word order instead.
 - **Audio lessons**, in the style of Pimsleur: hands-free, about 8 minutes. You hear an English phrase,
   say it out loud in the pause, then hear the answer; phrases come back at growing intervals.

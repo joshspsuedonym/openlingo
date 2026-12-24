@@ -1,7 +1,7 @@
 // OpenLingo service worker: keeps the app working offline. Files are served from the cache
 // and refreshed from the network in the background, so an update shows on the next visit.
 // tests/validate.mjs checks that FILES lists every script and stylesheet in index.html.
-const V = 'openlingo-5';
+const V = 'openlingo-6';
 const FILES = [
   './',
   'index.html',
