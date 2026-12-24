@@ -20,11 +20,11 @@ C.units.push(
       ['наскільки мені відомо', 'as far as I know'],
       ['без малого', 'almost (nearly a full)', 'almost', 'nearly'],
     ], [
-      ['Певною мірою він має рацію.', 'He is right, in a way.', 'In a way, he is right.', 'She is right, in a way.'],
-      ['Наскільки мені відомо, ніхто цього не перевіряв.', 'As far as I know, nobody has checked it.', 'As far as I know, nobody checked it.'],
-      ['Радше за все, це не випадковість.', 'Most likely it is not a coincidence.', 'Most likely this is not a coincidence.', 'It is most likely not a coincidence.', 'It is probably not a coincidence.'],
-      ['Ми чекали без малого три години.', 'We waited for almost three hours.', 'We waited nearly three hours.'],
-      ['Дозволю собі не погодитися.', 'I beg to differ.', 'I dare to doubt it.'],
+      ['Певною мірою він має рацію.', 'He is right, in a way.', 'In a way, he is right.', 'To some extent he is right.', 'To a certain extent he is right.', 'He is right to some extent.', 'He is right to a certain extent.', '~До певної міри він має рацію.'],
+      ['Наскільки мені відомо, ніхто цього не перевіряв.', 'As far as I know, nobody has checked it.', 'As far as I know, nobody checked it.', 'As far as I know, no one has checked it.', 'As far as I know, nobody has checked this.', 'As far as I am aware, nobody has checked this.', '~Наскільки я знаю, ніхто цього не перевіряв.'],
+      ['Радше за все, це не випадковість.', 'Most likely it is not a coincidence.', 'Most likely this is not a coincidence.', 'It is most likely not a coincidence.', 'It is probably not a coincidence.', 'Most likely it is no coincidence.', 'It is most likely no coincidence.', 'This is most likely not a coincidence.', 'This is probably not a coincidence.', '~Найімовірніше, це не випадковість.', '~Швидше за все, це не випадковість.', '~Скоріш за все, це не випадковість.'],
+      ['Ми чекали без малого три години.', 'We waited for almost three hours.', 'We waited nearly three hours.', 'We waited almost three hours.', 'We waited for nearly three hours.', 'We waited just under three hours.', '~Ми чекали майже три години.'],
+      ['Дозволю собі не погодитися.', 'I beg to differ.', 'Allow me to disagree.', 'I would beg to differ.', 'Permit me to disagree.', 'Let me disagree.'],
     ]),
     L('Irony', [
       ['іронія', 'irony'],
@@ -33,10 +33,10 @@ C.units.push(
       ['ніби', 'supposedly / as if', 'supposedly', 'as if'],
       ['двозначний', 'ambiguous'],
     ], [
-      ['«Геній», — сказала вона іронічно.', 'She said ironically: “A genius”.'],
-      ['Він ніби допомагає, а насправді тільки заважає.', 'He is supposedly helping, but he is only in the way.', 'She is supposedly helping, but she is only getting in the way.'],
-      ['Він не зрозумів натяку.', 'He did not get the hint.', 'He did not understand the allusion.', 'He did not take the hint.'],
-      ['Жарт був двозначний, і ніхто не засміявся.', 'The joke was ambiguous and nobody laughed.'],
+      ['«Геній», — сказала вона іронічно.', 'She said ironically: “A genius”.', '“A genius”, she said ironically.', '“Genius”, she said ironically.'],
+      ['Він ніби допомагає, а насправді тільки заважає.', 'He is supposedly helping, but he is only in the way.', 'He is supposedly helping, but he is only getting in the way.', 'He is supposedly helping, but in fact he is only getting in the way.', 'He is supposedly helping, but in reality he is only in the way.', 'He seems to be helping, but in fact he is only getting in the way.', '~Він ніби допомагає, а насправді лише заважає.'],
+      ['Він не зрозумів натяку.', 'He did not get the hint.', 'He did not understand the allusion.', 'He did not take the hint.', 'He did not understand the hint.', 'He missed the hint.', '~Він не зрозумів натяк.'],
+      ['Жарт був двозначний, і ніхто не засміявся.', 'The joke was ambiguous and nobody laughed.', 'The joke was ambiguous and no one laughed.', '~Жарт був двозначним, і ніхто не засміявся.'],
     ]),
     L('Understatement', [
       ['недомовленість', 'understatement / something left unsaid', 'understatement'],
@@ -45,11 +45,11 @@ C.units.push(
       ['непогано', 'not too badly', 'not bad'],
       ["м'яко кажучи", 'to put it mildly'],
     ], [
-      ["М'яко кажучи, він не був у захваті.", 'To put it mildly, he was not delighted.', 'To put it mildly, he was not thrilled.'],
-      ['«Непогано» для неї — найвища похвала.', 'Her highest praise is “not too bad”.', 'From her, “not too bad” is the highest praise.'],
-      ['Він висловився дуже тактовно.', 'He expressed himself very tactfully.', 'He put it very tactfully.', 'He expressed himself very guardedly.'],
-      ['Її проза тримається на недомовленості.', 'Her prose lives on what is left unsaid.', 'Her prose thrives on things left unsaid.'],
-      ['Він скупий на похвалу.', 'He is sparing with praise.', 'He is restrained in his praise.'],
+      ["М'яко кажучи, він не був у захваті.", 'To put it mildly, he was not delighted.', 'To put it mildly, he was not thrilled.', 'He was not delighted, to put it mildly.', 'He was not thrilled, to put it mildly.'],
+      ['«Непогано» для неї — найвища похвала.', 'Her highest praise is “not too bad”.', 'From her, “not too bad” is the highest praise.', 'For her, “not bad” is the highest praise.', '“Not bad” is her highest praise.', 'From her, “not bad” is the highest praise.', 'Her highest praise is “not bad”.'],
+      ['Він висловився дуже тактовно.', 'He expressed himself very tactfully.', 'He put it very tactfully.', 'He was very tactful.', 'He spoke very tactfully.', 'He expressed himself very diplomatically.', 'He put it very diplomatically.'],
+      ['Її проза тримається на недомовленості.', 'Her prose lives on what is left unsaid.', 'Her prose thrives on things left unsaid.', 'Her prose rests on what is left unsaid.', 'Her prose relies on what is left unsaid.', 'Her prose is built on what is left unsaid.'],
+      ['Він скупий на похвалу.', 'He is sparing with praise.', 'He is restrained in his praise.', 'He is stingy with praise.', 'He is sparing with his praise.'],
     ]),
   ], { title: 'Перша страва зятя', lines: [
     ['Теща', 'Сергійку, ти сам це приготував?', 'Serhiiko, did you cook this yourself?'],
@@ -76,10 +76,10 @@ C.units.push(
       ['підсумовуючи', 'to sum up', 'in summary'],
       ['дисертація', 'dissertation', 'thesis'],
     ], [
-      ['У вступі викладено мету роботи.', 'The introduction presents the aim of the paper.', 'The aim of the paper is presented in the introduction.'],
-      ['Найцікавіше ховається у виносках.', 'The most interesting things are hidden in the footnotes.'],
-      ['Анотація не може перевищувати однієї сторінки.', 'The abstract may not exceed one page.', 'The abstract must not exceed one page.'],
-      ['Підсумовуючи, гіпотезу не підтверджено.', 'To sum up, the hypothesis was not confirmed.', 'In summary, the hypothesis was not confirmed.'],
+      ['У вступі викладено мету роботи.', 'The introduction presents the aim of the paper.', 'The aim of the paper is presented in the introduction.', 'The introduction sets out the aim of the paper.', 'The introduction sets out the aim of the work.', 'The introduction states the aim of the paper.', 'The introduction presents the aim of the work.'],
+      ['Найцікавіше ховається у виносках.', 'The most interesting things are hidden in the footnotes.', 'The most interesting part is hidden in the footnotes.', 'The most interesting things hide in the footnotes.', 'The most interesting part is in the footnotes.'],
+      ['Анотація не може перевищувати однієї сторінки.', 'The abstract may not exceed one page.', 'The abstract must not exceed one page.', 'The abstract cannot exceed one page.', 'The abstract must not be longer than one page.', 'The abstract cannot be longer than one page.', '~Анотація не може перевищувати одну сторінку.'],
+      ['Підсумовуючи, гіпотезу не підтверджено.', 'To sum up, the hypothesis was not confirmed.', 'In summary, the hypothesis was not confirmed.', 'To sum up, the hypothesis has not been confirmed.', 'In summary, the hypothesis has not been confirmed.', 'In conclusion, the hypothesis was not confirmed.', '~Підсумовуючи, гіпотезу не підтвердили.'],
     ]),
     L('Argument', [
       ['гіпотеза', 'hypothesis'],
@@ -88,10 +88,10 @@ C.units.push(
       ['незаперечний', 'irrefutable', 'indisputable'],
       ['довести', 'to demonstrate', 'to show'],
     ], [
-      ['Усе міркування спирається на хибне припущення.', 'The whole line of reasoning rests on a false assumption.', 'The whole argument is based on a false assumption.'],
-      ['З цих даних не можна робити висновків про причини.', 'One cannot infer causes from these data.', 'You cannot infer causes from this data.'],
-      ['Авторка довела, що різниця істотна.', 'The author demonstrated that the difference is significant.', 'The author showed that the difference is significant.'],
-      ['Він навів незаперечні докази.', 'He presented irrefutable evidence.', 'He presented irrefutable proof.'],
+      ['Усе міркування спирається на хибне припущення.', 'The whole line of reasoning rests on a false assumption.', 'The whole argument is based on a false assumption.', 'The whole argument rests on a false assumption.', 'The entire argument rests on a false assumption.', 'The whole reasoning rests on a false assumption.', 'The whole reasoning is based on a false assumption.'],
+      ['З цих даних не можна робити висновків про причини.', 'One cannot infer causes from these data.', 'You cannot infer causes from this data.', 'You cannot draw conclusions about causes from this data.', 'You cannot draw conclusions about the causes from this data.', 'No conclusions about causes can be drawn from this data.', 'One cannot draw conclusions about causes from these data.'],
+      ['Авторка довела, що різниця істотна.', 'The author demonstrated that the difference is significant.', 'The author showed that the difference is significant.', 'The author proved that the difference is significant.', 'The author has shown that the difference is significant.', 'The author showed that the difference was significant.', '~Авторка довела, що різниця суттєва.'],
+      ['Він навів незаперечні докази.', 'He presented irrefutable evidence.', 'He presented irrefutable proof.', 'He provided irrefutable evidence.', 'He gave irrefutable evidence.', 'He provided irrefutable proof.'],
     ]),
     L('Sources', [
       ['цитата', 'quotation', 'quote'],
@@ -100,11 +100,11 @@ C.units.push(
       ['плагіат', 'plagiarism'],
       ['надійний', 'reliable', 'credible'],
     ], [
-      ['Він посилається на джерела, яких ніхто не бачив.', 'He cites sources that nobody has seen.', 'She cites sources that nobody has seen.'],
-      ['Цитату вирвали з контексту.', 'The quotation was taken out of context.', 'The quote was taken out of context.'],
-      ['Бібліографія налічує сто позицій.', 'The bibliography has a hundred items.', 'The bibliography contains one hundred entries.'],
-      ['Його звинуватили в плагіаті.', 'He was accused of plagiarism.'],
-      ['Це не надто надійне джерело.', 'It is not a very reliable source.', 'This is not a very reliable source.'],
+      ['Він посилається на джерела, яких ніхто не бачив.', 'He cites sources that nobody has seen.', 'He cites sources nobody has seen.', 'He cites sources that no one has seen.', 'He refers to sources that nobody has seen.', '~Він посилається на джерела, які ніхто не бачив.'],
+      ['Цитату вирвали з контексту.', 'The quotation was taken out of context.', 'The quote was taken out of context.', 'The quote has been taken out of context.', 'The quotation has been taken out of context.', 'They took the quote out of context.', '~Цитату вирвано з контексту.'],
+      ['Бібліографія налічує сто позицій.', 'The bibliography has a hundred items.', 'The bibliography contains one hundred entries.', 'The bibliography contains a hundred items.', 'The bibliography has a hundred entries.', 'The bibliography lists a hundred items.', 'There are a hundred items in the bibliography.'],
+      ['Його звинуватили в плагіаті.', 'He was accused of plagiarism.', 'They accused him of plagiarism.', 'He has been accused of plagiarism.'],
+      ['Це не надто надійне джерело.', 'It is not a very reliable source.', 'This is not a very reliable source.', 'This is not a particularly reliable source.', 'It is not a particularly reliable source.', '~Це не дуже надійне джерело.'],
     ]),
   ], { title: 'Наукова новизна', lines: [
     ['Рецензент', 'У чому новизна вашої роботи?', 'What is new in your work?'],
@@ -131,10 +131,10 @@ C.units.push(
       ['торгуватися', 'to haggle', 'to bargain'],
       ['наполягти на своєму', "to get one's own way", 'to get your way'],
     ], [
-      ['Кожна поступка має свою ціну.', 'Every concession has its price.'],
-      ['Переговори зайшли в глухий кут.', 'The talks have reached a deadlock.', 'The talks are stuck in a deadlock.', 'The talks reached an impasse.'],
-      ['Вона завжди мусить наполягти на своєму.', 'She always has to get her own way.', 'He always has to get his own way.'],
-      ['Ставки зависокі, щоб поспішати.', 'The stakes are too high to rush.'],
+      ['Кожна поступка має свою ціну.', 'Every concession has its price.', 'Every concession comes at a price.', 'Each concession has its price.', 'Every concession has a price.'],
+      ['Переговори зайшли в глухий кут.', 'The talks have reached a deadlock.', 'The talks are stuck in a deadlock.', 'The talks reached an impasse.', 'The negotiations have reached a deadlock.', 'The negotiations reached a deadlock.', 'The negotiations have reached an impasse.', 'The talks have reached an impasse.', 'The negotiations have hit a dead end.'],
+      ['Вона завжди мусить наполягти на своєму.', 'She always has to get her own way.', 'She always has to get her way.', 'She always has to have her own way.', 'She must always get her own way.', 'She always has to have her way.'],
+      ['Ставки зависокі, щоб поспішати.', 'The stakes are too high to rush.', 'The stakes are too high to hurry.', '~Ставки надто високі, щоб поспішати.'],
     ]),
     L('Diplomacy', [
       ["перемир'я", 'truce', 'ceasefire'],
@@ -143,10 +143,10 @@ C.units.push(
       ['конфіденційний', 'confidential'],
       ['кулуари', 'behind the scenes (lobby)', 'behind the scenes', 'lobby', 'corridors'],
     ], [
-      ['Речник відмовився від коментарів.', 'The spokesperson declined to comment.', 'The spokesman declined to comment.'],
-      ['Найважливіше вирішується в кулуарах.', 'The most important arrangements are made behind the scenes.', 'The most important decisions are made behind the scenes.'],
-      ['Обидві держави розірвали дипломатичні відносини.', 'The two states broke off diplomatic relations.', 'Both states severed diplomatic relations.'],
-      ["Перемир'я протрималося лише добу.", 'The truce lasted barely a day.', 'The ceasefire lasted barely twenty-four hours.'],
+      ['Речник відмовився від коментарів.', 'The spokesperson declined to comment.', 'The spokesman declined to comment.', 'The spokesperson refused to comment.', 'The spokesman refused to comment.', '~Речник відмовився коментувати.'],
+      ['Найважливіше вирішується в кулуарах.', 'The most important arrangements are made behind the scenes.', 'The most important decisions are made behind the scenes.', 'The most important things are decided behind the scenes.', 'The most important matters are decided behind the scenes.'],
+      ['Обидві держави розірвали дипломатичні відносини.', 'The two states broke off diplomatic relations.', 'Both states severed diplomatic relations.', 'Both states broke off diplomatic relations.', 'Both countries broke off diplomatic relations.', 'The two countries broke off diplomatic relations.', 'Both countries severed diplomatic relations.'],
+      ["Перемир'я протрималося лише добу.", 'The truce lasted barely a day.', 'The ceasefire lasted barely twenty-four hours.', 'The truce lasted only a day.', 'The ceasefire lasted only a day.', 'The truce held for only a day.', 'The truce lasted only twenty-four hours.', 'The ceasefire lasted only twenty-four hours.'],
     ]),
     L('Compromise', [
       ['мирова угода', 'settlement'],
@@ -155,18 +155,18 @@ C.units.push(
       ['і вовки ситі, і вівці цілі', 'everyone is happy (the wolves are full and the sheep are whole)', 'everyone is happy', 'everybody is happy'],
       ['виторгувати', 'to gain by bargaining', 'to haggle out'],
     ], [
-      ['Мирову угоду уклали на користь обох сторін.', 'A settlement was reached to the benefit of both sides.', 'A settlement was reached that benefits both sides.'],
-      ['Видавець пішов авторці назустріч.', 'The publisher accommodated the author.', 'The publisher met the author halfway.'],
-      ['Більше ми вже нічого не виторгуємо.', 'We will not gain any more.', 'We are not going to gain anything more.'],
-      ['Кращий поганий мир, ніж добра сварка.', 'Better a bad peace than a good quarrel.', 'A bad peace is better than a good quarrel.'],
-      ['Вони розійшлися за взаємною згодою.', 'They parted by mutual agreement.', 'They parted by mutual consent.'],
+      ['Мирову угоду уклали на користь обох сторін.', 'A settlement was reached to the benefit of both sides.', 'A settlement was reached that benefits both sides.', 'A settlement was reached for the benefit of both sides.', 'A settlement was reached in favour of both sides.'],
+      ['Видавець пішов авторці назустріч.', 'The publisher accommodated the author.', 'The publisher met the author halfway.', 'The publisher met the author half way.', 'The publisher made concessions to the author.'],
+      ['Більше ми вже нічого не виторгуємо.', 'We will not gain any more.', 'We are not going to gain anything more.', 'We will not get anything more.', 'We will not gain anything more.', 'We will not be able to bargain for anything more.'],
+      ['Кращий поганий мир, ніж добра сварка.', 'Better a bad peace than a good quarrel.', 'A bad peace is better than a good quarrel.', 'A bad peace is better than a good fight.', 'Better a bad peace than a good fight.'],
+      ['Вони розійшлися за взаємною згодою.', 'They parted by mutual agreement.', 'They parted by mutual consent.', 'They separated by mutual agreement.', 'They separated by mutual consent.', 'They split up by mutual agreement.'],
     ]),
   ], { title: 'Переговори про сон', lines: [
     ['Мати', "Час спати. Дев'ята година.", "Time for bed. It is nine o'clock."],
     ['Матвійко', 'Пропоную десяту.', 'I propose ten.'],
     ['Мати', 'Це не базар.', 'This is not a market.'],
-    ['Матвійко', "Дев'ята тридцять і я чищу зуби без нагадувань.", 'Nine thirty, and I brush my teeth without being reminded.'],
-    ['Мати', "Дев'ята п'ятнадцять, зуби і прибрана кімната.", 'Nine fifteen, teeth and a tidy room.'],
+    ['Матвійко', "Пів на десяту, і я чищу зуби без нагадувань.", 'Nine thirty, and I brush my teeth without being reminded.'],
+    ['Мати', "Чверть на десяту, зуби і прибрана кімната.", 'Nine fifteen, teeth and a tidy room.'],
     ['Матвійко', 'Мені треба порадитися з юристом.', 'I need to consult my lawyer.'],
     ['Мати', 'З яким юристом?', 'What lawyer?'],
     ['Матвійко', 'З татом. Він сказав: «Ніколи не погоджуйся на першу пропозицію».', 'Dad. He said: “Never accept the first offer”.'],
@@ -187,10 +187,10 @@ C.units.push(
       ['свідчення', 'testimony', 'evidence'],
       ['лава підсудних', 'dock (in court)', 'dock'],
     ], [
-      ["Прокурор вимагав п'яти років ув'язнення.", 'The prosecutor demanded five years in prison.'],
-      ['Адвокат просив про виправдання.', 'The defence counsel asked for an acquittal.', 'The defense counsel asked for an acquittal.', 'The lawyer asked for an acquittal.'],
-      ['Свідчення суперечать одне одному.', 'The testimonies contradict each other.', 'The testimony is contradictory.'],
-      ['Йому висунули обвинувачення в шахрайстві.', 'He was charged with fraud.'],
+      ["Прокурор вимагав п'яти років ув'язнення.", 'The prosecutor demanded five years in prison.', 'The prosecutor asked for five years in prison.', 'The prosecutor demanded five years of imprisonment.', "The prosecutor demanded five years' imprisonment.", 'The prosecutor demanded a five-year prison sentence.'],
+      ['Адвокат просив про виправдання.', 'The defence counsel asked for an acquittal.', 'The defense counsel asked for an acquittal.', 'The lawyer asked for an acquittal.', 'The attorney asked for an acquittal.', 'The lawyer asked for acquittal.', 'The lawyer requested an acquittal.'],
+      ['Свідчення суперечать одне одному.', 'The testimonies contradict each other.', 'The testimony is contradictory.', 'The statements contradict each other.', 'The testimonies contradict one another.', 'The testimonies are contradictory.', 'The accounts contradict each other.'],
+      ['Йому висунули обвинувачення в шахрайстві.', 'He was charged with fraud.', 'He has been charged with fraud.', 'They charged him with fraud.', 'He was accused of fraud.', '~Його обвинуватили в шахрайстві.', '~Його звинуватили в шахрайстві.'],
     ]),
     L('Evidence', [
       ['непрямі докази', 'circumstantial evidence', 'clue'],
@@ -199,11 +199,11 @@ C.units.push(
       ['неправдиві свідчення', 'false testimony', 'perjury'],
       ['сумнів', 'doubt (noun)', 'doubt'],
     ], [
-      ['Справа трималася лише на непрямих доказах.', 'The trial rested on circumstantial evidence alone.', 'The trial was based purely on circumstantial evidence.'],
-      ['У нього залізне алібі.', 'He has a cast-iron alibi.', 'She has an unshakeable alibi.', 'He has an unshakeable alibi.'],
-      ['На дверній ручці знайшли відбитки пальців.', 'Fingerprints were found on the door handle.'],
-      ['Усі сумніви тлумачаться на користь обвинуваченого.', 'Doubts are resolved in favour of the accused.', 'Doubt is resolved in favour of the accused.', 'Doubts are resolved in favor of the defendant.'],
-      ['За неправдиві свідчення передбачене покарання.', 'False testimony is punishable.', 'Perjury is punishable.', 'There is a penalty for false testimony.', 'There is a penalty for perjury.'],
+      ['Справа трималася лише на непрямих доказах.', 'The trial rested on circumstantial evidence alone.', 'The trial was based purely on circumstantial evidence.', 'The case rested on circumstantial evidence alone.', 'The case rested only on circumstantial evidence.', 'The case was based only on circumstantial evidence.', 'The case was based solely on circumstantial evidence.', 'The case was based purely on circumstantial evidence.'],
+      ['У нього залізне алібі.', 'He has a cast-iron alibi.', 'He has an unshakeable alibi.', 'He has an ironclad alibi.', 'He has an airtight alibi.', 'He has a watertight alibi.', 'He has an iron alibi.', '~Він має залізне алібі.'],
+      ['На дверній ручці знайшли відбитки пальців.', 'Fingerprints were found on the door handle.', 'They found fingerprints on the door handle.', 'Fingerprints were found on the doorknob.'],
+      ['Усі сумніви тлумачаться на користь обвинуваченого.', 'Doubts are resolved in favour of the accused.', 'Doubt is resolved in favour of the accused.', 'Doubts are resolved in favor of the defendant.', 'All doubts are interpreted in favour of the accused.', 'All doubts are resolved in favour of the accused.', 'All doubts are interpreted in favor of the accused.', 'All doubts are resolved in favor of the accused.'],
+      ['За неправдиві свідчення передбачене покарання.', 'False testimony is punishable.', 'Perjury is punishable.', 'There is a penalty for false testimony.', 'There is a penalty for perjury.', 'Giving false testimony is punishable.', 'Perjury carries a penalty.', 'There is a punishment for false testimony.', 'False testimony carries a penalty.'],
     ]),
     L('The verdict', [
       ['вирок', 'verdict / sentence', 'verdict', 'sentence', 'judgment'],
@@ -212,11 +212,11 @@ C.units.push(
       ["пом'якшувальні обставини", 'mitigating circumstances', 'extenuating circumstances'],
       ['остаточний', 'final', 'definitive'],
     ], [
-      ['Вирок ще не остаточний.', 'The verdict is not yet final.', 'The verdict is not final yet.'],
-      ["Суд узяв до уваги пом'якшувальні обставини.", 'The court took mitigating circumstances into account.', 'The court took the mitigating circumstances into account.'],
-      ['Він отримав рік умовно.', 'He got a year on probation.', 'He was given a year on probation.', 'He got one year on probation.', 'He received a year on probation.'],
-      ['Її виправдали через брак доказів.', 'She was acquitted for lack of evidence.'],
-      ['Справедливість перемогла.', 'Justice has been done.', 'Justice was done.'],
+      ['Вирок ще не остаточний.', 'The verdict is not yet final.', 'The verdict is not final yet.', 'The sentence is not yet final.', 'The sentence is not final yet.', 'The verdict is still not final.', 'The judgment is not yet final.'],
+      ["Суд узяв до уваги пом'якшувальні обставини.", 'The court took mitigating circumstances into account.', 'The court took the mitigating circumstances into account.', 'The court took into account the mitigating circumstances.', 'The court considered the mitigating circumstances.', 'The court took into account mitigating circumstances.', "~Суд врахував пом'якшувальні обставини."],
+      ['Він отримав рік умовно.', 'He got a year on probation.', 'He was given a year on probation.', 'He got one year on probation.', 'He received a year on probation.', 'He got a one-year suspended sentence.', 'He was given a one-year suspended sentence.', 'He received a one-year suspended sentence.'],
+      ['Її виправдали через брак доказів.', 'She was acquitted for lack of evidence.', 'She was acquitted because of a lack of evidence.', 'She was acquitted due to a lack of evidence.', 'She was acquitted due to lack of evidence.', 'She was acquitted because of lack of evidence.'],
+      ['Справедливість перемогла.', 'Justice has been done.', 'Justice was done.', 'Justice has prevailed.', 'Justice prevailed.', 'Justice won.', 'Justice has won.', 'Justice triumphed.'],
     ]),
   ], { title: 'Справа про варення', lines: [
     ['Суддя', "Отже, хто з'їв три літри вишневого варення?", 'So, who ate three litres of cherry jam?'],
@@ -243,10 +243,10 @@ C.units.push(
       ['відтворюваний', 'repeatable', 'replicable'],
       ['контрольна група', 'control group'],
     ], [
-      ['Результат, який не можна відтворити, — не результат.', 'A result that cannot be repeated is not a result.'],
-      ['Вибірка була замала, щоб робити висновки.', 'The sample was too small to conclude anything from it.', 'The sample was too small to infer anything from it.'],
-      ['Контрольна група отримала плацебо.', 'The control group got a placebo.', 'The control group received a placebo.'],
-      ['Кожне вимірювання має похибку.', 'Every measurement carries an error.', 'Every measurement is subject to error.'],
+      ['Результат, який не можна відтворити, — не результат.', 'A result that cannot be repeated is not a result.', 'A result that cannot be reproduced is not a result.', 'A result that cannot be replicated is not a result.', 'A result which cannot be reproduced is not a result.'],
+      ['Вибірка була замала, щоб робити висновки.', 'The sample was too small to conclude anything from it.', 'The sample was too small to infer anything from it.', 'The sample was too small to draw conclusions.', 'The sample was too small to draw any conclusions.', 'The sample was too small to draw conclusions from.', '~Вибірка була замалою, щоб робити висновки.'],
+      ['Контрольна група отримала плацебо.', 'The control group got a placebo.', 'The control group received a placebo.', 'The control group was given a placebo.'],
+      ['Кожне вимірювання має похибку.', 'Every measurement carries an error.', 'Every measurement is subject to error.', 'Every measurement has an error.', 'Every measurement has a margin of error.', 'Each measurement has a margin of error.'],
     ]),
     L('Proof and doubt', [
       ['поставити під сумнів', 'to call into question', 'to question', 'to challenge'],
@@ -255,11 +255,11 @@ C.units.push(
       ['скептичний', 'sceptical', 'skeptical'],
       ['випливати', 'to follow (from)', 'to follow', 'to result'],
     ], [
-      ['Нові дані поставили під сумнів стару теорію.', 'New data undermined the old theory.', 'The new data called the old theory into question.'],
-      ["Зв'язок — це ще не причина.", 'A connection is not yet a cause.', 'A correlation is not a cause.'],
-      ['З того, що чогось не видно, не випливає, що його немає.', 'Just because you cannot see it does not mean it is not there.', 'From the fact that it cannot be seen it does not follow that it does not exist.'],
-      ['Це щось більше, ніж збіг обставин.', 'It is more than a coincidence.', 'This is more than a coincidence.'],
-      ['Я залишаюся скептичною.', 'I remain sceptical.', 'I remain skeptical.'],
+      ['Нові дані поставили під сумнів стару теорію.', 'New data undermined the old theory.', 'The new data called the old theory into question.', 'New data called the old theory into question.', 'The new data cast doubt on the old theory.', 'New data cast doubt on the old theory.', 'New data has called the old theory into question.'],
+      ["Зв'язок — це ще не причина.", 'A connection is not yet a cause.', 'A correlation is not a cause.', 'Correlation is not causation.', 'A connection is not a cause.', 'A link is not a cause.'],
+      ['З того, що чогось не видно, не випливає, що його немає.', 'Just because you cannot see it does not mean it is not there.', 'From the fact that it cannot be seen it does not follow that it does not exist.', 'Just because something cannot be seen does not mean it is not there.', 'Just because you cannot see something does not mean it is not there.', 'Just because you cannot see something does not mean it does not exist.', 'Just because something is not visible does not mean it does not exist.'],
+      ['Це щось більше, ніж збіг обставин.', 'It is more than a coincidence.', 'This is more than a coincidence.', 'This is something more than a coincidence.', 'It is something more than a coincidence.', 'It is more than just a coincidence.', '~Це більше, ніж збіг обставин.'],
+      ['Я залишаюся скептичною.', 'I remain sceptical.', 'I remain skeptical.', 'I am still sceptical.', 'I am still skeptical.', '~Я залишаюся скептичним.'],
     ]),
     L('Knowledge', [
       ['знання', 'knowledge'],
@@ -268,10 +268,10 @@ C.units.push(
       ['прорив', 'breakthrough'],
       ['заглиблюватися', 'to delve into', 'to go deep into'],
     ], [
-      ['Що більше я знаю, то краще бачу своє незнання.', 'The more I know, the better I see my own ignorance.'],
-      ['Земля все-таки крутиться.', 'And yet the Earth turns.', 'The Earth still turns.', 'And yet the Earth moves.', 'The Earth does turn after all.'],
-      ['Прориви рідко приходять на замовлення.', 'Breakthroughs rarely come to order.', 'Breakthroughs rarely come on demand.'],
-      ['Допитлива дитина — це початок науковця.', 'An inquisitive child is the beginning of a scientist.'],
+      ['Що більше я знаю, то краще бачу своє незнання.', 'The more I know, the better I see my own ignorance.', 'The more I know, the better I see my ignorance.', 'The more I know, the more clearly I see my own ignorance.', 'The more I know, the more clearly I see my ignorance.', '~Чим більше я знаю, тим краще бачу своє незнання.'],
+      ['Земля все-таки крутиться.', 'And yet the Earth turns.', 'The Earth still turns.', 'And yet the Earth moves.', 'The Earth does turn after all.', 'And yet the Earth spins.', 'And yet it turns.', 'And yet it moves.', '~А все-таки Земля крутиться.'],
+      ['Прориви рідко приходять на замовлення.', 'Breakthroughs rarely come to order.', 'Breakthroughs rarely come on demand.', 'Breakthroughs rarely happen on demand.', 'Breakthroughs seldom come to order.'],
+      ['Допитлива дитина — це початок науковця.', 'An inquisitive child is the beginning of a scientist.', 'A curious child is the beginning of a scientist.'],
     ]),
   ], { title: 'Стаття для сусідки', lines: [
     ['Фізик', 'Чорна діра — це місце, звідки не виходить навіть світло.', 'A black hole is a place from which not even light escapes.'],
@@ -298,9 +298,9 @@ C.units.push(
       ['мудрий', 'wise', 'clever'],
       ['брехня', 'lie'],
     ], [
-      ['Нема диму без вогню.', 'There is no smoke without fire.', 'No smoke without fire.', 'Where there is smoke, there is fire.'],
-      ['Що край, то звичай.', 'Every country has its customs.', 'Other countries, other customs.'],
-      ['Вовків боятися — в ліс не ходити.', 'Nothing ventured, nothing gained.', 'If you are afraid of wolves, do not go into the forest.'],
+      ['Нема диму без вогню.', 'There is no smoke without fire.', 'No smoke without fire.', 'Where there is smoke, there is fire.', 'There is no smoke without a fire.', '~Немає диму без вогню.', '~Диму без вогню не буває.'],
+      ['Що край, то звичай.', 'Every country has its customs.', 'Other countries, other customs.', 'Every land has its own customs.', 'Every country has its own customs.', 'Different countries, different customs.'],
+      ['Вовків боятися — в ліс не ходити.', 'Nothing ventured, nothing gained.', 'If you are afraid of wolves, do not go into the forest.', 'If you are scared of wolves, do not go into the forest.', 'If you are afraid of wolves, do not go to the forest.'],
       ['Брехнею світ пройдеш, та назад не вернешся.', 'With lies you may cross the world, but you will never come back.', 'You can cross the world with lies, but you will not come back.', 'With lies you can go through the world, but you cannot come back.'],
     ]),
     L('Idioms of feeling', [
@@ -310,11 +310,11 @@ C.units.push(
       ['камінь з душі впав', 'that is a load off my mind', 'what a relief'],
       ['місця собі не знаходити', 'to be restless with worry', 'to be beside oneself'],
     ], [
-      ['Новина прийшла як грім серед ясного неба.', 'The news came like a bolt from the blue.', 'The news came out of the blue.'],
-      ['Коли вона подзвонила, мені камінь з душі впав.', 'When she called, it was a load off my mind.', 'When she rang, it was a weight off my mind.'],
-      ['У дідуся золоте серце.', 'Grandpa has a heart of gold.', 'Grandfather has a heart of gold.'],
-      ['Врешті мені урвався терпець.', 'In the end I lost my temper.', 'In the end I lost patience.', 'In the end I lost my patience.', 'Finally I lost my temper.', 'Finally I lost patience.'],
-      ['Я не знаходив собі місця, поки ти не подзвонив.', 'I was beside myself until you called.', 'I was restless with worry until you called.', '~Я не знаходила собі місця, поки ти не подзвонив.', '~Я не знаходив собі місця, поки ти не подзвонила.', '~Я не знаходила собі місця, поки ти не подзвонила.'],
+      ['Новина прийшла як грім серед ясного неба.', 'The news came like a bolt from the blue.', 'The news came out of the blue.', 'The news was a bolt from the blue.', 'The news came as a bolt from the blue.', 'The news came like a bolt out of the blue.'],
+      ['Коли вона подзвонила, мені камінь з душі впав.', 'When she called, it was a load off my mind.', 'When she rang, it was a weight off my mind.', 'When she called, it was a weight off my mind.', 'When she called, a weight was lifted off my mind.', 'When she rang, it was a load off my mind.', '~Коли вона зателефонувала, мені камінь з душі впав.'],
+      ['У дідуся золоте серце.', 'Grandpa has a heart of gold.', 'Grandfather has a heart of gold.', 'My grandfather has a heart of gold.', 'My grandpa has a heart of gold.'],
+      ['Врешті мені урвався терпець.', 'In the end I lost my temper.', 'In the end I lost patience.', 'In the end I lost my patience.', 'Finally I lost my temper.', 'Finally I lost patience.', 'I finally lost my temper.', 'I finally lost patience.', 'Eventually I lost patience.', 'Eventually I lost my temper.', '~Зрештою мені урвався терпець.'],
+      ['Я не знаходив собі місця, поки ти не подзвонив.', 'I was beside myself until you called.', 'I was restless with worry until you called.', 'I was beside myself with worry until you called.', 'I was worried sick until you called.', 'I could not find peace until you called.', '~Я не знаходила собі місця, поки ти не подзвонив.', '~Я не знаходив собі місця, поки ти не подзвонила.', '~Я не знаходила собі місця, поки ти не подзвонила.'],
     ]),
     L('Idioms of deceit', [
       ['обвести круг пальця', 'to hoodwink', 'to fool', 'to trick'],
@@ -323,10 +323,10 @@ C.units.push(
       ['ходити околясом', 'to beat about the bush', 'to beat around the bush'],
       ['лити воду', 'to waffle', 'to pad things out'],
     ], [
-      ['Не ходи околясом, кажи прямо.', 'Do not beat about the bush, say it straight.', "Don't beat around the bush, say it straight."],
-      ['Я дозволила обвести себе круг пальця.', 'I let myself be tricked.', 'I let myself be duped.', 'I got conned.', '~Я дозволив обвести себе круг пальця.'],
+      ['Не ходи околясом, кажи прямо.', 'Do not beat about the bush, say it straight.', "Don't beat around the bush, say it straight.", 'Do not beat around the bush, speak plainly.', 'Do not beat around the bush, say it directly.', 'Do not beat around the bush, tell me straight.', '~Не ходіть околясом, кажіть прямо.'],
+      ['Я дозволила обвести себе круг пальця.', 'I let myself be tricked.', 'I let myself be duped.', 'I got conned.', 'I let myself be fooled.', 'I allowed myself to be tricked.', 'I allowed myself to be fooled.', '~Я дозволив обвести себе круг пальця.', '~Я дозволила обвести себе навколо пальця.', '~Я дозволив обвести себе навколо пальця.'],
       ['На іспиті він десять хвилин лив воду.', 'In the exam he waffled for ten minutes.', 'He waffled for ten minutes in the exam.'],
-      ['Нас пошили в дурні.', 'They made fools of us.', 'They made a fool of us.', 'We were made fools of.'],
+      ['Нас пошили в дурні.', 'They made fools of us.', 'They made a fool of us.', 'We were made fools of.', 'We were fooled.', 'They have made fools of us.'],
     ]),
   ], { title: 'Дві свахи', lines: [
     ['Баба Горпина', 'Хто рано встає, тому Бог дає.', 'God gives to those who get up early.'],
@@ -341,7 +341,7 @@ C.units.push(
 
   U('Everyday speech', 'Slang, fillers and how people really talk', `
     <h3>Ta = come on</h3>
-    <p><b>Та</b> at the start adds warmth or impatience: <b>Та ладно!</b> = no way! <b>Та ну!</b> = come on! <b>Та нема за що</b> = don't mention it.</p>
+    <p><b>Та</b> at the start adds warmth or impatience: <b>Та невже!</b> = no way! <b>Та ну!</b> = come on! <b>Та нема за що</b> = don't mention it.</p>
     <h3>Little words</h3>
     <p><b>ну</b> (well), <b>типу</b> (like), <b>коротше</b> (anyway, in short), <b>ага</b> (yeah) fill the gaps in speech. Do not use them in writing.</p>
     <h3>Shrinking words</h3>
@@ -353,11 +353,11 @@ C.units.push(
       ['класно', 'cool / great', 'cool', 'great'],
       ['буквально', 'literally'],
     ], [
-      ['Коротше, ми йдемо чи ні?', 'Anyway, are we going or not?', 'In short, are we going or not?', 'So, are we going or not?'],
-      ["Звісно, що пам'ятаю!", 'Of course I remember!', 'Yeah, sure I remember!'],
-      ['Серйозно? Ти не жартуєш?', 'Seriously? You are not joking?', 'Really? You are not joking?'],
-      ['Не парся, впораємося.', "Don't sweat it, we will manage.", 'No worries, we will manage.', 'Do not worry, we will manage.', "Don't stress, we will manage."],
-      ['Я вийшла буквально на хвилинку.', 'I went out for literally one minute.', 'I literally stepped out for a minute.', '~Я вийшов буквально на хвилинку.'],
+      ['Коротше, ми йдемо чи ні?', 'Anyway, are we going or not?', 'In short, are we going or not?', 'So, are we going or not?', 'Long story short, are we going or not?'],
+      ["Звісно, що пам'ятаю!", 'Of course I remember!', 'Yeah, sure I remember!', 'Of course I do!', 'Sure I remember!', "~Звісно, пам'ятаю!", "~Звичайно, пам'ятаю!"],
+      ['Серйозно? Ти не жартуєш?', 'Seriously? You are not joking?', 'Really? You are not joking?', 'Seriously? Are you not joking?', 'Really? Are you not joking?', 'Seriously? You are not kidding?', 'Really? You are not kidding?', '~Серйозно? Ви не жартуєте?'],
+      ['Не парся, впораємося.', "Don't sweat it, we will manage.", 'No worries, we will manage.', 'Do not worry, we will manage.', "Don't stress, we will manage.", 'No worries, we will handle it.', 'Take it easy, we will manage.', '~Не хвилюйся, впораємося.', '~Не переживай, впораємося.'],
+      ['Я вийшла буквально на хвилинку.', 'I went out for literally one minute.', 'I literally stepped out for a minute.', 'I literally went out for a minute.', 'I only went out for a minute.', 'I only stepped out for a minute.', 'I stepped out for literally a minute.', '~Я вийшов буквально на хвилинку.'],
     ]),
     L('Slang', [
       ['бабло', 'dough (slang)', 'dough', 'cash', 'money'],
@@ -366,11 +366,11 @@ C.units.push(
       ['бісити', 'to annoy', 'to drive mad', 'to piss off'],
       ['заливати', 'to tell tall tales (slang)', 'to tell tall tales', 'to kid', 'to talk nonsense'],
     ], [
-      ['У мене немає грошей до зарплати.', 'I have no money until payday.', 'I do not have money until payday.', 'I have got no money until payday.', 'I have no cash until payday.'],
-      ['Не хвилюйся, я все розрулю.', "Don't worry, I will sort it all out.", 'Do not worry, I will sort everything out.', "Don't worry, I will sort everything out."],
-      ['Дядько, який танцює, — це повний крінж.', 'A dancing uncle is a total embarrassment.', 'The dancing uncle is a total embarrassment.'],
-      ['Не заливай, я тебе бачила.', 'Do not fib, I saw you.', "Don't kid me, I saw you.", 'Stop bluffing, I saw you.', '~Не заливай, я тебе бачив.'],
-      ['Мене це бісить.', 'That annoys me.', 'This annoys me.', 'It annoys me.', 'That drives me mad.', 'It drives me mad.'],
+      ['У мене немає грошей до зарплати.', 'I have no money until payday.', 'I do not have money until payday.', 'I have got no money until payday.', 'I have no cash until payday.', 'I am broke until payday.', 'I do not have any money until payday.', '~У мене немає бабла до зарплати.', '~Я не маю грошей до зарплати.'],
+      ['Не хвилюйся, я все розрулю.', "Don't worry, I will sort it all out.", 'Do not worry, I will sort everything out.', "Don't worry, I will sort everything out.", 'Do not worry, I will sort it out.', 'Do not worry, I will handle everything.', 'Do not worry, I will take care of everything.', '~Не хвилюйтеся, я все розрулю.', '~Не переживай, я все розрулю.'],
+      ['Дядько, який танцює, — це повний крінж.', 'A dancing uncle is a total embarrassment.', 'The dancing uncle is a total embarrassment.', 'A dancing uncle is total cringe.', 'An uncle who dances is total cringe.', 'A dancing uncle is so cringe.'],
+      ['Не заливай, я тебе бачила.', 'Do not fib, I saw you.', "Don't kid me, I saw you.", 'Stop bluffing, I saw you.', 'Do not lie, I saw you.', 'Stop lying, I saw you.', 'Do not make things up, I saw you.', '~Не заливай, я тебе бачив.', '~Не бреши, я тебе бачила.', '~Не бреши, я тебе бачив.'],
+      ['Мене це бісить.', 'That annoys me.', 'This annoys me.', 'It annoys me.', 'That drives me mad.', 'It drives me mad.', 'It drives me crazy.', 'That drives me crazy.', 'This drives me crazy.', 'This drives me mad.', '~Мене це дратує.'],
     ]),
     L('Reactions', [
       ['капець', 'disaster (exclamation)', 'disaster', 'nightmare', 'damn'],
@@ -379,11 +379,11 @@ C.units.push(
       ['без проблем', 'no problem'],
       ['нічого не вдієш', "oh well / it can't be helped", 'oh well', "it can't be helped", 'nothing to be done'],
     ], [
-      ['Годі, це дрібниця.', 'Come off it, it is no big deal.', 'Enough, it is a trifle.', 'Drop it, it is no big deal.', 'Enough, it is no big deal.'],
-      ['Нічого не вдієш, підемо пішки.', 'Oh well, we will walk.', 'Too bad, we will go on foot.'],
-      ['Дякую за допомогу! Без проблем.', 'Thanks for the help! No problem.'],
-      ['Офігіти, я зустрів її в Японії!', 'Wow, I met her in Japan!', '~Офігіти, я зустріла її в Японії!'],
-      ['Зранку на дорозі був капець.', 'The road was a nightmare this morning.', 'It was a nightmare on the road this morning.'],
+      ['Годі, це дрібниця.', 'Come off it, it is no big deal.', 'Enough, it is a trifle.', 'Drop it, it is no big deal.', 'Enough, it is no big deal.', 'Enough, it is nothing.', 'Stop it, it is nothing.', 'That is enough, it is a trifle.', '~Досить, це дрібниця.'],
+      ['Нічого не вдієш, підемо пішки.', 'Oh well, we will walk.', 'Too bad, we will go on foot.', 'Oh well, we will go on foot.', 'Too bad, we will walk.', 'Nothing to be done, we will walk.', 'There is nothing we can do, we will walk.', "It can't be helped, we will walk.", '~Нічого не поробиш, підемо пішки.'],
+      ['Дякую за допомогу! Без проблем.', 'Thanks for the help! No problem.', 'Thank you for the help! No problem.', 'Thank you for your help! No problem.', 'Thanks for your help! No problem.', '~Дякую за допомогу! Нема проблем.'],
+      ['Офігіти, я зустрів її в Японії!', 'Wow, I met her in Japan!', 'No way, I met her in Japan!', 'Oh my god, I met her in Japan!', '~Офігіти, я зустріла її в Японії!'],
+      ['Зранку на дорозі був капець.', 'The road was a nightmare this morning.', 'It was a nightmare on the road this morning.', 'The roads were a nightmare this morning.', 'This morning the road was a nightmare.', 'The traffic was a nightmare this morning.'],
     ]),
   ], { title: 'Бабуся в чаті', lines: [
     ['Бабуся', '«Привіт! Го в кіно?» Я правильно написала?', '“Hi! Go to the cinema?” Did I write it right?'],
@@ -410,9 +410,9 @@ C.units.push(
       ['декламувати', 'to recite'],
     ], [
       ['У цьому рядку вісім складів.', 'This line has eight syllables.', 'There are eight syllables in this line.'],
-      ["Останню строфу ніхто не знає напам'ять.", 'Nobody knows the last stanza by heart.', 'Nobody knows the last verse by heart.'],
-      ['Рима буває кліткою, а буває крилом.', 'Rhyme is sometimes a cage and sometimes a wing.', 'A rhyme can be a cage, and it can be a wing.'],
-      ['Вона декламувала тихо, ніби до себе.', 'She recited quietly, as if to herself.'],
+      ["Останню строфу ніхто не знає напам'ять.", 'Nobody knows the last stanza by heart.', 'Nobody knows the last verse by heart.', 'No one knows the last stanza by heart.', 'Nobody knows the final stanza by heart.', "~Ніхто не знає останньої строфи напам'ять."],
+      ['Рима буває кліткою, а буває крилом.', 'Rhyme is sometimes a cage and sometimes a wing.', 'A rhyme can be a cage, and it can be a wing.', 'Rhyme can be a cage, and it can be a wing.', 'Rhyme can be a cage or a wing.', 'Sometimes rhyme is a cage and sometimes a wing.'],
+      ['Вона декламувала тихо, ніби до себе.', 'She recited quietly, as if to herself.', 'She recited quietly, as though to herself.', 'She recited softly, as if to herself.', '~Вона декламувала тихо, наче до себе.'],
     ]),
     L('Images', [
       ['порівняння', 'comparison / simile', 'comparison', 'simile'],
@@ -421,10 +421,10 @@ C.units.push(
       ['сутінки', 'dusk', 'twilight'],
       ['шепіт', 'whisper'],
     ], [
-      ['Сутінки спускалися повільно, як завіса.', 'Dusk fell slowly like a curtain.', 'Dusk was falling slowly, like a curtain.'],
-      ['Її шепіт був гучніший за крик.', 'Her whisper was louder than a scream.', 'Her whisper was louder than a shout.'],
-      ['Тінь дерева сягала нашого вікна.', 'The shadow of the tree reached our window.', "The tree's shadow reached our window."],
-      ['Реве та стогне Дніпр широкий.', 'The wide Dnipro roars and groans.', 'The broad Dnipro roars and groans.', 'The mighty Dnipro roars and groans.'],
+      ['Сутінки спускалися повільно, як завіса.', 'Dusk fell slowly like a curtain.', 'Dusk was falling slowly, like a curtain.', 'Dusk descended slowly, like a curtain.', 'Twilight fell slowly, like a curtain.', 'Twilight descended slowly, like a curtain.', '~Сутінки спускалися повільно, наче завіса.'],
+      ['Її шепіт був гучніший за крик.', 'Her whisper was louder than a scream.', 'Her whisper was louder than a shout.', 'Her whisper was louder than a cry.', '~Її шепіт був гучніший, ніж крик.', '~Її шепіт був гучнішим за крик.'],
+      ['Тінь дерева сягала нашого вікна.', 'The shadow of the tree reached our window.', "The tree's shadow reached our window.", 'The shadow of the tree stretched to our window.'],
+      ['Реве та стогне Дніпр широкий.', 'The wide Dnipro roars and groans.', 'The broad Dnipro roars and groans.', 'The mighty Dnipro roars and groans.', 'The wide Dnipro roars and moans.', 'The broad Dnipro roars and moans.'],
     ]),
     L('Style', [
       ['пишномовний', 'high-flown', 'lofty', 'grandiose'],
@@ -434,9 +434,9 @@ C.units.push(
       ['влучний', 'apt / accurate', 'apt', 'accurate', 'well-aimed'],
     ], [
       ['Стислість — сестра таланту.', 'Brevity is the sister of talent.'],
-      ['Перекладач зберіг ритм, але загубив жарт.', 'The translator kept the rhythm but lost the joke.'],
+      ['Перекладач зберіг ритм, але загубив жарт.', 'The translator kept the rhythm but lost the joke.', 'The translator preserved the rhythm but lost the joke.', '~Перекладач зберіг ритм, але втратив жарт.'],
       ['Він ужив влучне слово й мав рацію.', 'He used an apt word and he was right.', 'He used an apt word and was right.'],
-      ['Архаїзми надають тексту урочистості.', 'Archaisms give the text solemnity.', 'Archaisms lend the text solemnity.', 'Archaisms give the text a solemn tone.', 'Archaisms make the text solemn.'],
+      ['Архаїзми надають тексту урочистості.', 'Archaisms give the text solemnity.', 'Archaisms lend the text solemnity.', 'Archaisms give the text a solemn tone.', 'Archaisms make the text solemn.', 'Archaisms lend solemnity to the text.', 'Archaisms give solemnity to the text.', 'Archaisms add solemnity to the text.'],
     ]),
   ], { title: 'Рима до слова «любов»', lines: [
     ['Поет', 'Мені потрібна рима до слова «любов».', 'I need a rhyme for the word “любов” (love).'],
@@ -463,10 +463,10 @@ C.units.push(
       ['жалоба', 'mourning'],
       ['мовчання', 'silence (not speaking)', 'silence'],
     ], [
-      ['Ті, хто вижив, довго мовчали.', 'Those who survived were silent for a long time.', 'Those who survived kept silent for a long time.'],
-      ['Щороку в листопаді ми запалюємо свічку на вікні.', 'Every November we light a candle in the window.', 'Every year in November we light a candle in the window.', 'Each November we light a candle in the window.'],
-      ['Мовчання — це теж свідчення.', 'Silence is a testimony too.', 'Silence is also a testimony.'],
-      ['Нехай це ніколи не повториться.', 'May it never happen again.', 'May this never happen again.'],
+      ['Ті, хто вижив, довго мовчали.', 'Those who survived were silent for a long time.', 'Those who survived kept silent for a long time.', 'The survivors were silent for a long time.', 'Those who survived stayed silent for a long time.', '~Ті, що вижили, довго мовчали.'],
+      ['Щороку в листопаді ми запалюємо свічку на вікні.', 'Every November we light a candle in the window.', 'Every year in November we light a candle in the window.', 'Each November we light a candle in the window.', 'Every November we light a candle on the windowsill.', 'We light a candle in the window every November.', '~Щороку в листопаді ми запалюємо свічку у вікні.'],
+      ['Мовчання — це теж свідчення.', 'Silence is a testimony too.', 'Silence is also a testimony.', 'Silence is testimony too.', 'Silence is also testimony.', '~Мовчання — це також свідчення.'],
+      ['Нехай це ніколи не повториться.', 'May it never happen again.', 'May this never happen again.', 'Let this never happen again.', 'Let it never happen again.', 'May this never be repeated.', '~Хай це ніколи не повториться.'],
     ]),
     L('Heritage', [
       ['духовний спадок', 'legacy', 'spiritual heritage'],
@@ -475,10 +475,10 @@ C.units.push(
       ['забуття', 'oblivion'],
       ['уберегти', 'to save (from harm)', 'to save', 'to preserve'],
     ], [
-      ['Рецепт передавали від матері до доньки.', 'The recipe was handed down from mother to daughter.', 'The recipe was passed down from mother to daughter.'],
-      ['Вона хотіла врятувати ці пісні від забуття.', 'She wanted to save those songs from oblivion.', 'She wanted to save these songs from oblivion.'],
-      ['Годинник — єдине, що лишилося від батька.', 'The watch is the only thing left of my father.', 'The watch is all that is left of my father.', 'The watch is the only thing that is left of my father.'],
-      ['У кожному домі є своя шухляда без дна.', 'Every home has its bottomless drawer.'],
+      ['Рецепт передавали від матері до доньки.', 'The recipe was handed down from mother to daughter.', 'The recipe was passed down from mother to daughter.', 'The recipe was passed from mother to daughter.', 'The recipe has been passed down from mother to daughter.', 'The recipe was passed on from mother to daughter.'],
+      ['Вона хотіла врятувати ці пісні від забуття.', 'She wanted to save those songs from oblivion.', 'She wanted to save these songs from oblivion.', 'She wanted to rescue these songs from oblivion.', 'She wanted to save these songs from being forgotten.'],
+      ['Годинник — єдине, що лишилося від батька.', 'The watch is the only thing left of my father.', 'The watch is all that is left of my father.', 'The watch is the only thing that is left of my father.', 'The watch is the only thing left from my father.', 'The watch is all I have left of my father.', 'The clock is the only thing left of my father.', '~Годинник — єдине, що залишилося від батька.'],
+      ['У кожному домі є своя шухляда без дна.', 'Every home has its bottomless drawer.', 'Every house has its bottomless drawer.', 'Every home has its own bottomless drawer.', 'Every home has a bottomless drawer.', 'In every home there is a bottomless drawer.'],
     ]),
     L('Legacy', [
       ['нащадки', 'descendants', 'posterity'],
@@ -487,11 +487,11 @@ C.units.push(
       ['незабутній', 'unforgettable', 'indelible'],
       ['після себе', 'behind (after oneself)', 'behind', 'after oneself'],
     ], [
-      ['Усе минає, а слова лишаються.', 'Everything passes, but words remain.', 'Everything passes, and words remain.', 'Everything passes, but the words remain.'],
-      ['Він не залишив заповіту, тільки борги.', 'He left no will, only debts.', 'He did not leave a will, only debts.'],
-      ['Вона залишила після себе сто листів і одну таємницю.', 'She left behind a hundred letters and one secret.'],
-      ['Він справив на мене незабутнє враження.', 'He made an indelible impression on me.', 'He left an indelible impression on me.'],
-      ['Борітеся — поборете!', 'Keep fighting and you will prevail!', 'Fight and you will win!', 'Keep fighting, you will win!', 'Fight and you will overcome!'],
+      ['Усе минає, а слова лишаються.', 'Everything passes, but words remain.', 'Everything passes, and words remain.', 'Everything passes, but the words remain.', 'Everything passes, words remain.', '~Усе минає, а слова залишаються.'],
+      ['Він не залишив заповіту, тільки борги.', 'He left no will, only debts.', 'He did not leave a will, only debts.', 'He left no will, just debts.', '~Він не залишив заповіту, лише борги.'],
+      ['Вона залишила після себе сто листів і одну таємницю.', 'She left behind a hundred letters and one secret.', 'She left a hundred letters and one secret behind.', 'She left behind one hundred letters and one secret.', 'She left behind a hundred letters and a secret.'],
+      ['Він справив на мене незабутнє враження.', 'He made an indelible impression on me.', 'He left an indelible impression on me.', 'He made an unforgettable impression on me.', 'He left an unforgettable impression on me.', 'He made a lasting impression on me.'],
+      ['Борітеся — поборете!', 'Keep fighting and you will prevail!', 'Fight and you will win!', 'Keep fighting, you will win!', 'Fight and you will overcome!', 'Fight and you will prevail!', 'Fight, and you shall overcome!', 'Struggle and you will overcome!', 'Keep fighting and you will win!'],
     ]),
   ], { title: 'Голос на касеті', lines: [
     ['Остап', 'Я знайшов касету. На ній написано «Не слухати».', 'I have found a cassette. It says “Do not listen”.'],
@@ -518,11 +518,11 @@ C.units.push(
       ['буквальний', 'literal'],
       ['підтекст', 'subtext', 'undertone'],
     ], [
-      ['«Самотній» і «сам» — не те саме.', 'The words “lonely” and “alone” are not the same.'],
-      ['Не кожен відрізняє мудрість від знання.', 'Not everyone can tell wisdom from knowledge.', 'Not everyone distinguishes wisdom from knowledge.'],
-      ['Кожне слово має свій відтінок.', 'Every word has its own shade.', 'Each word has its own shade.'],
-      ['Буквальний переклад убив жарт.', 'The literal translation killed the joke.'],
-      ['Читай підтекст, а не лише текст.', 'Read the subtext, not only the text.', 'Read the subtext, not just the text.'],
+      ['«Самотній» і «сам» — не те саме.', 'The words “lonely” and “alone” are not the same.', '“Lonely” and “alone” are not the same.', '“Lonely” and “alone” are not the same thing.'],
+      ['Не кожен відрізняє мудрість від знання.', 'Not everyone can tell wisdom from knowledge.', 'Not everyone distinguishes wisdom from knowledge.', 'Not everyone can distinguish wisdom from knowledge.', 'Not everyone can distinguish between wisdom and knowledge.', 'Not everyone knows the difference between wisdom and knowledge.'],
+      ['Кожне слово має свій відтінок.', 'Every word has its own shade.', 'Each word has its own shade.', 'Every word has its shade.', 'Every word has its own nuance.', 'Each word has its own nuance.', '~У кожного слова свій відтінок.'],
+      ['Буквальний переклад убив жарт.', 'The literal translation killed the joke.', 'A literal translation killed the joke.', 'The literal translation ruined the joke.', 'The literal translation has killed the joke.'],
+      ['Читай підтекст, а не лише текст.', 'Read the subtext, not only the text.', 'Read the subtext, not just the text.', 'Read between the lines, not just the text.', '~Читайте підтекст, а не лише текст.', '~Читай підтекст, а не тільки текст.'],
     ]),
     L('Register', [
       ['розмовний', 'colloquial', 'informal'],
@@ -531,10 +531,10 @@ C.units.push(
       ['споживати', 'to consume (formal)', 'to consume'],
       ['дружина', 'wife', 'spouse'],
     ], [
-      ['Він запитав, чи моя дружина споживає свинину.', 'He asked whether my wife consumes pork.', 'He asked if the spouse consumes pork.'],
-      ['У розмовній мові так ніхто не каже.', 'Nobody talks like that in colloquial speech.', 'In colloquial speech nobody says that.'],
-      ['Він то вишуканий, то вульгарний.', 'One moment he is refined, the next vulgar.', 'Sometimes he is refined, sometimes vulgar.'],
-      ['Жоден словник не замінить чуття стилю.', 'No dictionary can replace a sense of style.', 'No dictionary will replace a feeling for style.'],
+      ['Він запитав, чи моя дружина споживає свинину.', 'He asked whether my wife consumes pork.', 'He asked if the spouse consumes pork.', 'He asked if my wife consumes pork.', 'He asked if my wife eats pork.', 'He asked whether my wife eats pork.', 'He asked whether my spouse consumes pork.', '~Він спитав, чи моя дружина споживає свинину.'],
+      ['У розмовній мові так ніхто не каже.', 'Nobody talks like that in colloquial speech.', 'In colloquial speech nobody says that.', 'Nobody says that in colloquial speech.', 'No one says that in colloquial speech.', 'Nobody says that in spoken language.', 'Nobody talks like that in everyday speech.'],
+      ['Він то вишуканий, то вульгарний.', 'One moment he is refined, the next vulgar.', 'Sometimes he is refined, sometimes vulgar.', 'One moment he is elegant, the next vulgar.', 'Sometimes he is elegant, sometimes vulgar.', 'He is sometimes refined, sometimes vulgar.'],
+      ['Жоден словник не замінить чуття стилю.', 'No dictionary can replace a sense of style.', 'No dictionary will replace a feeling for style.', 'No dictionary will replace a sense of style.', 'No dictionary can replace a feeling for style.', 'No dictionary can replace a feel for style.'],
     ]),
     L('Sounding native', [
       ['чуття', 'feel / sense', 'feel', 'sense', 'intuition'],
@@ -543,11 +543,11 @@ C.units.push(
       ['досвідчений', 'experienced', 'seasoned'],
       ['вправний', 'skilled / proficient', 'skilled', 'proficient', 'skilful'],
     ], [
-      ['Це була обмовка, слово честі.', 'It was a slip of the tongue, I give you my word.', 'That was a slip of the tongue, I swear.'],
-      ['Вона говорить вільно, хоч і з легким акцентом.', 'She speaks fluently, though with a slight trace of an accent.', 'He speaks fluently, though with a slight accent.'],
-      ['Для ком потрібне чуття.', 'You need a feel for commas.'],
-      ['Мені вже сняться сни українською.', 'I already have dreams in Ukrainian.', 'I already dream in Ukrainian.'],
-      ['Паляниця лежить на полиці.', 'The loaf is lying on the shelf.', 'The bread is lying on the shelf.', 'The palianytsia is lying on the shelf.', 'The loaf is on the shelf.', 'A loaf is lying on the shelf.'],
+      ['Це була обмовка, слово честі.', 'It was a slip of the tongue, I give you my word.', 'That was a slip of the tongue, I swear.', 'It was a slip of the tongue, word of honour.', 'It was a slip of the tongue, word of honor.', 'It was a slip of the tongue, I swear.', 'It was a slip of the tongue, honestly.'],
+      ['Вона говорить вільно, хоч і з легким акцентом.', 'She speaks fluently, though with a slight trace of an accent.', 'She speaks fluently, though with a slight accent.', 'She speaks fluently, although with a slight accent.', 'She speaks fluently, albeit with a slight accent.', 'She speaks fluently, but with a slight accent.'],
+      ['Для ком потрібне чуття.', 'You need a feel for commas.', 'You need to have a feel for commas.', 'Commas require a feel.', 'You need intuition for commas.'],
+      ['Мені вже сняться сни українською.', 'I already have dreams in Ukrainian.', 'I already dream in Ukrainian.', 'I am already dreaming in Ukrainian.', 'I am already having dreams in Ukrainian.', 'I now dream in Ukrainian.'],
+      ['Паляниця лежить на полиці.', 'The loaf is lying on the shelf.', 'The bread is lying on the shelf.', 'The palianytsia is lying on the shelf.', 'The loaf is on the shelf.', 'A loaf is lying on the shelf.', 'The palianytsia is on the shelf.', 'The bread is on the shelf.', 'The loaf lies on the shelf.'],
     ]),
   ], { title: 'Останнє запитання', lines: [
     ['Викладачка', 'Це наше останнє заняття. Є запитання?', 'This is our last class. Any questions?'],
@@ -587,7 +587,7 @@ Object.assign(C.gloss, {
   'видавець': 'publisher', 'авторці': 'author (woman)', 'назустріч': 'towards (піти назустріч = to accommodate)',
   'виторгуємо': '(we) will gain by bargaining', 'мир': 'peace', 'сварка': 'quarrel', 'розійшлися': '(they) parted', 'взаємною': 'mutual',
   'згодою': 'agreement', "дев'ята": 'nine', 'пропоную': '(I) propose', 'десяту': 'ten', 'базар': 'market', 'нагадувань': 'reminders',
-  "п'ятнадцять": 'fifteen', 'прибрана': 'tidy', 'порадитися': 'to consult', 'юристом': 'lawyer', 'яким': 'what, which', 'татом': 'Dad',
+  'чверть': 'quarter', 'прибрана': 'tidy', 'порадитися': 'to consult', 'юристом': 'lawyer', 'яким': 'what, which', 'татом': 'Dad',
   'татові': 'Dad', 'погоджуйся': 'agree (command)', 'пропозицію': 'offer', 'передай': 'tell, pass on (command)', 'миє': 'washes', 'посуд': 'dishes',
   'переговорів': 'negotiations', 'вимагав': 'demanded (man)', "п'яти": 'five', "ув'язнення": 'imprisonment', 'просив': 'asked for (man)',
   'виправдання': 'acquittal', 'висунули': '(they) put forward', 'шахрайстві': 'fraud', 'справа': 'case, matter', 'трималася': 'rested, held (woman)',

@@ -5,7 +5,7 @@ const C = window.OL_COURSES.uk;
 C.readings = C.readings || [];
 C.readings.push(
   { title: 'Лист без адреси', en: 'The letter with no address', lv: 'A1', u: 4, lines: [
-    ['Моя сестра Даринка має шість років.', 'My sister Darynka is six years old.'],
+    ['Моїй сестрі Даринці шість років.', 'My sister Darynka is six years old.'],
     ['Вона пише лист.', 'She is writing a letter.'],
     ['«Кому ти пишеш?» — питаю я.', '“Who are you writing to?” I ask.'],
     ['«Нашому поштареві», — каже Даринка.', '“Our postman,” says Darynka.'],
