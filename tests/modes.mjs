@@ -241,6 +241,34 @@ const past = await page.evaluate(() => {
 if (past.errs.length || !past.accented) throw new Error('typed past forms FAILED ' + JSON.stringify(past));
 console.log(`typed past forms: ${past.typed} passed, ${past.accented} with accents`);
 
+// navigation, dialogs, theme and backups
+{
+  const ok = (cond, what) => { if (!cond) errors.push('app check: ' + what); };
+  const go = async v => { await page.evaluate(h => { location.hash = h; }, v); await page.waitForSelector(`.nav a.on[href="#${v}"]`); };
+  await go('words'); await page.evaluate(() => window.scrollTo(0, 900));
+  await go('practice');
+  ok(await page.evaluate(() => scrollY === 0), 'a new page opens at its top');
+  await page.click('[data-packs]');
+  for (let i = 0; i < 30; i++) await page.keyboard.press('Tab');
+  ok(await page.evaluate(() => document.querySelector('#sheet').contains(document.activeElement)), 'Tab stays in the dialog');
+  await page.keyboard.press('Escape');
+  ok(await page.evaluate(() => !document.querySelector('#sheet') && document.activeElement.hasAttribute('data-packs')), 'closing a dialog gives the focus back');
+  await go('settings');
+  await page.selectOption('#set-theme', 'dark');
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme === 'dark'), 'dark theme');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#data-save')]);
+  const file = path.join(SHOTS, 'backup.json'); await dl.saveAs(file);
+  const xp = await page.evaluate(() => window.__OL.S().xp);
+  await page.evaluate(() => { window.__OL.S().xp = 7; });
+  await page.setInputFiles('#data-file', file);
+  await page.click('#restore-go');
+  ok(await page.evaluate(n => window.__OL.S().xp === n && window.__OL.S().settings.theme === 'dark', xp), 'a backup file restores progress');
+  await page.setInputFiles('#data-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('nope') });
+  await page.waitForFunction(() => /does not look like/.test(document.querySelector('#toast')?.textContent));
+  await page.selectOption('#set-theme', 'auto');
+  ok(await page.evaluate(() => !document.documentElement.hasAttribute('data-theme')), 'automatic theme');
+}
+
 // mobile and dark screens
 await page.setViewportSize({ width: 390, height: 844 });
 await page.evaluate(() => { location.hash = 'grammar'; }); await shot('m-mobile-grammar');

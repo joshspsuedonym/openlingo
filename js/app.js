@@ -168,7 +168,7 @@ const SR_AUX = ['сам', 'си', 'је', 'смо', 'сте', 'су'];
 // ---------- state
 const DEF = () => ({
   course: null,
-  settings: { sound: true, goal: 20, unlimited: false, srLatin: false, roman: true, autoplay: true, rate: 0.9, speechRec: false },
+  settings: { sound: true, goal: 20, unlimited: false, srLatin: false, roman: true, autoplay: true, rate: 0.9, speechRec: false, theme: 'auto' },
   hearts: MAXH, heartAt: Date.now(), xp: 0, streak: 0, best: 0, last: null, days: {}, ach: {}, noListenUntil: 0, c: {},
 });
 let S;
@@ -190,6 +190,7 @@ function sanitize(o) {
       sound: bool('sound'), unlimited: bool('unlimited'), srLatin: bool('srLatin'), roman: bool('roman'), autoplay: bool('autoplay'), speechRec: bool('speechRec'),
       goal: [10, 20, 30, 50].includes(st.goal) ? st.goal : ds.goal,
       rate: [0.7, 0.9, 1].includes(st.rate) ? st.rate : ds.rate,
+      theme: ['auto', 'light', 'dark'].includes(st.theme) ? st.theme : ds.theme,
     },
     hearts: int(o.hearts, MAXH, 0, MAXH), heartAt: num(o.heartAt, now, 0, now),
     xp: int(o.xp, 0), streak: int(o.streak, 0), best: int(o.best, 0),
@@ -1381,7 +1382,7 @@ function finish() {
   } else if (s.kind === 'practice') {
     xp = 10; headline = 'Practice complete!';
     if (hearts() < MAXH) { S.hearts++; if (S.hearts >= MAXH) S.heartAt = Date.now(); }
-  } else if (s.kind === 'letters') { xp = 5; headline = 'Nice reading!'; }
+  } else if (s.kind === 'letters') { xp = 5; headline = c.id === 'zh' ? 'Tone training complete!' : hasSounds(c) ? 'Sound drill complete!' : 'Alphabet drill complete!'; }
   else if (s.kind === 'story') { (cs.story ||= {})[s.o.u] = true; xp = 15; headline = 'Story complete!'; award('story', newAch); }
   else if (EXTRA[s.kind]) {
     [xp, headline] = EXTRA[s.kind];
@@ -1403,7 +1404,7 @@ function finish() {
     ${streakUp ? `<p class="streak-up">${I.flame}<span>${curStreak()} day streak</span></p>` : ''}
     ${goalHit ? '<p class="goal-hit">Daily goal reached</p>' : ''}
     <div class="stats3">
-      <div><small>Total XP</small><b>${xp}</b></div>
+      <div><small>XP earned</small><b>+${xp}</b></div>
       <div><small>Accuracy</small><b>${acc}%</b></div>
       <div><small>Time</small><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b></div>
     </div>
@@ -1560,7 +1561,7 @@ function onKey(ev) {
     return;
   }
   if (sess && sess.ended && ev.key === 'Enter') { if (ev.target.tagName === 'BUTTON') return; ev.preventDefault(); closeSession(); return; }
-  if (ev.key === 'Escape') { closeSheet(); $('#menu')?.remove(); }
+  if (ev.key === 'Escape') { closeSheet(); if ($('#menu')) { $('#menu').remove(); $('#course-btn')?.focus(); } }
 }
 
 // ================= main views =================
@@ -1569,8 +1570,12 @@ const VIEWS = [
   ['learn', 'Learn', 'path'], ['letters', 'Letters', 'letters'], ['grammar', 'Grammar', 'grammar'], ['practice', 'Practice', 'dumbbell'],
   ['words', 'Words', 'cards'], ['profile', 'Profile', 'user'], ['settings', 'Settings', 'gear'],
 ];
+function applyTheme() {
+  const t = S.settings.theme, r = document.documentElement;
+  if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
+}
 function render() {
-  hearts();
+  hearts(); applyTheme();
   const app = $('#app');
   if (!S.course || !COURSES[S.course]) { app.innerHTML = viewWelcome(); document.documentElement.style.removeProperty('--cc'); return; }
   const c = C();
@@ -1590,9 +1595,9 @@ function render() {
     </header>
     <div class="shell">
       <nav class="nav" aria-label="Main">${VIEWS.map(([id, label, ic]) => (label = id === 'letters' ? lettersLabel(c) : label, `<a href="#${id}" class="${view === id ? 'on' : ''}" ${view === id ? 'aria-current="page"' : ''}>${I[ic]}<span>${label}</span></a>`)).join('')}</nav>
-      <main class="main" id="main">${({ learn: viewLearn, letters: viewLetters, grammar: viewGrammar, practice: viewPractice, words: viewWords, profile: viewProfile, settings: viewSettings })[view]()}</main>
+      <main class="main" id="main" tabindex="-1">${({ learn: viewLearn, letters: viewLetters, grammar: viewGrammar, practice: viewPractice, words: viewWords, profile: viewProfile, settings: viewSettings })[view]()}</main>
     </div>`;
-  if (view === 'learn') { const cur = $('.node.current'); if (cur && !render.scrolled) { cur.scrollIntoView({ block: 'center' }); render.scrolled = true; } }
+  if (view === 'learn') { const cur = $('.node.current'); if (cur && !render.scrolled) { window.scrollTo(0, 0); if (cur.getBoundingClientRect().bottom > innerHeight - 140) cur.scrollIntoView({ block: 'center' }); render.scrolled = true; } }
 }
 
 const lettersLabel = c => c.id === 'zh' ? 'Tones' : hasSounds(c) ? 'Sounds' : 'Letters';
@@ -1601,13 +1606,15 @@ function viewWelcome() {
     <div class="wel-hero">
       <div class="logo big">${I.fish}<span>OpenLingo</span></div>
       <h1>Learn Serbian, Russian, Chinese, French or Spanish, a few minutes a day.</h1>
-      <p>Sixty units per course, from greetings to poetry, covering the CEFR A1, A2, B1, B2, C1 and C2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, handwriting, flashcards and spaced review. Free and open, with no account: your progress stays on this computer.</p>
-      <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
+      <p>Free, open and without an account. Pick a language and start.</p>
     </div>
     <h2 class="wel-h">I want to learn</h2>
     <div class="wel-courses">${ORDER.map(id => { const c = COURSES[id]; return `<button class="wel-card" data-course="${id}" style="--cc:${c.color}">${FLAG[id]}<b>${esc(c.name)}</b><span lang="${id}">${esc(c.native)}</span><small>${c.units.length} units · ${c.words.length} words · ${c.sents.length} sentences</small></button>`; }).join('')}</div>
+    <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
     <h2 class="wel-h">Daily goal</h2>
     <div class="goal-pick">${[[10, 'Casual'], [20, 'Regular'], [30, 'Serious'], [50, 'Intense']].map(([g, n]) => `<button class="goal-opt ${S.settings.goal === g ? 'on' : ''}" data-goal="${g}"><b>${n}</b><span>${g} XP a day</span></button>`).join('')}</div>
+    <h2 class="wel-h">What’s inside</h2>
+    <p class="wel-more">Sixty units per course, from greetings to poetry, covering the CEFR A1, A2, B1, B2, C1 and C2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, flashcards and spaced review. Your progress stays on this device.</p>
   </div>`;
 }
 
@@ -1835,17 +1842,17 @@ function viewWords() {
 }
 function viewProfile() {
   const week = Array.from({ length: 7 }, (_, i) => { const d = daysAgo(6 - i); return { l: d.toLocaleDateString(undefined, { weekday: 'short' }), xp: S.days[dayKey(d)] || 0 }; });
-  const max = Math.max(S.settings.goal, ...week.map(d => d.xp));
+  const max = Math.max(S.settings.goal, ...week.map(d => d.xp)) * 1.15;      // headroom, so the goal line stays clear of the numbers
   const totalWords = ORDER.reduce((n, id) => n + learnedWords(COURSES[id]), 0);
-  return `<div class="page"><header class="page-h"><div><h1>Your progress</h1><p class="muted">Everything is saved in this browser on this computer.</p></div></header>
+  return `<div class="page"><header class="page-h"><div><h1>Your progress</h1><p class="muted">Everything is saved in this browser, on this device only.</p></div></header>
     <div class="tiles">
       <div class="tile-stat">${I.flame}<b>${curStreak()}</b><span>Day streak</span></div>
       <div class="tile-stat">${I.star}<b>${S.best}</b><span>Best streak</span></div>
       <div class="tile-stat">${I.bolt}<b>${S.xp}</b><span>Total XP</span></div>
       <div class="tile-stat">${I.cards}<b>${totalWords}</b><span>Words learned</span></div>
     </div>
-    <h2 class="sec-h">This week</h2>
-    <div class="weekchart">${week.map(d => `<div class="wc-col"><span class="wc-v">${d.xp}</span><div class="wc-bar"><i style="height:${d.xp / max * 100}%"></i></div><small>${esc(d.l)}</small></div>`).join('')}<div class="wc-goal" style="bottom:calc(${S.settings.goal / max} * var(--wc-h) + 40px)"><span>Goal ${S.settings.goal}</span></div></div>
+    <h2 class="sec-h">This week <small class="muted">Goal: ${S.settings.goal} XP a day</small></h2>
+    <div class="weekchart">${week.map(d => `<div class="wc-col"><span class="wc-v">${d.xp || ''}</span><div class="wc-bar"><i style="height:${d.xp / max * 100}%"></i></div><small>${esc(d.l)}</small></div>`).join('')}<div class="wc-goal" style="bottom:calc(${S.settings.goal / max} * var(--wc-h) + 40px)"></div></div>
     <h2 class="sec-h">Courses</h2>
     <div class="course-prog">${ORDER.map(id => { const c = COURSES[id], p = Math.round(courseProgress(c) * 100); return `<button class="cp-row" data-course="${id}" style="--cc:${c.color}">${FLAG[id]}<div><b>${esc(c.name)}</b><small>${learnedWords(c)} words · ${S.c[id]?.xp | 0} XP</small></div><div class="meter"><i style="width:${p}%"></i></div><span>${p}%</span></button>`; }).join('')}</div>
     <h2 class="sec-h">Achievements</h2>
@@ -1862,6 +1869,9 @@ function viewSettings() {
       ${sw('set-autoplay', st.autoplay, 'Play audio automatically')}
       ${sw('set-unlimited', st.unlimited, 'Unlimited hearts', 'Mistakes never stop a lesson')}
     </section>
+    <section class="set-group"><h2>Appearance</h2>
+      <div class="row-set"><span><b>Theme</b></span><select id="set-theme" aria-label="Theme">${[['auto', 'Same as device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, n]) => `<option value="${v}" ${st.theme === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    </section>
     <section class="set-group"><h2>Writing</h2>
       ${sw('set-srlatin', st.srLatin, 'Serbian in Latin script', 'Show Serbian as latinica instead of ћирилица')}
       ${sw('set-roman', st.roman, 'Show pronunciation help', 'Pinyin for Chinese, transliteration for Russian, the other script for Serbian')}
@@ -1876,7 +1886,9 @@ function viewSettings() {
       <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French, Spanish (Mexico) and Serbian or Croatian. Reload OpenLingo afterwards.</p>
     </section>
     <section class="set-group"><h2>Your data</h2>
-      <p class="muted small">Copy your progress to move it to another browser, or paste a copy here to restore it.</p>
+      <p class="muted small">Your progress is only in this browser, so clearing its data erases it. Save a backup now and then, or use one to move to another device.</p>
+      <div class="end-btns left"><button class="btn primary" id="data-save">Save a backup file</button><button class="btn light" id="data-open">Restore from a file</button><input type="file" id="data-file" accept=".json,application/json" aria-label="Backup file" hidden></div>
+      <p class="muted small">You can also copy your progress as text and paste it in the other browser.</p>
       <textarea id="data-box" rows="3" placeholder="Paste a progress copy here" aria-label="Progress data"></textarea>
       <div class="end-btns left"><button class="btn light" id="data-copy">Copy my progress</button><button class="btn light" id="data-load">Restore from box</button><button class="btn ghost danger-text" id="data-reset">Reset all progress</button></div>
     </section>
@@ -1889,12 +1901,30 @@ function viewSettings() {
 }
 
 // ---------- sheets, menus, toasts
-function closeSheet() { $('#sheet')?.remove(); }
+let sheetFrom = null;       // the control that opened the dialog gets the focus back
+function closeSheet() {
+  if (!$('#sheet')) return;
+  $('#sheet').remove();
+  if (sheetFrom?.isConnected) sheetFrom.focus({ preventScroll: true });
+  sheetFrom = null;
+}
+function trapTab(ev) {      // Tab stays inside an open dialog
+  const box = $('#quit-dlg') || $('#sheet');
+  if (ev.key !== 'Tab' || !box) return;
+  const f = $$('button:not(:disabled), a[href], input, select, textarea, summary', box);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], out = !box.contains(document.activeElement);
+  if (ev.shiftKey ? out || document.activeElement === first : out || document.activeElement === last) { ev.preventDefault(); (ev.shiftKey ? last : first).focus(); }
+}
 function sheet(html) {
+  const from = $('#sheet') ? sheetFrom : document.activeElement;
   closeSheet();
+  sheetFrom = from;
   const d = document.createElement('div');
   d.id = 'sheet'; d.className = 'dlg';
-  d.innerHTML = `<div class="dlg-box" role="dialog" aria-modal="true">${html}</div>`;
+  d.innerHTML = `<div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="sheet-t">${html}</div>`;
+  const h = d.querySelector('h3');
+  if (h) h.id = 'sheet-t';
   document.body.appendChild(d);
   setTimeout(() => d.querySelector('.btn.primary, .btn')?.focus(), 30);
 }
@@ -1944,6 +1974,18 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600);
 }
 
+// ---------- backup
+function restore(text) {
+  let o;
+  try { o = JSON.parse(text); } catch (e) { o = null; }
+  if (!o || typeof o !== 'object' || !o.settings || !o.c) return toast('That does not look like an OpenLingo progress copy.');
+  const next = sanitize(o);
+  const go = () => { S = next; save(); closeSheet(); render(); toast('Progress restored.'); };
+  if (!S.xp) return go();
+  sheet(`<h3>Replace your progress?</h3><p class="muted">The backup has ${next.xp} XP and this browser has ${S.xp} XP. Restoring replaces everything saved here.</p><div class="end-btns"><button class="btn primary" id="restore-go">Replace</button><button class="btn ghost" data-close>Cancel</button></div>`);
+  $('#restore-go').onclick = ev => { ev.stopPropagation(); go(); };
+}
+
 // ---------- global events
 document.addEventListener('click', ev => {
   if ($('#sess') && !$('#sess').hidden && $('#sess').contains(ev.target)) return onSessClick(ev);
@@ -1988,12 +2030,14 @@ document.addEventListener('click', ev => {
     (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => toast('Progress copied.'), () => { $('#data-box').select(); toast('Select the text in the box and copy it.'); });
     return;
   }
-  if (t.id === 'data-load') {
-    try {
-      const o = JSON.parse($('#data-box').value);
-      if (!o || typeof o !== 'object' || !o.settings || !o.c) throw new Error('bad');
-      S = sanitize(o); save(); render(); toast('Progress restored.');
-    } catch (e) { toast('That does not look like an OpenLingo progress copy.'); }
+  if (t.id === 'data-load') return restore($('#data-box').value);
+  if (t.id === 'data-open') return $('#data-file').click();
+  if (t.id === 'data-save') {
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+    a.href = url; a.download = `openlingo-${dayKey()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast('Backup file saved.');
     return;
   }
   if (t.id === 'data-reset') {
@@ -2012,6 +2056,8 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target, st = S.settings;
+  if (t.id === 'data-file') { const f = t.files[0]; t.value = ''; if (f) f.text().then(restore, () => toast('That file could not be read.')); return; }
+  if (t.id === 'set-theme') { st.theme = t.value; save(); applyTheme(); return; }
   if (t.id === 'au-showtext') { if (au) { au.showText = t.checked; auUI(); } return; }
   if (t.id === 'verb-sel') { verbSel = +t.value; render(); $('#verb-sel')?.focus(); return; }
   const map = { 'set-sound': 'sound', 'set-autoplay': 'autoplay', 'set-unlimited': 'unlimited', 'set-srlatin': 'srLatin', 'set-roman': 'roman', 'set-speechrec': 'speechRec' };
@@ -2019,13 +2065,15 @@ document.addEventListener('change', ev => {
   if (t.id === 'set-goal') { st.goal = +t.value; save(); render(); }
   if (t.id === 'set-rate') { st.rate = +t.value; save(); speak(C().units[0].lessons[0].words[0].t); }
 });
+document.addEventListener('keydown', trapTab);
 document.addEventListener('keydown', onKey);
 function route() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1), from = view;
   if (VIEWS.some(v => v[0] === h)) view = h;
   closeSheet();
+  if (view !== from) { window.scrollTo(0, 0); render.scrolled = false; }       // a new page starts at its top; Learn opens at your next lesson
   render();
-  $('#main')?.focus?.();
+  if (view !== from) $('#main')?.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', route);
 setInterval(() => { if (!sess && view === 'learn' && S.course && !$('#sheet')) { const before = S.hearts; hearts(); if (S.hearts !== before) render(); } }, 60000);
