@@ -730,7 +730,7 @@ const buildWriting = c => metItems(c, 's', 8).slice(0, 8).map((s, i) => mkWrite(
 const bare = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/dj/g, 'd');
 const nearT = (a, b) => lev(a, b) <= (a.length >= 20 ? 2 : a.length >= 6 ? 1 : 0);
 function looseT(c, t) {
-  t = String(t).replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
+  t = String(t).normalize('NFC').replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
   if (c.id === 'ru') t = t.replace(/ё/g, 'е');
   if (c.id === 'sr') t = translit(t, SR_LAT);
   // yo, tú, nosotros and usted are optional in Spanish: the verb already shows them
@@ -761,6 +761,7 @@ function checkTarget(c, text, answers, item, strict) {
     const lat = A.map(a => bare(translit(a, RU_LAT)));
     if (lat.some(a => a === bare(t) || nearT(a, bare(t)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
+  if (strict && c.id === 'es') return { ok: false };   // Spanish verb forms need their accents: esta is not está
   if (A.some(a => bare(a) === bare(t))) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[0], c) };
   const k = strict ? -1 : A.findIndex(a => nearT(bare(a), bare(t)));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
