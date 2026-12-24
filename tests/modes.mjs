@@ -9,6 +9,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
 const SHOTS = path.join(here, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
+const ALL = ['sr', 'ru', 'zh', 'fr', 'es'];
+const RUN = process.env.COURSE ? process.env.COURSE.split(',') : ALL;       // COURSE=es runs one course
+if (!RUN.every(id => ALL.includes(id))) { console.error('Use COURSE=sr,ru,zh,fr,es'); process.exit(2); }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
@@ -84,7 +87,7 @@ async function play(tag, wrongAt = -1) {
   throw new Error(tag + ' never ended');
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr', 'es']) {
+for (const cid of RUN) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
@@ -197,6 +200,22 @@ const checks = await page.evaluate(() => {
     T('zh', 'wǒ shì xuésheng', ['我|是|学生。'], true, zhItem),
     T('zh', 'wǒ shí xuésheng', ['我|是|学生。'], true, zhItem, true),
     T('zh', 'ni shi xuesheng', ['我|是|学生。'], false, zhItem),
+    // a wrong ending or another real word is a mistake; a slip that makes no word is a typo
+    T('sr', 'Пијем кафа', ['Пијем кафу.'], false),
+    T('sr', 'Живим Београду', ['Живим у Београду.'], false),
+    T('ru', 'Он читает книга каждый день', ['Он читает книгу каждый день.'], false),
+    T('ru', 'Она читает книгу каждый день', ['Он читает книгу каждый день.'], false),
+    T('ru', 'On chitayet knigu', ['Он читает книгу.'], true, null, true),
+    T('fr', 'Je peux un café', ['Je veux un café.'], false),
+    T('fr', 'Je voudrias un café', ['Je voudrais un café.'], false),
+    T('fr', 'Je voudrais un caffé', ['Je voudrais un café.'], true),
+    T('es', 'Quiero uma cervezza', ['Quiero una cerveza.'], false),
+    T('es', 'Quiero una cervezza', ['Quiero una cerveza.'], true),
+    T('es', 'Quiero unacerveza', ['Quiero una cerveza.'], true),
+    T('es', 'Tenga dos hermanos', ['Tengo dos hermanos.'], false),
+    T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], false),
+    T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], true, { heard: true }),
+    T('zh', '我喜欢喝中国茶', ['我|不|喜欢|喝|中国|茶。'], false),
     T('zh', '你是学生', ['我|是|学生。'], false, zhItem),
   ];
 });

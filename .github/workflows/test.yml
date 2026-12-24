@@ -1,0 +1,46 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm test
+  browser:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [sr, ru, zh, fr, es]
+        part: ['1-20', '21-40', '41-60', modes]
+    env:
+      COURSE: ${{ matrix.course }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - if: matrix.part == 'modes'
+        run: npm run modes
+      - if: matrix.part != 'modes'
+        run: npm run e2e
+        env:
+          UNITS: ${{ matrix.part }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{ matrix.course }}-${{ matrix.part }}
+          path: tests/screenshots

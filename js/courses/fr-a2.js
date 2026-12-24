@@ -24,7 +24,7 @@ C.units.push(
     ], [
       ["J'ai mal à la tête.", 'I have a headache.', 'My head hurts.'],
       ["J'ai mal aux jambes.", 'My legs hurt.', 'I have sore legs.'],
-      ['Elle a les yeux bleus.', 'She has blue eyes.'],
+      ['Elle a les yeux bleus.', 'She has blue eyes.', 'She has got blue eyes.', 'Her eyes are blue.'],
       ['Tu as mal au ventre ?', 'Does your stomach hurt?', 'Do you have a stomach ache?', 'Does your tummy hurt?', 'Have you got a stomach ache?'],
       ['Je me lave les mains.', 'I am washing my hands.', 'I wash my hands.'],
       ["J'ai mal aux dents.", 'I have a toothache.', 'My teeth hurt.'],
@@ -40,10 +40,10 @@ C.units.push(
     ], [
       ['Je suis malade.', 'I am ill.', 'I am sick.'],
       ["J'ai de la fièvre.", 'I have a fever.', 'I have a temperature.'],
-      ["J'ai besoin d'un médecin.", 'I need a doctor.'],
+      ["J'ai besoin d'un médecin.", 'I need a doctor.', 'I need to see a doctor.'],
       ["La pharmacie est à côté de l'hôpital.", 'The pharmacy is next to the hospital.', 'The chemist is next to the hospital.', 'The pharmacy is beside the hospital.'],
       ['Prenez ce médicament deux fois par jour.', 'Take this medicine twice a day.', 'Take this medicine two times a day.'],
-      ['Elle a un rhume et de la toux.', 'She has a cold and a cough.'],
+      ['Elle a un rhume et de la toux.', 'She has a cold and a cough.', 'She has got a cold and a cough.'],
     ]),
     L('Staying healthy', [
       ['sain', 'healthy'],
@@ -54,12 +54,12 @@ C.units.push(
       ['se sentir', 'to feel'],
       ['fumer', 'to smoke'],
     ], [
-      ['Je mange des fruits et des légumes tous les jours.', 'I eat fruit and vegetables every day.'],
+      ['Je mange des fruits et des légumes tous les jours.', 'I eat fruit and vegetables every day.', 'I eat fruits and vegetables every day.', 'Every day I eat fruit and vegetables.'],
       ['Je fais du sport trois fois par semaine.', 'I exercise three times a week.', 'I do sport three times a week.', 'I do sports three times a week.', 'I play sports three times a week.'],
       ['Comment tu te sens ?', 'How do you feel?', 'How are you feeling?'],
       ['Je me sens mieux.', 'I feel better.', 'I am feeling better.'],
       ["Marcher, c'est bon pour la santé.", 'Walking is good for your health.', 'Walking is good for health.', 'Walking is good for you.'],
-      ['Je ne fume pas.', 'I do not smoke.'],
+      ['Je ne fume pas.', 'I do not smoke.', 'I am a non-smoker.'],
     ]),
   ], { title: 'Chez le médecin', lines: [
     ['Médecin', "Bonjour. Qu'est-ce qui ne va pas ?", 'Hello. What is wrong?'],
@@ -103,11 +103,11 @@ C.units.push(
       ['compris', 'included'],
     ], [
       ["J'ai une réservation au nom de Martin.", 'I have a reservation in the name of Martin.', 'I have a reservation under the name Martin.', 'I have a booking under the name Martin.', 'I have a booking in the name of Martin.'],
-      ["J'aimerais une chambre pour deux nuits.", 'I would like a room for two nights.'],
+      ["J'aimerais une chambre pour deux nuits.", 'I would like a room for two nights.', 'I would like to have a room for two nights.', 'I want a room for two nights.'],
       ['La chambre est au troisième étage.', 'The room is on the third floor.'],
       ["L'ascenseur est à côté de la réception.", 'The lift is next to reception.', 'The elevator is next to reception.', 'The lift is next to the reception.', 'The elevator is next to the front desk.'],
-      ['Le petit-déjeuner est compris ?', 'Is breakfast included?'],
-      ["J'ai besoin d'une autre serviette.", 'I need another towel.'],
+      ['Le petit-déjeuner est compris ?', 'Is breakfast included?', 'Is the breakfast included?'],
+      ["J'ai besoin d'une autre serviette.", 'I need another towel.', 'I need one more towel.'],
     ]),
     L('Planning a trip', [
       ['voyage', 'trip / journey', 'trip', 'journey'],
@@ -119,7 +119,7 @@ C.units.push(
       ['durer', 'to last', 'to take'],
     ], [
       ['Le voyage dure trois heures.', 'The trip takes three hours.', 'The journey takes three hours.', 'The journey lasts three hours.'],
-      ["Est-ce que j'ai besoin d'un visa ?", 'Do I need a visa?'],
+      ["Est-ce que j'ai besoin d'un visa ?", 'Do I need a visa?', 'Will I need a visa?'],
       ['Nous attendons à la frontière.', 'We are waiting at the border.', 'We wait at the border.'],
       ['Tu as un plan de la ville ?', 'Do you have a map of the city?', 'Do you have a city map?', 'Do you have a map of the town?', 'Have you got a map of the town?'],
       ['En été, il y a beaucoup de touristes ici.', 'In summer there are many tourists here.', 'There are many tourists here in summer.', 'In summer there are a lot of tourists here.', 'There are a lot of tourists here in summer.'],
@@ -150,7 +150,7 @@ C.units.push(
       ['entreprise', 'company (firm)', 'company', 'firm', 'business'],
       ['tâche', 'task'],
     ], [
-      ['Mon patron est strict.', 'My boss is strict.'],
+      ['Mon patron est strict.', 'My boss is strict.', 'My manager is strict.'],
       ['La réunion commence à dix heures.', 'The meeting starts at ten.', 'The meeting begins at ten.', 'The meeting starts at ten o\'clock.', 'The meeting begins at ten o\'clock.'],
       ['Je travaille dans une petite entreprise.', 'I work for a small company.', 'I work in a small company.', 'I work at a small company.', 'I work for a small firm.'],
       ["Le salaire n'est pas très élevé.", 'The salary is not very high.', 'The pay is not very high.', 'The salary is not very good.'],
@@ -231,7 +231,7 @@ C.units.push(
       ["Un timbre pour l'Allemagne, s'il vous plaît.", 'A stamp for Germany, please.', 'One stamp for Germany, please.'],
       ['Quelle est ton adresse ?', 'What is your address?'],
       ['La poste est fermée le dimanche.', 'The post office is closed on Sundays.', 'The post office is closed on Sunday.'],
-      ["Écris l'adresse sur l'enveloppe.", 'Write the address on the envelope.'],
+      ["Écris l'adresse sur l'enveloppe.", 'Write the address on the envelope.', 'Write down the address on the envelope.'],
       ['Le colis arrive dans trois jours.', 'The parcel arrives in three days.', 'The parcel will arrive in three days.', 'The package arrives in three days.', 'The package will arrive in three days.'],
     ]),
     L('Repairs', [
@@ -243,7 +243,7 @@ C.units.push(
       ['coiffeur', 'hairdresser', 'barber'],
       ['garantie', 'warranty', 'guarantee'],
     ], [
-      ['Mon téléphone est cassé.', 'My phone is broken.'],
+      ['Mon téléphone est cassé.', 'My phone is broken.', 'My telephone is broken.', 'My phone does not work.'],
       ['Vous pouvez réparer la voiture ?', 'Can you fix the car?', 'Can you repair the car?'],
       ['Le technicien vient demain.', 'The technician is coming tomorrow.', 'The repairman is coming tomorrow.', 'The technician comes tomorrow.'],
       ["L'ascenseur est en panne.", 'The lift is out of order.', 'The elevator is out of order.', 'The lift is broken.', 'The elevator is broken.'],
@@ -307,8 +307,8 @@ C.units.push(
       ['four', 'oven'],
       ['casserole', 'saucepan', 'pan', 'pot'],
     ], [
-      ['Mets les assiettes sur la table.', 'Put the plates on the table.'],
-      ["J'ai besoin d'un couteau et d'une fourchette.", 'I need a knife and a fork.'],
+      ['Mets les assiettes sur la table.', 'Put the plates on the table.', 'Set the plates on the table.'],
+      ["J'ai besoin d'un couteau et d'une fourchette.", 'I need a knife and a fork.', 'I need a knife and fork.'],
       ['Je peux avoir un autre verre ?', 'Can I have another glass?', 'Could I have another glass?', 'May I have another glass?'],
       ['Le gâteau est dans le four.', 'The cake is in the oven.'],
       ['On mange la soupe avec une cuillère.', 'You eat soup with a spoon.', 'We eat soup with a spoon.', 'People eat soup with a spoon.', 'One eats soup with a spoon.'],
@@ -339,8 +339,8 @@ C.units.push(
       ['ennuyeux', 'boring'],
       ['surpris', 'surprised'],
     ], [
-      ['Pourquoi tu es triste ?', 'Why are you sad?'],
-      ['Je suis fatiguée après le travail.', 'I am tired after work.'],
+      ['Pourquoi tu es triste ?', 'Why are you sad?', 'How come you are sad?'],
+      ['Je suis fatiguée après le travail.', 'I am tired after work.', 'After work I am tired.'],
       ['Il est fâché contre moi.', 'He is angry with me.', 'He is mad at me.', 'He is angry at me.', 'He is cross with me.'],
       ["Je suis un peu stressé avant l'examen.", 'I am a little stressed before the exam.', 'I am a bit stressed before the exam.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.'],
       ['Les enfants sont très contents.', 'The children are very happy.', 'The kids are very happy.', 'The children are very pleased.'],
@@ -356,7 +356,7 @@ C.units.push(
       ['raison', 'reason / right', 'reason', 'right'],
     ], [
       ["Je pense que c'est une bonne idée.", 'I think that it is a good idea.', 'I think it is a good idea.', 'I think that is a good idea.'],
-      ["Je suis d'accord avec toi.", 'I agree with you.'],
+      ["Je suis d'accord avec toi.", 'I agree with you.', 'I am in agreement with you.'],
       ["Je ne suis pas d'accord.", 'I do not agree.', 'I disagree.'],
       ['Cette ville me plaît.', 'I like this city.', 'I like this town.'],
       ['Quel est ton avis ?', 'What is your opinion?', 'What is your view?', 'What do you think?'],
@@ -418,7 +418,7 @@ C.units.push(
       ["C'est le meilleur restaurant de la ville.", 'This is the best restaurant in town.', 'It is the best restaurant in town.', 'This is the best restaurant in the city.', 'It is the best restaurant in the city.'],
       ['Quelle est la plus grande ville de France ?', 'What is the biggest city in France?', 'Which is the biggest city in France?', 'What is the largest city in France?', 'Which is the largest city in France?'],
       ['Le printemps est la plus belle saison.', 'Spring is the most beautiful season.', 'Spring is the nicest season.', 'Spring is the loveliest season.'],
-      ['Le train est plus rapide que le bus.', 'The train is faster than the bus.'],
+      ['Le train est plus rapide que le bus.', 'The train is faster than the bus.', 'Trains are faster than buses.', 'The train is quicker than the bus.'],
       ["Internet est très lent aujourd'hui.", 'The internet is very slow today.', 'Internet is very slow today.'],
       ['Ce livre est plus intéressant.', 'This book is more interesting.'],
     ]),
@@ -463,7 +463,7 @@ C.units.push(
       ['animal', 'animal'],
       ['mouton', 'sheep'],
     ], [
-      ['Nous avons un chien et deux chats.', 'We have a dog and two cats.'],
+      ['Nous avons un chien et deux chats.', 'We have a dog and two cats.', 'We have got a dog and two cats.'],
       ['Mon grand-père a des chevaux et des vaches.', 'My grandfather has horses and cows.', 'My grandpa has horses and cows.'],
       ['Les oiseaux chantent le matin.', 'The birds sing in the morning.', 'Birds sing in the morning.', 'The birds are singing in the morning.'],
       ['Quel est ton animal préféré ?', 'What is your favourite animal?', 'What is your favorite animal?', 'Which is your favourite animal?', 'Which is your favorite animal?'],
@@ -484,7 +484,7 @@ C.units.push(
       ['Nous nous baignons dans le lac.', 'We swim in the lake.', 'We are swimming in the lake.', 'We bathe in the lake.'],
       ['Ma grand-mère habite à la campagne.', 'My grandmother lives in the countryside.', 'My grandma lives in the countryside.', 'My grandmother lives in the country.', 'My grandma lives in the country.'],
       ['Derrière la maison, il y a un grand champ.', 'Behind the house there is a big field.', 'There is a big field behind the house.', 'Behind the house is a big field.', 'Behind the house there is a large field.'],
-      ['Cet arbre est très vieux.', 'This tree is very old.'],
+      ['Cet arbre est très vieux.', 'This tree is very old.', 'This tree is really old.'],
     ]),
     L('The environment', [
       ['nature', 'nature'],
@@ -498,8 +498,8 @@ C.units.push(
       ['Il faut protéger la nature.', 'We must protect nature.', 'We have to protect nature.', 'We need to protect nature.', 'We should protect nature.'],
       ["L'air en ville n'est pas propre.", 'The air in the city is not clean.', 'The air in town is not clean.'],
       ['Ne jette pas tes déchets par terre.', 'Do not throw your rubbish on the ground.', 'Do not throw your trash on the ground.', 'Do not throw your litter on the ground.', 'Do not drop your rubbish on the ground.', 'Do not throw your garbage on the ground.'],
-      ['Nous recyclons le papier et le verre.', 'We recycle paper and glass.'],
-      ['La pollution est un grand problème.', 'Pollution is a big problem.'],
+      ['Nous recyclons le papier et le verre.', 'We recycle paper and glass.', 'We are recycling paper and glass.'],
+      ['La pollution est un grand problème.', 'Pollution is a big problem.', 'Pollution is a major problem.', 'Pollution is a large problem.'],
       ['Le climat change.', 'The climate is changing.'],
     ]),
   ], { title: 'Un week-end à la campagne', lines: [
@@ -545,7 +545,7 @@ C.units.push(
       ['Envoie-moi un e-mail.', 'Send me an email.', 'Send me an e-mail.'],
       ["J'achète les billets sur le site.", 'I buy the tickets on the website.', 'I buy tickets on the website.', 'I buy tickets through the website.', 'I buy the tickets on the site.'],
       ['Télécharge cette application.', 'Download this app.', 'Download this application.'],
-      ["Il n'y a pas d'internet ici.", 'There is no internet here.'],
+      ["Il n'y a pas d'internet ici.", 'There is no internet here.', 'There is no internet connection here.', 'There is not any internet here.'],
       ["J'ai oublié mon mot de passe.", 'I forgot my password.', 'I have forgotten my password.'],
     ]),
     L('The news', [
@@ -590,9 +590,9 @@ C.units.push(
       ['Je suis né à Marseille.', 'I was born in Marseille.', 'I was born in Marseilles.'],
       ["J'ai grandi à la campagne.", 'I grew up in the countryside.', 'I grew up in the country.'],
       ["Quand j'étais petit, j'adorais le football.", 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was a child, I loved football.', 'When I was little, I loved soccer.'],
-      ['Tu te souviens de notre école ?', 'Do you remember our school?'],
+      ['Tu te souviens de notre école ?', 'Do you remember our school?', 'Do you recall our school?'],
       ["J'avais beaucoup de jouets.", 'I had a lot of toys.', 'I had many toys.', 'I had lots of toys.', 'I used to have a lot of toys.'],
-      ["J'ai eu une enfance heureuse.", 'I had a happy childhood.'],
+      ["J'ai eu une enfance heureuse.", 'I had a happy childhood.', 'My childhood was happy.'],
     ]),
     L('Big events', [
       ['mariage', 'wedding (marriage)', 'wedding', 'marriage'],
@@ -602,8 +602,8 @@ C.units.push(
       ['anniversaire', 'birthday'],
       ['naissance', 'birth'],
     ], [
-      ["Elle s'est mariée l'année dernière.", 'She got married last year.'],
-      ['Il a épousé Anne.', 'He married Anne.'],
+      ["Elle s'est mariée l'année dernière.", 'She got married last year.', 'She married last year.', 'Last year she got married.'],
+      ['Il a épousé Anne.', 'He married Anne.', 'He got married to Anne.'],
       ['Le mariage a eu lieu en juin.', 'The wedding took place in June.', 'The wedding was in June.'],
       ['Nous avons déménagé à Lyon.', 'We moved to Lyon.', 'We have moved to Lyon.'],
       ["Il a eu son diplôme l'été dernier.", 'He got his degree last summer.', 'He graduated last summer.', 'He got his diploma last summer.'],

@@ -37,7 +37,7 @@ window.OL_COURSES.zh = {
             ['好', 'hǎo', 'good / well', 'good', 'well', 'fine'],
           ],
           sents: [
-            ['你|好|吗？', 'nǐ|hǎo|ma', 'How are you?'],
+            ['你|好|吗？', 'nǐ|hǎo|ma', 'How are you?', 'How are you doing?'],
             ['我|很|好，|谢谢。', 'wǒ|hěn|hǎo|xièxie', 'I am fine, thank you.', 'I am fine, thanks.', 'I am very well, thank you.', 'I am very well, thanks.', 'I am well, thank you.', 'I am good, thank you.', 'I am good, thanks.'],
             ['谢谢|你！', 'xièxie|nǐ', 'Thank you!', 'Thanks!'],
             ['不|客气。', 'bú|kèqi', 'You are welcome.', 'Do not mention it.', 'Not at all.'],
@@ -60,7 +60,7 @@ window.OL_COURSES.zh = {
           ],
           sents: [
             ['我|叫|李明。', 'wǒ|jiào|Lǐ Míng', 'My name is Li Ming.', 'I am called Li Ming.'],
-            ['你|叫|什么|名字？', 'nǐ|jiào|shénme|míngzi', 'What is your name?'],
+            ['你|叫|什么|名字？', 'nǐ|jiào|shénme|míngzi', 'What is your name?', 'What are you called?'],
             ['我|是|学生。', 'wǒ|shì|xuésheng', 'I am a student.'],
             ['他|是|中国|人。', 'tā|shì|Zhōngguó|rén', 'He is Chinese.', 'He is a Chinese person.', 'He is from China.'],
             ['你|是|老师|吗？', 'nǐ|shì|lǎoshī|ma', 'Are you a teacher?'],
@@ -115,7 +115,7 @@ window.OL_COURSES.zh = {
             ['小', 'xiǎo', 'small / young', 'small', 'little', 'young'],
           ],
           sents: [
-            ['她|是|我|的|朋友。', 'tā|shì|wǒ|de|péngyou', 'She is my friend.'],
+            ['她|是|我|的|朋友。', 'tā|shì|wǒ|de|péngyou', 'She is my friend.', 'She is a friend of mine.'],
             ['他|有|一|个|儿子。', 'tā|yǒu|yí|ge|érzi', 'He has a son.', 'He has one son.'],
             ['我|有|一|个|姐姐。', 'wǒ|yǒu|yí|ge|jiějie', 'I have an older sister.', 'I have one older sister.', 'I have a big sister.', 'I have an elder sister.'],
             ['我|女儿|很|小。', 'wǒ|nǚ’ér|hěn|xiǎo', 'My daughter is little.', 'My daughter is small.', 'My daughter is young.', 'My daughter is very young.'],
@@ -154,7 +154,7 @@ window.OL_COURSES.zh = {
             ['你|要|咖啡|吗？', 'nǐ|yào|kāfēi|ma', 'Do you want coffee?', 'Do you want some coffee?', 'Do you want a coffee?', 'Would you like coffee?', 'Would you like some coffee?', 'Would you like a coffee?'],
             ['我|喜欢|喝|茶。', 'wǒ|xǐhuan|hē|chá', 'I like to drink tea.', 'I like drinking tea.', 'I like tea.'],
             ['我|要|一|杯|牛奶。', 'wǒ|yào|yì|bēi|niúnǎi', 'I want a glass of milk.', 'I would like a glass of milk.', 'I want a cup of milk.', 'I would like a cup of milk.'],
-            ['他|不|喝|咖啡。', 'tā|bù|hē|kāfēi', 'He does not drink coffee.'],
+            ['他|不|喝|咖啡。', 'tā|bù|hē|kāfēi', 'He does not drink coffee.', 'He drinks no coffee.'],
           ],
         },
         {
@@ -171,7 +171,7 @@ window.OL_COURSES.zh = {
           ],
           sents: [
             ['我|吃|米饭。', 'wǒ|chī|mǐfàn', 'I eat rice.', 'I am eating rice.'],
-            ['他|不|吃|肉。', 'tā|bù|chī|ròu', 'He does not eat meat.'],
+            ['他|不|吃|肉。', 'tā|bù|chī|ròu', 'He does not eat meat.', 'He eats no meat.'],
             ['苹果|很|好吃。', 'píngguǒ|hěn|hǎochī', 'The apple is delicious.', 'Apples are delicious.', 'The apples are delicious.', 'The apple is tasty.', 'Apples are tasty.', 'The apple is very tasty.', 'Apples are very tasty.', 'The apple is very delicious.'],
             ['我|想|吃|面条。', 'wǒ|xiǎng|chī|miàntiáo', 'I want to eat noodles.', 'I would like to eat noodles.', 'I would like noodles.', 'I want noodles.'],
             ['鱼|很|好吃。', 'yú|hěn|hǎochī', 'The fish is delicious.', 'Fish is delicious.', 'The fish is tasty.', 'Fish is tasty.', 'The fish is very tasty.', 'The fish is very delicious.'],
@@ -206,7 +206,7 @@ window.OL_COURSES.zh = {
           ],
           sents: [
             ['我|有|两|个|哥哥。', 'wǒ|yǒu|liǎng|ge|gēge', 'I have two older brothers.', 'I have two big brothers.', 'I have two elder brothers.'],
-            ['我|有|五|个|苹果。', 'wǒ|yǒu|wǔ|ge|píngguǒ', 'I have five apples.'],
+            ['我|有|五|个|苹果。', 'wǒ|yǒu|wǔ|ge|píngguǒ', 'I have five apples.', 'I have got five apples.'],
             ['三|杯|咖啡。', 'sān|bēi|kāfēi', 'Three cups of coffee.', 'Three coffees.'],
             ['他|有|四|个|妹妹。', 'tā|yǒu|sì|ge|mèimei', 'He has four younger sisters.', 'He has four little sisters.'],
           ],
@@ -226,9 +226,9 @@ window.OL_COURSES.zh = {
           sents: [
             ['现在|几|点？', 'xiànzài|jǐ|diǎn', 'What time is it now?', 'What time is it?'],
             ['现在|三|点。', 'xiànzài|sān|diǎn', 'It is three o’clock now.', 'It is now three o’clock.', 'It is three o’clock.'],
-            ['明天|是|星期六。', 'míngtiān|shì|xīngqīliù', 'Tomorrow is Saturday.'],
+            ['明天|是|星期六。', 'míngtiān|shì|xīngqīliù', 'Tomorrow is Saturday.', 'It is Saturday tomorrow.'],
             ['今天|我|工作。', 'jīntiān|wǒ|gōngzuò', 'I am working today.', 'Today I work.', 'I work today.', 'Today I am working.', '=我|今天|工作。'],
-            ['昨天|是|星期天。', 'zuótiān|shì|xīngqītiān', 'Yesterday was Sunday.'],
+            ['昨天|是|星期天。', 'zuótiān|shì|xīngqītiān', 'Yesterday was Sunday.', 'It was Sunday yesterday.'],
           ],
         },
       ],
@@ -260,7 +260,7 @@ window.OL_COURSES.zh = {
           sents: [
             ['酒店|在|哪儿？', 'jiǔdiàn|zài|nǎr', 'Where is the hotel?'],
             ['北京|很|大。', 'Běijīng|hěn|dà', 'Beijing is big.', 'Beijing is very big.', 'Beijing is large.', 'Beijing is very large.'],
-            ['我|住|在|北京。', 'wǒ|zhù|zài|Běijīng', 'I live in Beijing.'],
+            ['我|住|在|北京。', 'wǒ|zhù|zài|Běijīng', 'I live in Beijing.', 'I am living in Beijing.'],
             ['商店|关门|了。', 'shāngdiàn|guānmén|le', 'The shop is closed.', 'The store is closed.', 'The shop has closed.', 'The store has closed.'],
             ['学校|很|近。', 'xuéxiào|hěn|jìn', 'The school is close.', 'The school is near.', 'The school is nearby.', 'The school is very close.', 'The school is very near.', 'The school is close by.'],
           ],
@@ -279,7 +279,7 @@ window.OL_COURSES.zh = {
           sents: [
             ['我|回|家。', 'wǒ|huí|jiā', 'I am going home.', 'I go home.', 'I am going back home.', 'I go back home.'],
             ['火车站|在|左边。', 'huǒchēzhàn|zài|zuǒbian', 'The train station is on the left.', 'The station is on the left.'],
-            ['酒店|在|右边。', 'jiǔdiàn|zài|yòubian', 'The hotel is on the right.'],
+            ['酒店|在|右边。', 'jiǔdiàn|zài|yòubian', 'The hotel is on the right.', 'The hotel is to the right.', 'The hotel is on the right side.'],
             ['一直|走。', 'yìzhí|zǒu', 'Go straight ahead.', 'Go straight.'],
             ['我|去|机场。', 'wǒ|qù|jīchǎng', 'I am going to the airport.', 'I go to the airport.'],
           ],
@@ -312,10 +312,10 @@ window.OL_COURSES.zh = {
           ],
           sents: [
             ['我|在|看|书。', 'wǒ|zài|kàn|shū', 'I am reading a book.', 'I am reading.', 'I am reading books.'],
-            ['她|在|写|汉字。', 'tā|zài|xiě|Hànzì', 'She is writing Chinese characters.'],
+            ['她|在|写|汉字。', 'tā|zài|xiě|Hànzì', 'She is writing Chinese characters.', 'She is writing characters.'],
             ['孩子们|在|睡觉。', 'háizimen|zài|shuìjiào', 'The children are sleeping.', 'The kids are sleeping.', 'Children are sleeping.'],
-            ['你|在|哪儿|工作？', 'nǐ|zài|nǎr|gōngzuò', 'Where do you work?'],
-            ['你|在|做|什么？', 'nǐ|zài|zuò|shénme', 'What are you doing?'],
+            ['你|在|哪儿|工作？', 'nǐ|zài|nǎr|gōngzuò', 'Where do you work?', 'Where are you working?'],
+            ['你|在|做|什么？', 'nǐ|zài|zuò|shénme', 'What are you doing?', 'What are you up to?'],
           ],
         },
         {
@@ -333,7 +333,7 @@ window.OL_COURSES.zh = {
             ['你|会|说|中文|吗？', 'nǐ|huì|shuō|Zhōngwén|ma', 'Can you speak Chinese?', 'Do you speak Chinese?'],
             ['我|会|说|一点儿|中文。', 'wǒ|huì|shuō|yìdiǎnr|Zhōngwén', 'I can speak a little Chinese.', 'I speak a little Chinese.', 'I can speak a bit of Chinese.', 'I speak a bit of Chinese.'],
             ['我|学习|中文。', 'wǒ|xuéxí|Zhōngwén', 'I study Chinese.', 'I am studying Chinese.', 'I learn Chinese.', 'I am learning Chinese.'],
-            ['我|不|懂。', 'wǒ|bù|dǒng', 'I do not understand.'],
+            ['我|不|懂。', 'wǒ|bù|dǒng', 'I do not understand.', 'I do not get it.'],
             ['你|会|说|英文|吗？', 'nǐ|huì|shuō|Yīngwén|ma', 'Can you speak English?', 'Do you speak English?'],
           ],
         },

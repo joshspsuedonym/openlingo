@@ -29,19 +29,61 @@ const translit = (s, map) => String(s).replace(/[Ѐ-ӿ]/g, ch => {
 });
 
 // ---------- English answer checking
-const CONTR = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are', "what's": 'what is', "where's": 'where is', "that's": 'that is', "there's": 'there is', "how's": 'how is', "don't": 'do not', "doesn't": 'does not', "isn't": 'is not', "aren't": 'are not', "can't": 'cannot', "won't": 'will not', "i'd": 'i would', "you'd": 'you would', "we'd": 'we would', "let's": 'let us', "i've": 'i have', "we've": 'we have', "didn't": 'did not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "couldn't": 'could not', "wouldn't": 'would not', "shouldn't": 'should not', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "it'll": 'it will', "they've": 'they have', "you've": 'you have' };
-const NUM = { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
-function normEn(s) {
-  s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  s = s.split(' ').map(w => CONTR[w] || NUM[w] || w).join(' ');
-  return s.replace(/\bcan not\b/g, 'cannot').replace(/\bokay\b/g, 'ok').replace(/\bmum\b/g, 'mom').replace(/'/g, '').replace(/\s+/g, ' ').trim();
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+function numWords(n) {                         // 0–999; larger numbers stay as digits
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[n / 10 | 0] + (n % 10 ? ' ' + ONES[n % 10] : '');
+  return ONES[n / 100 | 0] + ' hundred' + (n % 100 ? ' ' + numWords(n % 100) : '');
 }
+// British and American spellings, and pairs that always mean the same, count as one word.
+const SAME = { mum: 'mom', mums: 'moms', okay: 'ok', tv: 'television', grey: 'gray', cheque: 'check', cheques: 'checks', programme: 'program', programmes: 'programs', licence: 'license', defence: 'defense', offence: 'offense', practise: 'practice', practised: 'practiced', practising: 'practicing', catalogue: 'catalog', jewellery: 'jewelry', tyre: 'tire', tyres: 'tires', pyjamas: 'pajamas', sceptical: 'skeptical', sceptic: 'skeptic', ageing: 'aging', enrol: 'enroll', fulfil: 'fulfill', judgement: 'judgment', learnt: 'learned', burnt: 'burned', dreamt: 'dreamed', spelt: 'spelled', spoilt: 'spoiled', whilst: 'while', towards: 'toward', alright: 'all right', everybody: 'everyone', somebody: 'someone', anybody: 'anyone', nobody: 'no one' };
+function sameWord(w) {
+  return SAME[w] || w
+    .replace(/^(dis|mis|un)?(col|fav|neighb|behavi|hon|lab|hum|rum|harb|flav|endeav)our/, '$1$2or')
+    .replace(/^(centi|kilo|milli)?(cent|theat|met|lit|fib)re(s?)$/, '$1$2er$3')
+    .replace(/^(\w*(?:organ|recogn|real|apolog|critic|memor|emphas|modern|minim|maxim|summar|special|priorit|general|civil|final|util|author|symbol))is(e|ed|es|er|ers|ing|ation|ations)$/, '$1iz$2')
+    .replace(/^(anal|paral)ys(e|ed|es|ing)$/, '$1yz$2')
+    .replace(/^(travel|cancel|model|label|quarrel|signal)l(ed|ing|er|ers)$/, '$1$2');
+}
+// Every plain reading of an English answer: "he's" can be "he is" or "he has", "I'd" can be "I would" or "I had".
+function readings(s) {
+  s = String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`´]/g, "'").replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/%/g, ' percent ')
+    .replace(/[^a-z0-9' ]+/g, ' ').replace(/(^| )'+|'+(?= |$)/g, '$1').replace(/\s+/g, ' ').trim();
+  let out = [''];
+  for (const w of s.split(' ')) {
+    let m, v;
+    if (w === "can't") v = ['cannot'];
+    else if (w === "won't") v = ['will not'];
+    else if (w === "let's") v = ['let us'];
+    else if ((m = /^(\w+)n't$/.exec(w))) v = [m[1] + ' not'];
+    else if ((m = /^(\w+)'(m|re|ve|ll)$/.exec(w))) v = [m[1] + { m: ' am', re: ' are', ve: ' have', ll: ' will' }[m[2]]];
+    else if ((m = /^(\w+)'d$/.exec(w))) v = [m[1] + ' would', m[1] + ' had'];
+    else if ((m = /^(he|she|it|that|there|here|what|where|who|when|how|why|everything|everyone|someone|nothing)'s$/.exec(w))) v = [m[1] + ' is', m[1] + ' has'];
+    else if ((m = /^(\w+)'s$/.exec(w))) v = [m[1] + 's', m[1] + ' is', m[1] + ' has'];
+    else v = [/^\d{1,3}$/.test(w) ? numWords(+w) : sameWord(w.replace(/'/g, ''))];
+    if (out.length * v.length > 64) v = v.slice(0, 1);
+    out = out.flatMap(x => v.map(y => x ? x + ' ' + y : y));
+  }
+  return out.map(x => x.replace(/\bcan not\b/g, 'cannot').replace(/\bper cent\b/g, 'percent').replace(/\ba (hundred|thousand|million)\b/g, 'one $1').replace(/\bhundred and\b/g, 'hundred').replace(/\s+/g, ' ').trim());
+}
+const normEn = s => readings(s)[0];
 function lev(a, b) {
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
   for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[m][n];
+}
+// Every English word the courses use, so that a slip into another real word ("could" for "would") isn't forgiven as a typo.
+let enWords;
+function isEnWord(w) {
+  if (!enWords) {
+    enWords = new Set();
+    const add = t => readings(t).forEach(r => r.split(' ').forEach(x => enWords.add(x)));
+    ORDER.forEach(id => { const c = COURSES[id]; c.sents.forEach(x => [x.e, ...x.a].forEach(add)); c.words.forEach(x => [x.e, ...x.a].forEach(add)); });
+  }
+  return enWords.has(w);
 }
 // Words may differ by one letter only when both are 5+ letters long, so "he"/"she" are never confused.
 function typoMatch(a, b) {
@@ -50,18 +92,22 @@ function typoMatch(a, b) {
   let t = 0;
   for (let i = 0; i < A.length; i++) {
     if (A[i] === B[i]) continue;
-    if (A[i].length < 5 || B[i].length < 5 || lev(A[i], B[i]) > 1) return false;
+    if (A[i].length < 5 || B[i].length < 5 || lev(A[i], B[i]) > 1 || isEnWord(A[i])) return false;
     t++;
   }
   return t > 0;
 }
 const noArt = s => s.replace(/\b(a|an|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
 function checkEn(ans, accepts) {
-  const n = normEn(ans);
-  if (!n) return { ok: false };
-  for (const x of accepts) if (normEn(x) === n) return { ok: true };
-  for (const x of accepts) if (typoMatch(n, normEn(x))) return { ok: true, typo: x };
-  for (const x of accepts) if (noArt(n) === noArt(normEn(x))) return { ok: true, art: x };
+  const N = readings(ans);
+  if (!N[0]) return { ok: false };
+  const all = accepts.map(x => [x, readings(x)]);
+  const find = f => all.find(([, R]) => R.some(r => N.some(n => f(n, r))))?.[0];
+  let x;
+  if (find((n, r) => n === r) !== undefined) return { ok: true };
+  if ((x = find(typoMatch)) !== undefined) return { ok: true, typo: x };
+  if ((x = find((n, r) => noArt(n) !== '' && noArt(n) === noArt(r))) !== undefined) return { ok: true, art: x };
+  if ((x = find((n, r) => typoMatch(noArt(n), noArt(r)))) !== undefined) return { ok: true, typo: x };
   return { ok: false };
 }
 const enToks = e => e.split(/\s+/).map(w => w.replace(/[.,!?;:"“”]/g, '')).filter(Boolean);
@@ -731,7 +777,31 @@ function mkWrite(c, s, mode) {
 }
 const buildWriting = c => metItems(c, 's', 8).slice(0, 8).map((s, i) => mkWrite(c, s, i % 2 ? 'tr' : 'dict'));
 const bare = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/dj/g, 'd');
-const nearT = (a, b) => lev(a, b) <= (a.length >= 20 ? 2 : a.length >= 6 ? 1 : 0);
+// Every form of the target language that appears in the course. A wrong ending or a different word is a mistake, not a typo.
+const formSets = {};
+function knownForms(c) {
+  if (formSets[c.id]) return formSets[c.id];
+  const set = formSets[c.id] = new Set();
+  const add = t => { const l = looseT(c, t); [l, String(t).toLowerCase()].forEach(v => looseWords(c, v).forEach(w => set.add(w))); };
+  c.words.forEach(w => add(w.t)); c.sents.forEach(x => add(x.t)); Object.keys(c.gloss).forEach(add);
+  c.units.forEach(U => U.story?.lines.forEach(x => add(x[1]))); (c.readings || []).forEach(rd => rd.lines.forEach(x => add(x[0])));
+  c.gram.verbs.forEach(v => [v[0], v[2], v[3], v[4]].flat().forEach(f => f && add(f)));
+  c.gram.topics.forEach(t => t.d.forEach(d => d[1].forEach(add)));
+  return set;
+}
+const looseWords = (c, t) => bare(looseT(c, c.id === 'ru' ? translit(t, RU_LAT) : t)).split(' ').filter(Boolean);
+// Compares word by word. A slip is one letter in a word of 4+ letters that doesn't make another known form; a missing space is fine too.
+function nearT(c, typed, want) {
+  const A = looseWords(c, typed), B = looseWords(c, want);
+  if (A.length !== B.length) return A.join('') === B.join('');
+  let slips = 0;
+  for (let i = 0; i < A.length; i++) {
+    if (A[i] === B[i]) continue;
+    if (B[i].length < 4 || lev(A[i], B[i]) > 1 || knownForms(c).has(A[i])) return false;
+    slips++;
+  }
+  return slips <= 2;
+}
 function looseT(c, t) {
   t = String(t).normalize('NFC').replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
   if (c.id === 'ru') t = t.replace(/ё/g, 'е');
@@ -746,7 +816,9 @@ function checkTarget(c, text, answers, item, strict) {
     if (/[㐀-鿿]/.test(text)) {
       const A = answers.map(strip), t = strip(text);
       if (A.includes(t)) return { ok: true };
-      const k = A.findIndex(a => a.length >= 6 && lev(a, t) <= 1);
+      // he, she and it sound the same, so dictation can't tell them apart; otherwise only a small particle may be missing or extra
+      const he = x => x.replace(/[她它]/g, '他'), small = x => x.replace(/[的了儿]/g, '');
+      const k = A.findIndex(a => (item?.heard && he(a) === he(t)) || (a.length >= 6 && lev(a, t) <= 1 && small(a) === small(t)));
       return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
     }
     if (!item?.pins) return { ok: false };
@@ -762,11 +834,11 @@ function checkTarget(c, text, answers, item, strict) {
   if (A.includes(t)) return { ok: true };
   if (c.id === 'ru' && !/[а-я]/.test(t)) {
     const lat = A.map(a => bare(translit(a, RU_LAT)));
-    if (lat.some(a => a === bare(t) || nearT(a, bare(t)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+    if (lat.some(a => a === bare(t)) || A.some(a => nearT(c, t, a))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
   if (strict && c.id === 'es') return { ok: false };   // Spanish verb forms need their accents: esta is not está
   if (A.some(a => bare(a) === bare(t))) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[0], c) };
-  const k = strict ? -1 : A.findIndex(a => nearT(bare(a), bare(t)));   // verb forms must be exact: one letter is the point
+  const k = strict ? -1 : A.findIndex(a => nearT(c, t, a));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
 }
 const KEYS = {
@@ -1206,7 +1278,7 @@ function grade(e) {
   const c = sess.c;
   if (e.k === 'mc') return { ok: e.sel === e.ans };
   if (e.k === 'type') return checkEn(e.text, e.accepts);
-  if (e.k === 'write') return checkTarget(c, e.text, e.answers, e.item, e.mode === 'conj');
+  if (e.k === 'write') return checkTarget(c, e.text, e.answers, e.mode === 'dict' ? { ...e.item, heard: true } : e.item, e.mode === 'conj');
   if (e.k === 'bank') {
     const got = e.picked.map(i => e.tiles[i].t);
     if (e.mode === 'en') return checkEn(got.join(' '), e.accepts);

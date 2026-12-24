@@ -24,7 +24,7 @@ C.units.push(
     ], [
       ['Боли ме глава.', 'My head hurts.', 'I have a headache.', '=Глава ме боли.'],
       ['Боле ме ноге.', 'My legs hurt.', 'My feet hurt.', '=Ноге ме боле.'],
-      ['Она има плаве очи.', 'She has blue eyes.'],
+      ['Она има плаве очи.', 'She has blue eyes.', 'She has got blue eyes.', 'Her eyes are blue.'],
       ['Боли ли те стомак?', 'Does your stomach hurt?', 'Do you have a stomach ache?', 'Does your tummy hurt?'],
       ['Перем руке.', 'I am washing my hands.', 'I wash my hands.'],
       ['Боли ме зуб.', 'My tooth hurts.', 'I have a toothache.', '=Зуб ме боли.'],
@@ -40,10 +40,10 @@ C.units.push(
     ], [
       ['Болестан сам.', 'I am ill.', 'I am sick.'],
       ['Имам температуру.', 'I have a temperature.', 'I have a fever.'],
-      ['Треба ми лекар.', 'I need a doctor.'],
+      ['Треба ми лекар.', 'I need a doctor.', 'I need to see a doctor.'],
       ['Апотека је близу болнице.', 'The pharmacy is near the hospital.', 'The chemist is near the hospital.'],
       ['Пијте овај лек два пута дневно.', 'Take this medicine twice a day.', 'Take this medicine two times a day.', 'Drink this medicine twice a day.'],
-      ['Она има прехладу и кашаљ.', 'She has a cold and a cough.'],
+      ['Она има прехладу и кашаљ.', 'She has a cold and a cough.', 'She has got a cold and a cough.'],
     ]),
     L('Staying healthy', [
       ['здрав', 'healthy'],
@@ -53,12 +53,12 @@ C.units.push(
       ['шетња', 'walk (a stroll)', 'walk', 'stroll'],
       ['осећати се', 'to feel'],
     ], [
-      ['Једем воће и поврће сваки дан.', 'I eat fruit and vegetables every day.'],
-      ['Вежбам три пута недељно.', 'I exercise three times a week.'],
+      ['Једем воће и поврће сваки дан.', 'I eat fruit and vegetables every day.', 'I eat fruits and vegetables every day.', 'Every day I eat fruit and vegetables.'],
+      ['Вежбам три пута недељно.', 'I exercise three times a week.', 'I work out three times a week.', 'I train three times a week.', 'I exercise three times per week.'],
       ['Како се осећаш?', 'How do you feel?', 'How are you feeling?'],
       ['Осећам се боље.', 'I feel better.', 'I am feeling better.'],
       ['Шетња је здрава.', 'Walking is healthy.', 'A walk is healthy.'],
-      ['Не пушим.', 'I do not smoke.'],
+      ['Не пушим.', 'I do not smoke.', 'I am a non-smoker.'],
     ]),
   ], { title: 'Код лекара', lines: [
     ['Лекарка', 'Добар дан. Шта вас боли?', 'Good afternoon. What hurts?'],
@@ -101,10 +101,10 @@ C.units.push(
       ['пешкир', 'towel'],
     ], [
       ['Имам резервацију на име Петровић.', 'I have a reservation under the name Petrović.', 'I have a booking under the name Petrović.', 'I have a reservation in the name of Petrović.'],
-      ['Желео бих собу за две ноћи.', 'I would like a room for two nights.'],
+      ['Желео бих собу за две ноћи.', 'I would like a room for two nights.', 'I would like to have a room for two nights.', 'I want a room for two nights.'],
       ['Соба је на трећем спрату.', 'The room is on the third floor.'],
       ['Лифт је поред рецепције.', 'The lift is next to reception.', 'The elevator is next to reception.', 'The lift is next to the reception.', 'The elevator is next to the front desk.'],
-      ['Да ли је доручак укључен?', 'Is breakfast included?'],
+      ['Да ли је доручак укључен?', 'Is breakfast included?', 'Is the breakfast included?'],
       ['Треба ми још један пешкир.', 'I need another towel.', 'I need one more towel.'],
     ]),
     L('Planning a trip', [
@@ -116,7 +116,7 @@ C.units.push(
       ['знаменитост', 'sight (landmark)', 'sight', 'landmark'],
     ], [
       ['Путовање траје три сата.', 'The trip takes three hours.', 'The journey takes three hours.', 'The journey lasts three hours.'],
-      ['Да ли ми треба виза?', 'Do I need a visa?'],
+      ['Да ли ми треба виза?', 'Do I need a visa?', 'Will I need a visa?'],
       ['Чекамо на граници.', 'We are waiting at the border.', 'We wait at the border.'],
       ['Имаш ли мапу града?', 'Do you have a map of the city?', 'Do you have a city map?', 'Do you have a map of the town?'],
       ['Лети има много туриста.', 'There are many tourists in summer.', 'In summer there are many tourists.', 'There are a lot of tourists in summer.'],
@@ -147,7 +147,7 @@ C.units.push(
       ['фирма', 'company (firm)', 'company', 'firm'],
       ['задатак', 'task'],
     ], [
-      ['Мој шеф је строг.', 'My boss is strict.'],
+      ['Мој шеф је строг.', 'My boss is strict.', 'My manager is strict.'],
       ['Састанак почиње у десет.', 'The meeting starts at ten.', 'The meeting begins at ten.'],
       ['Радим за малу фирму.', 'I work for a small company.', 'I work for a small firm.'],
       ['Плата није велика.', 'The salary is not big.', 'The salary is not high.', 'The pay is not high.'],
@@ -167,7 +167,7 @@ C.units.push(
       ['Имате ли искуства?', 'Do you have experience?', 'Do you have any experience?'],
       ['Сутра имам разговор за посао.', 'Tomorrow I have a job interview.', 'I have a job interview tomorrow.', '=Имам сутра разговор за посао.'],
       ['Пријавио сам се за тај посао.', 'I applied for that job.', 'I have applied for that job.'],
-      ['Мој брат је незапослен.', 'My brother is unemployed.'],
+      ['Мој брат је незапослен.', 'My brother is unemployed.', 'My brother is out of work.', 'My brother does not have a job.'],
     ]),
     L('A working day', [
       ['смена', 'shift'],
@@ -179,7 +179,7 @@ C.units.push(
     ], [
       ['Данас радим ноћну смену.', 'Today I am working the night shift.', 'I am working the night shift today.', 'Today I work the night shift.'],
       ['Пауза за ручак је у подне.', 'The lunch break is at noon.', 'Lunch break is at noon.'],
-      ['Често радим прековремено.', 'I often work overtime.'],
+      ['Често радим прековремено.', 'I often work overtime.', 'I work overtime often.', 'I frequently work overtime.'],
       ['Мој деда је у пензији.', 'My grandfather is retired.', 'My grandpa is retired.'],
       ['Сутра имам слободан дан.', 'Tomorrow I have a day off.', 'I have a day off tomorrow.', 'I have the day off tomorrow.'],
       ['Клијент чека у канцеларији.', 'The client is waiting in the office.', 'The customer is waiting in the office.'],
@@ -227,8 +227,8 @@ C.units.push(
       ['Морам да пошаљем пакет.', 'I have to send a parcel.', 'I must send a parcel.', 'I have to send a package.', 'I need to send a package.', 'I need to send a parcel.'],
       ['Једну марку за Немачку, молим.', 'One stamp for Germany, please.', 'A stamp for Germany, please.'],
       ['Која је твоја адреса?', 'What is your address?'],
-      ['Пошта је затворена недељом.', 'The post office is closed on Sundays.'],
-      ['Напиши адресу на коверти.', 'Write the address on the envelope.'],
+      ['Пошта је затворена недељом.', 'The post office is closed on Sundays.', 'On Sundays the post office is closed.', 'The post office is closed on Sunday.'],
+      ['Напиши адресу на коверти.', 'Write the address on the envelope.', 'Write down the address on the envelope.'],
       ['Пакет стиже за три дана.', 'The parcel arrives in three days.', 'The package arrives in three days.', 'The parcel will arrive in three days.'],
     ]),
     L('Repairs', [
@@ -239,7 +239,7 @@ C.units.push(
       ['фризер', 'hairdresser', 'barber'],
       ['гаранција', 'warranty', 'guarantee'],
     ], [
-      ['Мој телефон је покварен.', 'My phone is broken.'],
+      ['Мој телефон је покварен.', 'My phone is broken.', 'My telephone is broken.', 'My phone does not work.'],
       ['Можете ли да поправите ауто?', 'Can you fix the car?', 'Can you repair the car?'],
       ['Мајстор долази сутра.', 'The repairman is coming tomorrow.', 'The handyman is coming tomorrow.', 'The repairman comes tomorrow.'],
       ['Лифт је покварен.', 'The lift is out of order.', 'The elevator is out of order.', 'The lift is broken.', 'The elevator is broken.'],
@@ -303,11 +303,11 @@ C.units.push(
       ['рерна', 'oven'],
       ['шерпа', 'pot', 'pan', 'saucepan'],
     ], [
-      ['Ставите тањире на сто.', 'Put the plates on the table.'],
-      ['Треба ми нож и виљушка.', 'I need a knife and a fork.'],
+      ['Ставите тањире на сто.', 'Put the plates on the table.', 'Set the plates on the table.'],
+      ['Треба ми нож и виљушка.', 'I need a knife and a fork.', 'I need a knife and fork.'],
       ['Може ли још једна чаша?', 'Could I have another glass?', 'Can I have another glass?', 'Can I have one more glass?'],
-      ['Пита је у рерни.', 'The pie is in the oven.'],
-      ['Супу једемо кашиком.', 'We eat soup with a spoon.', '=Једемо супу кашиком.'],
+      ['Пита је у рерни.', 'The pie is in the oven.', 'The pastry is in the oven.'],
+      ['Супу једемо кашиком.', 'We eat soup with a spoon.', 'We eat the soup with a spoon.', '=Једемо супу кашиком.'],
       ['Шерпа је врућа.', 'The pot is hot.', 'The pan is hot.'],
     ]),
   ], { title: 'Бакина пита', lines: [
@@ -335,8 +335,8 @@ C.units.push(
       ['забринут', 'worried'],
       ['досадан', 'boring'],
     ], [
-      ['Зашто си тужан?', 'Why are you sad?'],
-      ['Уморна сам после посла.', 'I am tired after work.'],
+      ['Зашто си тужан?', 'Why are you sad?', 'How come you are sad?'],
+      ['Уморна сам после посла.', 'I am tired after work.', 'After work I am tired.'],
       ['Он је љут на мене.', 'He is angry with me.', 'He is mad at me.', 'He is angry at me.'],
       ['Мало сам нервозан пре испита.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.'],
       ['Деца су узбуђена.', 'The children are excited.', 'The kids are excited.'],
@@ -351,10 +351,10 @@ C.units.push(
       ['можда', 'maybe', 'perhaps'],
     ], [
       ['Мислим да је то добра идеја.', 'I think that is a good idea.', 'I think it is a good idea.', 'I think that it is a good idea.'],
-      ['Слажем се с тобом.', 'I agree with you.'],
+      ['Слажем се с тобом.', 'I agree with you.', 'I am in agreement with you.'],
       ['Не слажем се.', 'I do not agree.', 'I disagree.'],
       ['Свиђа ми се овај град.', 'I like this city.', 'I like this town.', '=Овај град ми се свиђа.'],
-      ['Какво је твоје мишљење?', 'What is your opinion?'],
+      ['Какво је твоје мишљење?', 'What is your opinion?', 'What do you think?'],
       ['Можда си у праву.', 'Maybe you are right.', 'Perhaps you are right.'],
     ]),
     L('Reasons', [
@@ -415,8 +415,8 @@ C.units.push(
       ['Ово је најбољи ресторан у граду.', 'This is the best restaurant in town.', 'This is the best restaurant in the city.'],
       ['Који је највећи град у Србији?', 'What is the biggest city in Serbia?', 'Which is the biggest city in Serbia?', 'What is the largest city in Serbia?', 'Which is the largest city in Serbia?'],
       ['Пролеће је најлепше годишње доба.', 'Spring is the most beautiful season.', 'Spring is the nicest season.', 'Spring is the loveliest season.'],
-      ['Воз је бржи од аутобуса.', 'The train is faster than the bus.'],
-      ['Интернет је данас веома спор.', 'The internet is very slow today.'],
+      ['Воз је бржи од аутобуса.', 'The train is faster than the bus.', 'The train is quicker than the bus.'],
+      ['Интернет је данас веома спор.', 'The internet is very slow today.', 'Today the internet is very slow.', 'The internet is really slow today.'],
       ['Ова књига је занимљивија.', 'This book is more interesting.'],
     ]),
     L('Describing places', [
@@ -459,7 +459,7 @@ C.units.push(
       ['животиња', 'animal'],
       ['овца', 'sheep'],
     ], [
-      ['Имамо пса и две мачке.', 'We have a dog and two cats.'],
+      ['Имамо пса и две мачке.', 'We have a dog and two cats.', 'We have got a dog and two cats.'],
       ['Мој деда има коње и краве.', 'My grandfather has horses and cows.', 'My grandpa has horses and cows.'],
       ['Птице певају ујутру.', 'Birds sing in the morning.', 'The birds sing in the morning.', 'The birds are singing in the morning.'],
       ['Која је твоја омиљена животиња?', 'What is your favourite animal?', 'What is your favorite animal?', 'Which is your favourite animal?', 'Which is your favorite animal?'],
@@ -480,7 +480,7 @@ C.units.push(
       ['Купамо се у језеру.', 'We swim in the lake.', 'We are swimming in the lake.', 'We bathe in the lake.'],
       ['Моја бака живи на селу.', 'My grandmother lives in the countryside.', 'My grandma lives in the countryside.', 'My grandmother lives in the country.', 'My grandma lives in the country.', 'My grandmother lives in a village.'],
       ['Иза куће је велико поље.', 'Behind the house there is a big field.', 'There is a big field behind the house.', 'Behind the house is a big field.'],
-      ['Ово дрво је веома старо.', 'This tree is very old.'],
+      ['Ово дрво је веома старо.', 'This tree is very old.', 'This tree is really old.'],
     ]),
     L('The environment', [
       ['природа', 'nature'],
@@ -494,8 +494,8 @@ C.units.push(
       ['Треба да чувамо природу.', 'We should protect nature.', 'We need to protect nature.', 'We should look after nature.'],
       ['Ваздух у граду није чист.', 'The air in the city is not clean.', 'The air in the town is not clean.'],
       ['Не бацај смеће на улицу.', 'Do not throw rubbish on the street.', 'Do not throw trash on the street.', 'Do not throw garbage on the street.', 'Do not throw litter on the street.'],
-      ['Рециклирамо папир и стакло.', 'We recycle paper and glass.'],
-      ['Загађење је велики проблем.', 'Pollution is a big problem.'],
+      ['Рециклирамо папир и стакло.', 'We recycle paper and glass.', 'We are recycling paper and glass.'],
+      ['Загађење је велики проблем.', 'Pollution is a big problem.', 'Pollution is a major problem.', 'Pollution is a large problem.'],
       ['Клима се мења.', 'The climate is changing.'],
     ]),
   ], { title: 'Викенд на селу', lines: [
@@ -541,7 +541,7 @@ C.units.push(
       ['Пошаљи ми имејл.', 'Send me an email.', 'Send me an e-mail.'],
       ['Купујем карте преко сајта.', 'I buy tickets through the website.', 'I buy tickets on the website.', 'I buy tickets via the website.'],
       ['Преузми ову апликацију.', 'Download this app.', 'Download this application.'],
-      ['Овде нема интернета.', 'There is no internet here.'],
+      ['Овде нема интернета.', 'There is no internet here.', 'There is no internet connection here.', 'There is not any internet here.'],
       ['Заборавио сам лозинку.', 'I forgot my password.', 'I forgot the password.', 'I have forgotten my password.'],
     ]),
     L('The news', [
@@ -586,9 +586,9 @@ C.units.push(
       ['Рођен сам у Крагујевцу.', 'I was born in Kragujevac.'],
       ['Одрастала сам на селу.', 'I grew up in the countryside.', 'I grew up in a village.', 'I grew up in the country.'],
       ['Кад сам био мали, волео сам фудбал.', 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was little, I liked football.', 'When I was a child, I loved football.'],
-      ['Сећаш ли се наше школе?', 'Do you remember our school?'],
+      ['Сећаш ли се наше школе?', 'Do you remember our school?', 'Do you recall our school?'],
       ['Имао сам много играчака.', 'I had a lot of toys.', 'I had many toys.', 'I had lots of toys.'],
-      ['Моје детињство је било срећно.', 'My childhood was happy.'],
+      ['Моје детињство је било срећно.', 'My childhood was happy.', 'I had a happy childhood.'],
     ]),
     L('Big events', [
       ['венчање', 'wedding'],
@@ -598,11 +598,11 @@ C.units.push(
       ['дипломирати', 'to graduate'],
       ['рођендан', 'birthday'],
     ], [
-      ['Удала се прошле године.', 'She got married last year.'],
-      ['Оженио се Аном.', 'He married Ana.'],
-      ['Венчање је било у јуну.', 'The wedding was in June.'],
+      ['Удала се прошле године.', 'She got married last year.', 'She married last year.', 'Last year she got married.'],
+      ['Оженио се Аном.', 'He married Ana.', 'He got married to Ana.'],
+      ['Венчање је било у јуну.', 'The wedding was in June.', 'The wedding took place in June.'],
       ['Преселили смо се у Београд.', 'We moved to Belgrade.', 'We have moved to Belgrade.'],
-      ['Дипломирао је прошлог лета.', 'He graduated last summer.'],
+      ['Дипломирао је прошлог лета.', 'He graduated last summer.', 'Last summer he graduated.'],
       ['Сутра ми је рођендан.', 'Tomorrow is my birthday.', 'It is my birthday tomorrow.'],
     ]),
     L('Then and now', [
@@ -618,7 +618,7 @@ C.units.push(
       ['Живот је био тежи.', 'Life was harder.', 'Life was more difficult.'],
       ['То је лепо сећање.', 'That is a nice memory.', 'That is a beautiful memory.', 'It is a nice memory.'],
       ['Пре десет година сам живео у Немачкој.', 'Ten years ago I lived in Germany.', 'I lived in Germany ten years ago.'],
-      ['Не мислим много о прошлости.', 'I do not think much about the past.'],
+      ['Не мислим много о прошлости.', 'I do not think much about the past.', 'I do not think a lot about the past.'],
     ]),
   ], { title: 'Стара фотографија', lines: [
     ['Унука', 'Деко, ко је ово на фотографији?', 'Grandpa, who is this in the photo?'],

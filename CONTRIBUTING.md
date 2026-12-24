@@ -15,6 +15,9 @@ npm run e2e              # play every lesson, story and checkpoint in a real bro
 npm run modes            # play every grammar topic, verb drill and practice mode
 ```
 
+The browser tests can run in parts, several at once: `COURSE=es UNITS=1-20 npm run e2e`, `COURSE=es npm run modes`.
+GitHub runs all of them on every pull request.
+
 Run `npm test` before every pull request. It must report `0 errors`; please fix warnings too.
 
 ## Where things are
@@ -58,6 +61,8 @@ In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a no
 ['我|喝|水。', 'wǒ|hē|shuǐ', 'I drink water.', 'I am drinking water.']
 ```
 - After the English, list **every natural English translation** a learner might give. Missing ones are the most common bug.
+  Don't list variants the app already treats as equal: contractions (`I'm` / `I am`), digits (`10` / `ten`), British and American spelling, and missing articles.
+- A typed answer with a one-letter slip is accepted as a typo only if the slip doesn't make another word the course uses, so `could` never passes for `would` or `кафа` for `кафу`.
 - `=` marks another correct word order in the target language. It must use exactly the same words.
 - Chinese splits words with `|`, and the pinyin must have the same number of `|` parts.
 - Serbian is written in Cyrillic; the Latin version is generated automatically.
