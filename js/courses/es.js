@@ -64,10 +64,10 @@ C.units.push(
       ['sí', 'yes'],
     ], [
       ['Hola, Ana.', 'Hello, Ana.', 'Hi, Ana.'],
-      ['Buenos días, señor.', 'Good morning, sir.'],
+      ['Buenos días, señor.', 'Good morning, sir.', 'Good day, sir.'],
       ['Buenas noches, mamá.', 'Good night, Mom.', 'Good evening, Mom.'],
       ['Sí, gracias.', 'Yes, thank you.', 'Yes, thanks.'],
-      ['¿Cómo estás?', 'How are you?'],
+      ['¿Cómo estás?', 'How are you?', 'How are you doing?'],
       ['Estoy bien, gracias.', 'I am well, thank you.', 'I am fine, thank you.', 'I am fine, thanks.', 'I am good, thanks.', 'I am well, thanks.'],
     ]),
     L('Introductions', [
@@ -95,11 +95,11 @@ C.units.push(
       ['dónde', 'where'],
       ['también', 'also / too'],
     ], [
-      ['¿De dónde eres?', 'Where are you from?'],
-      ['Soy de México.', 'I am from Mexico.'],
-      ['Ella es de España.', 'She is from Spain.'],
+      ['¿De dónde eres?', 'Where are you from?', 'Where do you come from?'],
+      ['Soy de México.', 'I am from Mexico.', 'I come from Mexico.'],
+      ['Ella es de España.', 'She is from Spain.', 'She comes from Spain.'],
       ['Él también es de México.', 'He is also from Mexico.', 'He is from Mexico too.', '=También él es de México.'],
-      ['Somos de Colombia.', 'We are from Colombia.'],
+      ['Somos de Colombia.', 'We are from Colombia.', 'We come from Colombia.'],
       ['Es una ciudad bonita.', 'It is a pretty city.', 'It is a beautiful city.', 'It is a nice city.'],
     ]),
   ], { title: 'En la fiesta', lines: [
@@ -129,7 +129,7 @@ C.units.push(
     ], [
       ['Mi madre se llama Rosa.', 'My mother is called Rosa.', "My mother's name is Rosa."],
       ['Tengo un hermano y una hermana.', 'I have a brother and a sister.', 'I have one brother and one sister.'],
-      ['Mi abuela es de España.', 'My grandmother is from Spain.'],
+      ['Mi abuela es de España.', 'My grandmother is from Spain.', 'My grandma is from Spain.', 'My grandmother comes from Spain.'],
       ['¿Tienes hermanos?', 'Do you have brothers and sisters?', 'Do you have siblings?', 'Do you have brothers?', 'Do you have any siblings?'],
       ['Su hijo se llama Mateo.', 'Her son is called Mateo.', 'His son is called Mateo.', 'Their son is called Mateo.', "His son's name is Mateo.", "Her son's name is Mateo."],
     ]),
@@ -144,9 +144,9 @@ C.units.push(
       ['novia', 'girlfriend'],
     ], [
       ['El niño tiene un perro.', 'The boy has a dog.', 'The child has a dog.'],
-      ['Ella es mi novia.', 'She is my girlfriend.'],
-      ['La mujer tiene dos gatos.', 'The woman has two cats.'],
-      ['Mis amigos son de Perú.', 'My friends are from Peru.'],
+      ['Ella es mi novia.', 'She is my girlfriend.', 'That is my girlfriend.'],
+      ['La mujer tiene dos gatos.', 'The woman has two cats.', 'The woman has got two cats.'],
+      ['Mis amigos son de Perú.', 'My friends are from Peru.', 'My friends come from Peru.'],
       ['¿Quién es ese hombre?', 'Who is that man?'],
       ['No tengo hijos.', 'I do not have children.', 'I have no children.', 'I do not have any children.', 'I do not have kids.'],
     ]),
@@ -161,11 +161,11 @@ C.units.push(
       ['guapo', 'good-looking', 'handsome'],
     ], [
       ['Tengo veinte años.', 'I am twenty years old.', 'I am twenty.'],
-      ['¿Cuántos años tienes?', 'How old are you?'],
+      ['¿Cuántos años tienes?', 'How old are you?', 'What is your age?'],
       ['Mi hermano es alto y guapo.', 'My brother is tall and handsome.', 'My brother is tall and good-looking.'],
-      ['Mi hermana es muy alta.', 'My sister is very tall.'],
-      ['Ella tiene los ojos verdes.', 'She has green eyes.'],
-      ['Él tiene el pelo negro.', 'He has black hair.'],
+      ['Mi hermana es muy alta.', 'My sister is very tall.', 'My sister is really tall.'],
+      ['Ella tiene los ojos verdes.', 'She has green eyes.', 'She has got green eyes.', 'Her eyes are green.'],
+      ['Él tiene el pelo negro.', 'He has black hair.', 'He has got black hair.', 'His hair is black.'],
       ['Mi abuelo es viejo, pero fuerte.', 'My grandfather is old but strong.', 'My grandfather is old, but he is strong.'],
     ]),
   ], { title: 'Una foto', lines: [
@@ -194,9 +194,9 @@ C.units.push(
     ], [
       ['Quiero un café, por favor.', 'I want a coffee, please.', 'I would like a coffee, please.'],
       ['Bebo agua.', 'I drink water.', 'I am drinking water.'],
-      ['¿Quieres té o café?', 'Do you want tea or coffee?'],
+      ['¿Quieres té o café?', 'Do you want tea or coffee?', 'Would you like tea or coffee?'],
       ['Quisiera un jugo de naranja.', 'I would like an orange juice.', 'I would like orange juice.'],
-      ['Ella no bebe vino.', 'She does not drink wine.'],
+      ['Ella no bebe vino.', 'She does not drink wine.', 'She drinks no wine.'],
       ['Un té con leche, por favor.', 'A tea with milk, please.', 'Tea with milk, please.'],
     ]),
     L('Food', [
@@ -209,9 +209,9 @@ C.units.push(
       ['arroz', 'rice'],
     ], [
       ['Como pan con queso.', 'I eat bread with cheese.', 'I am eating bread with cheese.', 'I eat bread and cheese.'],
-      ['Me gusta el arroz.', 'I like rice.'],
-      ['Me gustan las manzanas.', 'I like apples.'],
-      ['No como carne.', 'I do not eat meat.'],
+      ['Me gusta el arroz.', 'I like rice.', 'I enjoy rice.'],
+      ['Me gustan las manzanas.', 'I like apples.', 'I enjoy apples.'],
+      ['No como carne.', 'I do not eat meat.', 'I eat no meat.'],
       ['¿Te gusta el pescado?', 'Do you like fish?'],
     ]),
     L('At the restaurant', [
@@ -223,10 +223,10 @@ C.units.push(
       ['restaurante', 'restaurant'],
       ['delicioso', 'delicious'],
     ], [
-      ['Una mesa para dos, por favor.', 'A table for two, please.'],
+      ['Una mesa para dos, por favor.', 'A table for two, please.', 'A table for two people, please.'],
       ['La cuenta, por favor.', 'The bill, please.', 'The check, please.'],
       ['¿Me da el menú?', 'Can you give me the menu?', 'Could you give me the menu?', 'Can I have the menu?'],
-      ['El pescado está delicioso.', 'The fish is delicious.'],
+      ['El pescado está delicioso.', 'The fish is delicious.', 'The fish tastes delicious.', 'The fish is tasty.'],
       ['¿Qué desea?', 'What would you like?', 'What do you want?'],
       ['El plato del día es arroz con pollo.', 'The dish of the day is rice with chicken.', 'The dish of the day is chicken with rice.', "Today's special is rice with chicken."],
     ]),
@@ -253,7 +253,7 @@ C.units.push(
       ['cinco', 'five'],
       ['diez', 'ten'],
     ], [
-      ['Tengo tres hermanas.', 'I have three sisters.'],
+      ['Tengo tres hermanas.', 'I have three sisters.', 'I have got three sisters.'],
       ['Dos cafés, por favor.', 'Two coffees, please.'],
       ['Hay cinco manzanas.', 'There are five apples.'],
       ['Mi hijo tiene cuatro años.', 'My son is four years old.', 'My son is four.'],
@@ -269,7 +269,7 @@ C.units.push(
       ['semana', 'week'],
     ], [
       ['Hoy es lunes.', 'Today is Monday.', 'It is Monday today.'],
-      ['Mañana es sábado.', 'Tomorrow is Saturday.'],
+      ['Mañana es sábado.', 'Tomorrow is Saturday.', 'It is Saturday tomorrow.'],
       ['El domingo como con mi familia.', 'On Sunday I eat with my family.', 'On Sunday I am eating with my family.', '=Como con mi familia el domingo.'],
       ['¿Qué día es hoy?', 'What day is it today?', 'What day is today?'],
       ['Trabajo de lunes a viernes.', 'I work from Monday to Friday.', 'I work Monday to Friday.'],
@@ -286,8 +286,8 @@ C.units.push(
       ['Son cincuenta dólares.', 'It is fifty dollars.', 'That is fifty dollars.', 'That will be fifty dollars.'],
       ['Mi padre tiene cincuenta y dos años.', 'My father is fifty-two years old.', 'My father is fifty-two.'],
       ['Una hora tiene sesenta minutos.', 'An hour has sixty minutes.', 'One hour has sixty minutes.'],
-      ['¿Qué hora es?', 'What time is it?'],
-      ['Cuesta treinta dólares.', 'It costs thirty dollars.'],
+      ['¿Qué hora es?', 'What time is it?', 'What is the time?'],
+      ['Cuesta treinta dólares.', 'It costs thirty dollars.', 'It is thirty dollars.', 'The price is thirty dollars.'],
       ['Hay cien personas aquí.', 'There are one hundred people here.', 'There are a hundred people here.'],
     ]),
   ], { title: 'Una cita', lines: [
@@ -330,9 +330,9 @@ C.units.push(
       ['lejos', 'far', 'far away'],
     ], [
       ['Gire a la izquierda.', 'Turn left.', 'Turn to the left.'],
-      ['Está a la derecha.', 'It is on the right.'],
+      ['Está a la derecha.', 'It is on the right.', 'It is to the right.', 'It is on the right side.'],
       ['Siga derecho.', 'Go straight ahead.', 'Go straight on.', 'Keep going straight.', 'Go straight.', 'Continue straight.'],
-      ['El hotel está en la esquina.', 'The hotel is on the corner.'],
+      ['El hotel está en la esquina.', 'The hotel is on the corner.', 'The hotel is at the corner.'],
       ['¿Está lejos de aquí?', 'Is it far from here?'],
     ]),
     L('Transport', [
@@ -345,10 +345,10 @@ C.units.push(
       ['a pie', 'on foot'],
     ], [
       ['Voy en autobús.', 'I go by bus.', 'I am going by bus.'],
-      ['El tren sale a las diez.', 'The train leaves at ten.'],
+      ['El tren sale a las diez.', 'The train leaves at ten.', 'The train departs at ten.', 'The train leaves at ten o’clock.'],
       ['Vamos a la escuela a pie.', 'We go to school on foot.', 'We walk to school.', 'We are going to school on foot.'],
       ['Un boleto para Lima, por favor.', 'A ticket to Lima, please.', 'One ticket to Lima, please.'],
-      ['Mi carro es viejo.', 'My car is old.'],
+      ['Mi carro es viejo.', 'My car is old.', 'I have an old car.'],
       ['¿Dónde está la estación de metro?', 'Where is the subway station?', 'Where is the metro station?'],
     ]),
   ], { title: '¿Dónde está el museo?', lines: [
@@ -378,10 +378,10 @@ C.units.push(
     ], [
       ['Leo un libro.', 'I am reading a book.', 'I read a book.'],
       ['Escucho música en casa.', 'I listen to music at home.', 'I am listening to music at home.'],
-      ['Llamo a mi madre los domingos.', 'I call my mother on Sundays.', '=Los domingos llamo a mi madre.'],
+      ['Llamo a mi madre los domingos.', 'I call my mother on Sundays.', 'On Sundays I call my mother.', 'I call my mom on Sundays.', 'I phone my mother on Sundays.', '=Los domingos llamo a mi madre.'],
       ['Ella escribe una carta.', 'She is writing a letter.', 'She writes a letter.'],
-      ['Compramos pan todos los días.', 'We buy bread every day.'],
-      ['El bebé duerme mucho.', 'The baby sleeps a lot.'],
+      ['Compramos pan todos los días.', 'We buy bread every day.', 'Every day we buy bread.'],
+      ['El bebé duerme mucho.', 'The baby sleeps a lot.', 'The baby is sleeping a lot.'],
     ]),
     L('Languages', [
       ['hablar', 'to speak', 'to talk'],
@@ -392,11 +392,11 @@ C.units.push(
       ['un poco', 'a little', 'a bit'],
     ], [
       ['Hablo un poco de español.', 'I speak a little Spanish.', 'I speak a bit of Spanish.'],
-      ['¿Hablas inglés?', 'Do you speak English?'],
-      ['No entiendo.', 'I do not understand.'],
+      ['¿Hablas inglés?', 'Do you speak English?', 'Can you speak English?'],
+      ['No entiendo.', 'I do not understand.', 'I do not get it.'],
       ['Más despacio, por favor.', 'More slowly, please.', 'Slower, please.'],
       ['Aprendo español.', 'I am learning Spanish.', 'I learn Spanish.'],
-      ['¿Cómo se dice “dog” en español?', 'How do you say “dog” in Spanish?'],
+      ['¿Cómo se dice “dog” en español?', 'How do you say “dog” in Spanish?', 'How does one say “dog” in Spanish?'],
     ]),
     L('Work and study', [
       ['trabajo', 'work / job'],
@@ -408,9 +408,9 @@ C.units.push(
       ['trabajar', 'to work'],
     ], [
       ['Soy estudiante.', 'I am a student.'],
-      ['Mi hermana es médica.', 'My sister is a doctor.'],
-      ['¿Dónde trabajas?', 'Where do you work?'],
-      ['Trabajo en una oficina.', 'I work in an office.'],
+      ['Mi hermana es médica.', 'My sister is a doctor.', 'My sister is a physician.'],
+      ['¿Dónde trabajas?', 'Where do you work?', 'Where are you working?'],
+      ['Trabajo en una oficina.', 'I work in an office.', 'I am working in an office.'],
       ['El profesor vive cerca de la universidad.', 'The teacher lives near the university.', 'The professor lives near the university.'],
       ['Me gusta mi trabajo.', 'I like my job.', 'I like my work.'],
     ]),
@@ -440,7 +440,7 @@ C.units.push(
     ], [
       ['Mi color favorito es el azul.', 'My favourite colour is blue.', 'My favorite color is blue.', 'Blue is my favourite colour.'],
       ['El carro es rojo.', 'The car is red.'],
-      ['Tengo un gato negro.', 'I have a black cat.'],
+      ['Tengo un gato negro.', 'I have a black cat.', 'I have got a black cat.'],
       ['La casa es blanca.', 'The house is white.'],
       ['¿De qué color es?', 'What colour is it?', 'What color is it?'],
       ['Las hojas son verdes.', 'The leaves are green.'],
@@ -453,7 +453,7 @@ C.units.push(
       ['abrigo', 'coat'],
       ['sombrero', 'hat'],
     ], [
-      ['Busco un abrigo.', 'I am looking for a coat.'],
+      ['Busco un abrigo.', 'I am looking for a coat.', 'I am searching for a coat.', 'I am looking for an overcoat.'],
       ['Esta camisa es muy grande.', 'This shirt is very big.', 'This shirt is very large.'],
       ['Me gustan estos zapatos.', 'I like these shoes.'],
       ['Ella lleva un vestido rojo.', 'She is wearing a red dress.', 'She wears a red dress.'],
@@ -469,11 +469,11 @@ C.units.push(
       ['talla', 'size (clothes)', 'size'],
     ], [
       ['¿Cuánto cuesta?', 'How much does it cost?', 'How much is it?'],
-      ['Es demasiado caro.', 'It is too expensive.'],
+      ['Es demasiado caro.', 'It is too expensive.', 'That is too expensive.', 'It costs too much.'],
       ['¿Puedo pagar con tarjeta?', 'Can I pay by card?', 'Can I pay with a card?', 'Can I pay with card?'],
       ['Pago en efectivo.', 'I pay in cash.', 'I am paying in cash.', 'I pay cash.', 'I am paying cash.'],
       ['¿Tiene una talla más grande?', 'Do you have a bigger size?', 'Do you have a larger size?'],
-      ['Estos zapatos son baratos.', 'These shoes are cheap.'],
+      ['Estos zapatos son baratos.', 'These shoes are cheap.', 'These shoes are inexpensive.'],
     ]),
   ], { title: 'En la tienda', lines: [
     ['Vendedora', 'Buenas tardes. ¿Busca algo?', 'Good afternoon. Are you looking for something?'],
@@ -500,11 +500,11 @@ C.units.push(
       ['ventana', 'window'],
       ['silla', 'chair'],
     ], [
-      ['La cocina es pequeña.', 'The kitchen is small.'],
+      ['La cocina es pequeña.', 'The kitchen is small.', 'The kitchen is little.'],
       ['Hay dos sillas en la cocina.', 'There are two chairs in the kitchen.', '=En la cocina hay dos sillas.'],
       ['El gato está en la cama.', 'The cat is on the bed.', 'The cat is in the bed.', 'The cat is in bed.'],
-      ['Abre la ventana, por favor.', 'Open the window, please.'],
-      ['La casa tiene tres dormitorios.', 'The house has three bedrooms.'],
+      ['Abre la ventana, por favor.', 'Open the window, please.', 'Please open the window.'],
+      ['La casa tiene tres dormitorios.', 'The house has three bedrooms.', 'The house has got three bedrooms.', 'There are three bedrooms in the house.'],
       ['Cierro la puerta.', 'I close the door.', 'I am closing the door.'],
     ]),
     L('My day', [
@@ -516,11 +516,11 @@ C.units.push(
       ['siempre', 'always'],
       ['tarde', 'late / afternoon'],
     ], [
-      ['Me levanto a las siete.', 'I get up at seven.'],
+      ['Me levanto a las siete.', 'I get up at seven.', 'I get up at seven o’clock.'],
       ['Desayuno con mis hijos.', 'I have breakfast with my children.', 'I eat breakfast with my children.'],
       ['Él se ducha por la mañana.', 'He showers in the morning.', 'He has a shower in the morning.', 'He takes a shower in the morning.'],
       ['Cenamos a las ocho.', 'We have dinner at eight.', 'We eat dinner at eight.'],
-      ['Siempre me acuesto tarde.', 'I always go to bed late.'],
+      ['Siempre me acuesto tarde.', 'I always go to bed late.', 'I always go to sleep late.'],
       ['¿A qué hora te levantas?', 'What time do you get up?', 'At what time do you get up?', 'When do you get up?'],
     ]),
     L('Telling the time', [
@@ -565,10 +565,10 @@ C.units.push(
       ['tiempo', 'weather / time'],
     ], [
       ['¿Qué tiempo hace?', 'What is the weather like?', 'How is the weather?'],
-      ['Hace mucho calor.', 'It is very hot.'],
+      ['Hace mucho calor.', 'It is very hot.', 'It is really hot.'],
       ['Hoy hace sol.', 'It is sunny today.', 'Today it is sunny.'],
-      ['Llueve mucho aquí.', 'It rains a lot here.', '=Aquí llueve mucho.'],
-      ['Tengo frío.', 'I am cold.'],
+      ['Llueve mucho aquí.', 'It rains a lot here.', 'It rains much here.', 'Here it rains a lot.', '=Aquí llueve mucho.'],
+      ['Tengo frío.', 'I am cold.', 'I feel cold.'],
       ['Hace viento y nieva.', 'It is windy and snowing.', 'It is windy and it is snowing.'],
     ]),
     L('Seasons', [
@@ -581,7 +581,7 @@ C.units.push(
     ], [
       ['En verano vamos a la playa.', 'In summer we go to the beach.', 'In the summer we go to the beach.', '=Vamos a la playa en verano.'],
       ['En invierno hace frío.', 'In winter it is cold.', 'It is cold in winter.', '=Hace frío en invierno.'],
-      ['Me gusta la primavera.', 'I like spring.'],
+      ['Me gusta la primavera.', 'I like spring.', 'I like the spring.', 'I like springtime.'],
       ['Enero es un mes frío.', 'January is a cold month.'],
       ['En otoño llueve.', 'In autumn it rains.', 'It rains in autumn.', 'In fall it rains.', 'It rains in the fall.', '=Llueve en otoño.'],
     ]),
@@ -597,7 +597,7 @@ C.units.push(
       ['Juego al fútbol los sábados.', 'I play soccer on Saturdays.', 'I play football on Saturdays.', '=Los sábados juego al fútbol.'],
       ['Ella toca la guitarra.', 'She plays the guitar.', 'She is playing the guitar.'],
       ['¿Te gusta bailar?', 'Do you like to dance?', 'Do you like dancing?'],
-      ['Mi padre cocina muy bien.', 'My father cooks very well.'],
+      ['Mi padre cocina muy bien.', 'My father cooks very well.', 'My father cooks really well.', 'My dad cooks very well.'],
       ['Vamos al cine esta noche.', 'We are going to the cinema tonight.', 'We are going to the movies tonight.', "Let's go to the movies tonight."],
       ['No sé nadar.', 'I cannot swim.', 'I do not know how to swim.'],
     ]),
@@ -628,7 +628,7 @@ C.units.push(
       ['Comimos en un restaurante.', 'We ate in a restaurant.', 'We ate at a restaurant.'],
       ['Vi una película muy buena.', 'I saw a very good film.', 'I saw a very good movie.', 'I watched a very good movie.', 'I watched a very good film.'],
       ['¿Qué hiciste ayer?', 'What did you do yesterday?'],
-      ['Ella visitó a su abuela.', 'She visited her grandmother.'],
+      ['Ella visitó a su abuela.', 'She visited her grandmother.', 'She visited her grandma.'],
       ['La semana pasada fui al médico.', 'Last week I went to the doctor.', 'I went to the doctor last week.', '=Fui al médico la semana pasada.'],
     ]),
     L('Plans', [
@@ -640,10 +640,10 @@ C.units.push(
       ['fiesta', 'party'],
     ], [
       ['Mañana voy a descansar.', 'Tomorrow I am going to rest.', 'I am going to rest tomorrow.', '=Voy a descansar mañana.'],
-      ['¿Qué vas a hacer este fin de semana?', 'What are you going to do this weekend?'],
-      ['Vamos a hacer una fiesta.', 'We are going to have a party.'],
+      ['¿Qué vas a hacer este fin de semana?', 'What are you going to do this weekend?', 'What will you do this weekend?', 'What are you doing this weekend?'],
+      ['Vamos a hacer una fiesta.', 'We are going to have a party.', 'We are going to throw a party.', 'We will have a party.'],
       ['El próximo año voy a viajar a Chile.', 'Next year I am going to travel to Chile.', 'I am going to travel to Chile next year.'],
-      ['Ellos van a comprar una casa.', 'They are going to buy a house.'],
+      ['Ellos van a comprar una casa.', 'They are going to buy a house.', 'They will buy a house.'],
     ]),
     L('Travel', [
       ['viaje', 'trip', 'journey'],
@@ -659,7 +659,7 @@ C.units.push(
       ['Fuimos a la montaña.', 'We went to the mountains.', 'We went to the mountain.'],
       ['Tomé muchas fotos.', 'I took a lot of photos.', 'I took many photos.', 'I took a lot of pictures.'],
       ['Voy al aeropuerto en taxi.', 'I am going to the airport by taxi.', 'I go to the airport by taxi.'],
-      ['Mi maleta es roja.', 'My suitcase is red.'],
+      ['Mi maleta es roja.', 'My suitcase is red.', 'My bag is red.'],
     ]),
   ], { title: 'Después de las vacaciones', lines: [
     ['Camila', '¿Adónde fuiste en las vacaciones?', 'Where did you go on holiday?'],

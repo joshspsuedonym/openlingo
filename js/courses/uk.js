@@ -214,7 +214,7 @@ C.units.push(
       ['Каву, будь ласка.', 'A coffee, please.', 'Coffee, please.', 'I would like a coffee, please.'],
       ["Я п'ю чай з молоком.", 'I drink tea with milk.', 'I am drinking tea with milk.'],
       ['Ти хочеш воду чи сік?', 'Do you want water or juice?'],
-      ['Я хотів би пиво.', 'I would like a beer.', 'I would like beer.'],
+      ['Я хотів би пиво.', 'I would like a beer.', 'I would like beer.', '~Я хотіла б пиво.'],
       ["Вона не п'є кави.", 'She does not drink coffee.'],
       ['Кава гаряча.', 'The coffee is hot.'],
     ]),
@@ -243,7 +243,7 @@ C.units.push(
       ['смачний', 'tasty', 'delicious'],
     ], [
       ['Рахунок, будь ласка.', 'The bill, please.', 'Can I have the bill, please?', 'The check, please.'],
-      ['Я голодний.', 'I am hungry.'],
+      ['Я голодний.', 'I am hungry.', '~Я голодна.'],
       ['Цей столик вільний?', 'Is this table free?'],
       ['Що ви порадите?', 'What do you recommend?'],
       ['На десерт морозиво, будь ласка.', 'For dessert, ice cream, please.', 'Ice cream for dessert, please.'],
@@ -661,11 +661,11 @@ C.units.push(
       ['вихідні', 'weekend'],
       ['кіно', 'cinema', 'movies'],
     ], [
-      ['Учора я був у кіно.', 'Yesterday I was at the cinema.', 'I was at the cinema yesterday.', 'Yesterday I went to the cinema.', 'Yesterday I was at the movies.'],
-      ['Що ти робила на вихідних?', 'What did you do at the weekend?', 'What did you do on the weekend?', 'What were you doing at the weekend?'],
+      ['Учора я був у кіно.', 'Yesterday I was at the cinema.', 'I was at the cinema yesterday.', 'Yesterday I went to the cinema.', 'Yesterday I was at the movies.', '~Учора я була у кіно.'],
+      ['Що ти робила на вихідних?', 'What did you do at the weekend?', 'What did you do on the weekend?', 'What were you doing at the weekend?', '~Що ти робив на вихідних?'],
       ['Була гарна погода.', 'The weather was nice.', 'The weather was good.'],
-      ['Я зустрів старого друга.', 'I met an old friend.', 'I met an old colleague.'],
-      ['Ти бачив мого собаку?', 'Have you seen my dog?', 'Did you see my dog?'],
+      ['Я зустрів старого друга.', 'I met an old friend.', 'I met an old colleague.', '~Я зустріла старого друга.'],
+      ['Ти бачив мого собаку?', 'Have you seen my dog?', 'Did you see my dog?', '~Ти бачила мого собаку?'],
       ['Ми не були вдома.', 'We were not at home.'],
     ]),
     L('Plans', [

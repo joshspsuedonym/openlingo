@@ -88,11 +88,18 @@ for (const id of ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk']) {
         if (!/[.!?]$/.test(en)) err(`${id} English should end with punctuation: ${en}`);
         const alts = s.slice(zh ? 3 : 2);
         const seen = new Set();
-        [en, ...alts.filter(a => a[0] !== '=')].forEach(a => { const k = a.toLowerCase(); if (seen.has(k)) warn(`${id} duplicate alt ${a}`); seen.add(k); });
+        [en, ...alts.filter(a => !/^[=~]/.test(a))].forEach(a => { const k = a.toLowerCase(); if (seen.has(k)) warn(`${id} duplicate alt ${a}`); seen.add(k); });
         alts.filter(a => a[0] === '=').forEach(a => {
           const base = (zh ? s[0].split('|') : s[0].replace(PUNCT, ' ').split(/\s+/)).map(x => x.replace(PUNCT, '').toLowerCase()).filter(Boolean).sort().join(' ');
           const alt = (zh ? a.slice(1).split('|') : a.slice(1).replace(PUNCT, ' ').split(/\s+/)).map(x => x.replace(PUNCT, '').toLowerCase()).filter(Boolean).sort().join(' ');
           if (base !== alt) err(`${id} alternative word order uses different words: ${a}`);
+        });
+        const tgt = new Set([s[0]]);
+        alts.filter(a => /^[=~]/.test(a)).forEach(a => {
+          const t = a.slice(1);
+          if (tgt.has(t)) warn(`${id} duplicate alternative ${a}`);
+          tgt.add(t);
+          if (a[0] === '~' && !/[.!?。！？]$/.test(t)) err(`${id} alternative sentence should end with punctuation: ${a}`);
         });
       });
     });

@@ -334,7 +334,7 @@ C.units.push(
     ], [
       ['El alcalde prometió mejorar el transporte.', 'The mayor promised to improve transport.', 'The mayor promised to improve transportation.', 'The mayor promised to improve public transport.'],
       ['Están construyendo un puente nuevo.', 'They are building a new bridge.'],
-      ['Me siento seguro caminando de noche.', 'I feel safe walking at night.'],
+      ['Me siento seguro caminando de noche.', 'I feel safe walking at night.', '~Me siento segura caminando de noche.'],
       ['El pueblo tiene apenas dos mil habitantes.', 'The town has barely two thousand inhabitants.', 'The village has barely two thousand inhabitants.', 'The town has only two thousand inhabitants.'],
       ['Los domingos hay música en la plaza.', 'On Sundays there is music in the square.', '=Hay música en la plaza los domingos.'],
     ]),
@@ -523,7 +523,7 @@ C.units.push(
       ['secreto', 'secret'],
       ['negar', 'to deny'],
     ], [
-      ['Me preguntó si estaba casada.', 'He asked me if I was married.', 'She asked me if I was married.', 'He asked me whether I was married.'],
+      ['Me preguntó si estaba casada.', 'He asked me if I was married.', 'She asked me if I was married.', 'He asked me whether I was married.', '~Me preguntó si estaba casado.'],
       ['Dijo que llegaría a tiempo.', 'He said he would arrive on time.', 'She said she would arrive on time.', 'He said he would be on time.', 'She said she would be on time.'],
       ['Le prometí guardar el secreto.', 'I promised him to keep the secret.', 'I promised her to keep the secret.', 'I promised to keep her secret.', 'I promised him I would keep the secret.'],
       ['El ministro negó los rumores.', 'The minister denied the rumours.', 'The minister denied the rumors.'],
@@ -568,7 +568,7 @@ C.units.push(
       ['agotado', 'exhausted', 'worn out'],
       ['enfrentar', 'to face', 'to confront'],
     ], [
-      ['Estoy agotada, necesito vacaciones.', 'I am exhausted, I need a holiday.', 'I am exhausted, I need a vacation.'],
+      ['Estoy agotada, necesito vacaciones.', 'I am exhausted, I need a holiday.', 'I am exhausted, I need a vacation.', '~Estoy agotado, necesito vacaciones.'],
       ['Respira hondo y cuenta hasta diez.', 'Take a deep breath and count to ten.', 'Breathe deeply and count to ten.'],
       ['El estrés afecta la calidad del sueño.', 'Stress affects the quality of sleep.', 'Stress affects sleep quality.'],
       ['Hay que enfrentar los problemas de uno en uno.', 'You have to face problems one at a time.', 'We have to face problems one by one.', 'Problems must be faced one at a time.'],

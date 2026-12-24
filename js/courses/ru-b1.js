@@ -51,7 +51,7 @@ C.units.push(
       ['просторный', 'spacious', 'roomy'],
     ], [
       ['Переезд назначен на субботу.', 'The move is planned for Saturday.', 'The move is scheduled for Saturday.', 'The move is booked for Saturday.'],
-      ['Я ещё не упаковал все коробки.', 'I have not packed all the boxes yet.', 'I still have not packed all the boxes.'],
+      ['Я ещё не упаковал все коробки.', 'I have not packed all the boxes yet.', 'I still have not packed all the boxes.', '~Я ещё не упаковала все коробки.'],
       ['Новая квартира просторная, но мебель старая.', 'The new flat is spacious, but the furniture is old.', 'The new apartment is spacious, but the furniture is old.'],
       ['Район тихий, и вокруг много зелени.', 'The neighbourhood is quiet and there is a lot of greenery around.', 'The neighborhood is quiet and there is a lot of greenery around.', 'The area is quiet and there is a lot of greenery around.'],
       ['Нам помогли друзья, у которых есть машина.', 'Friends who have a car helped us.', 'Our friends who have a car helped us.', 'We were helped by friends who have a car.'],
@@ -81,7 +81,7 @@ C.units.push(
       ['срок', 'deadline (period)', 'deadline', 'period', 'term'],
     ], [
       ['Завтра я сдаю экзамен по истории.', 'Tomorrow I am taking a history exam.', 'Tomorrow I have a history exam.', 'I am taking a history exam tomorrow.', 'I have a history exam tomorrow.'],
-      ['Я сдала все экзамены в июне.', 'I passed all my exams in June.', 'I passed all the exams in June.'],
+      ['Я сдала все экзамены в июне.', 'I passed all my exams in June.', 'I passed all the exams in June.', '~Я сдал все экзамены в июне.'],
       ['Если не будешь заниматься, провалишь экзамен.', 'If you do not study, you will fail the exam.', 'If you do not study, you will fail.'],
       ['Он получил лучшую оценку в группе.', 'He got the best grade in the group.', 'He got the best mark in the group.', 'He got the best grade in the class.'],
       ['Какой у тебя любимый предмет?', 'What is your favourite subject?', 'What is your favorite subject?', 'Which is your favourite subject?', 'Which is your favorite subject?'],
@@ -95,7 +95,7 @@ C.units.push(
       ['бесплатный', 'free (of charge)', 'free'],
       ['делать успехи', 'to make progress', 'to progress', 'to improve'],
     ], [
-      ['Я записался на курсы программирования.', 'I enrolled in a programming course.', 'I signed up for a programming course.', 'I enrolled in programming classes.'],
+      ['Я записался на курсы программирования.', 'I enrolled in a programming course.', 'I signed up for a programming course.', 'I enrolled in programming classes.', '~Я записалась на курсы программирования.'],
       ['Лекции начинаются в восемь утра.', 'Lectures start at eight in the morning.', 'The lectures start at eight in the morning.', 'Classes start at eight in the morning.'],
       ['Преподаватель задаёт нам много домашних заданий.', 'The teacher gives us a lot of homework.', 'The teacher gives us lots of homework.'],
       ['Для студентов курсы бесплатные.', 'The course is free for students.', 'The courses are free for students.', 'For students the course is free.'],
@@ -139,7 +139,7 @@ C.units.push(
       ['возврат денег', 'refund'],
       ['касса', 'checkout (till)', 'checkout', 'till', 'cash desk'],
     ], [
-      ['Я хотел бы вернуть эти туфли.', 'I would like to return these shoes.'],
+      ['Я хотел бы вернуть эти туфли.', 'I would like to return these shoes.', '~Я хотела бы вернуть эти туфли.'],
       ['Размер не подходит, можно их обменять?', 'The size does not fit, can I exchange them?', 'The size is wrong, can I exchange them?', 'The size is not right, can I exchange them?'],
       ['Коробка пришла повреждённой.', 'The box arrived damaged.'],
       ['У вас есть чек?', 'Do you have the receipt?', 'Have you got the receipt?'],
@@ -156,7 +156,7 @@ C.units.push(
     ], [
       ['Я хочу подать жалобу.', 'I want to make a complaint.', 'I would like to make a complaint.', 'I want to file a complaint.'],
       ['Не могли бы вы позвать менеджера?', 'Could you call the manager?', 'Could you please call the manager?'],
-      ['Я очень недоволен обслуживанием.', 'I am very dissatisfied with the service.', 'I am very unhappy with the service.'],
+      ['Я очень недоволен обслуживанием.', 'I am very dissatisfied with the service.', 'I am very unhappy with the service.', '~Я очень недовольна обслуживанием.'],
       ['Качество стало намного хуже, чем раньше.', 'The quality has become much worse than before.', 'The quality is much worse than before.'],
       ['Продавец извинился и вернул мне деньги.', 'The shop assistant apologised and gave me my money back.', 'The shop assistant apologized and gave me my money back.', 'The seller apologised and returned my money.'],
       ['Он постоянно на всё жалуется.', 'He is always complaining about everything.', 'He complains about everything all the time.'],
@@ -169,7 +169,7 @@ C.units.push(
       ['распродажа', 'sale (clearance)', 'sale', 'clearance sale'],
       ['процент', 'percent', 'per cent'],
     ], [
-      ['Я заказал куртку в интернете.', 'I ordered a jacket online.', 'I ordered a jacket on the internet.'],
+      ['Я заказал куртку в интернете.', 'I ordered a jacket online.', 'I ordered a jacket on the internet.', '~Я заказала куртку в интернете.'],
       ['Доставка занимает от трёх до пяти дней.', 'Delivery takes three to five days.', 'Delivery takes from three to five days.'],
       ['Мой заказ ещё не пришёл.', 'My order has not arrived yet.', 'My order still has not arrived.'],
       ['Во время распродажи скидки до пятидесяти процентов.', 'During the sale there are discounts of up to fifty percent.', 'During the sale there are discounts of up to fifty per cent.', 'During the sale discounts are up to fifty percent.'],
@@ -201,7 +201,7 @@ C.units.push(
     ], [
       ['Не хочешь прийти ко мне на вечеринку в субботу?', 'Would you like to come to my party on Saturday?'],
       ['Спасибо за приглашение, с удовольствием приду.', 'Thanks for the invitation, I will gladly come.', 'Thank you for the invitation, I will come with pleasure.', 'Thanks for the invitation, I would love to come.'],
-      ['К сожалению, я вынужден отказаться, у меня дела.', 'Unfortunately, I have to decline, I have things to do.', 'Unfortunately, I must decline, I am busy.', 'Unfortunately, I have to say no, I have things to do.'],
+      ['К сожалению, я вынужден отказаться, у меня дела.', 'Unfortunately, I have to decline, I have things to do.', 'Unfortunately, I must decline, I am busy.', 'Unfortunately, I have to say no, I have things to do.', '~К сожалению, я вынуждена отказаться, у меня дела.'],
       ['Что ему подарить?', 'What should I give him as a present?', 'What should I get him as a gift?', 'What should I give him?'],
       ['Праздник начинается в восемь, но приходи, когда хочешь.', 'The celebration starts at eight, but come whenever you want.', 'The party starts at eight, but come whenever you like.', 'The celebration starts at eight, but come whenever you like.'],
     ]),
@@ -215,10 +215,10 @@ C.units.push(
     ], [
       ['Они постоянно ссорятся из-за денег.', 'They are always arguing about money.', 'They argue about money all the time.', 'They keep arguing about money.'],
       ['Это была не моя вина!', 'It was not my fault!'],
-      ['Думаю, я должен перед тобой извиниться.', 'I think I owe you an apology.', 'I think I should apologise to you.', 'I think I should apologize to you.'],
+      ['Думаю, я должен перед тобой извиниться.', 'I think I owe you an apology.', 'I think I should apologise to you.', 'I think I should apologize to you.', '~Думаю, я должна перед тобой извиниться.'],
       ['Ты можешь меня простить?', 'Can you forgive me?', 'Will you forgive me?', 'Could you forgive me?'],
       ['Без доверия нет дружбы.', 'Without trust there is no friendship.'],
-      ['Он рассердился, потому что я опоздала.', 'He got angry because I was late.', 'He got angry because I came late.'],
+      ['Он рассердился, потому что я опоздала.', 'He got angry because I was late.', 'He got angry because I came late.', '~Он рассердился, потому что я опоздал.'],
     ]),
     L('Love', [
       ['влюбиться', 'to fall in love'],
@@ -274,7 +274,7 @@ C.units.push(
     ], [
       ['Сейчас я читаю роман одного русского писателя.', 'I am currently reading a novel by a Russian writer.', 'I am reading a novel by a Russian writer right now.', 'Right now I am reading a novel by a Russian author.'],
       ['Ты можешь посоветовать мне хорошую книгу?', 'Can you recommend a good book?', 'Can you recommend a good book to me?', 'Could you recommend a good book?', 'Can you recommend me a good book?'],
-      ['Я прочитал её за два дня, не мог остановиться.', 'I read it in two days, I could not stop.'],
+      ['Я прочитал её за два дня, не мог остановиться.', 'I read it in two days, I could not stop.', '~Я прочитала её за два дня, не могла остановиться.'],
       ['Каждую неделю я беру книги в библиотеке.', 'Every week I borrow books from the library.', 'I borrow books from the library every week.', 'Every week I take books from the library.'],
       ['Последняя глава — самая интересная.', 'The last chapter is the most interesting.', 'The last chapter is the most exciting.'],
     ]),
@@ -405,11 +405,11 @@ C.units.push(
       ['кошелёк', 'wallet', 'purse'],
     ], [
       ['Можешь одолжить мне тысячу рублей до пятницы?', 'Can you lend me a thousand roubles until Friday?', 'Can you lend me a thousand rubles until Friday?', 'Could you lend me a thousand roubles until Friday?'],
-      ['Сколько я тебе должен?', 'How much do I owe you?'],
+      ['Сколько я тебе должен?', 'How much do I owe you?', '~Сколько я тебе должна?'],
       ['Давай разделим счёт.', 'Let us split the bill.', 'Let us share the bill.'],
       ['В России обычно оставляют десять процентов чаевых.', 'In Russia people usually leave a ten percent tip.', 'In Russia people usually leave ten percent as a tip.', 'In Russia you usually leave a ten percent tip.'],
       ['У меня нет мелочи, у вас будет сдача?', 'I do not have small change, will you have change?', 'I have no small change, do you have change?'],
-      ['Я забыл кошелёк дома.', 'I left my wallet at home.', 'I forgot my wallet at home.'],
+      ['Я забыл кошелёк дома.', 'I left my wallet at home.', 'I forgot my wallet at home.', '~Я забыла кошелёк дома.'],
     ]),
   ], { title: 'Кто платит?', lines: [
     ['Гоша', 'Официант, счёт, пожалуйста!', 'Waiter, the bill, please!'],
@@ -438,7 +438,7 @@ C.units.push(
       ['Моя мечта — жить у моря.', 'My dream is to live by the sea.', 'My dream is to live next to the sea.'],
       ['Надеюсь, что когда-нибудь я достигну своей цели.', 'I hope I will achieve my goal one day.', 'I hope that one day I will achieve my goal.', 'I hope I will reach my goal someday.'],
       ['Какое у тебя самое большое желание?', 'What is your biggest wish?', 'What is your greatest wish?'],
-      ['Я бы хотела научиться играть на гитаре.', 'I would like to learn to play the guitar.', 'I would love to learn to play the guitar.', 'I would like to learn how to play the guitar.'],
+      ['Я бы хотела научиться играть на гитаре.', 'I would like to learn to play the guitar.', 'I would love to learn to play the guitar.', 'I would like to learn how to play the guitar.', '~Я бы хотел научиться играть на гитаре.'],
       ['Мы надеемся, что погода будет хорошая.', 'We hope the weather will be good.', 'We hope that the weather will be good.', 'We hope the weather will be nice.'],
     ]),
     L('What would you do?', [
@@ -449,11 +449,11 @@ C.units.push(
       ['мир', 'world / peace', 'world', 'peace'],
       ['навсегда', 'forever'],
     ], [
-      ['Что бы ты сделал, если бы выиграл в лотерею?', 'What would you do if you won the lottery?'],
-      ['Если бы у меня было больше времени, я бы больше читал.', 'If I had more time, I would read more.'],
-      ['Я бы уволилась и поехала путешествовать по миру.', 'I would quit my job and travel around the world.', 'I would quit and travel around the world.', 'I would resign and go travelling around the world.'],
-      ['Если бы я мог, я бы навсегда уехал в деревню.', 'If I could, I would move to the countryside forever.', 'If I could, I would leave for the countryside forever.', 'If I could, I would go to the countryside forever.'],
-      ['Я бы ничего не менял.', 'I would not change anything.', 'I would change nothing.'],
+      ['Что бы ты сделал, если бы выиграл в лотерею?', 'What would you do if you won the lottery?', '~Что бы ты сделала, если бы выиграла в лотерею?'],
+      ['Если бы у меня было больше времени, я бы больше читал.', 'If I had more time, I would read more.', '~Если бы у меня было больше времени, я бы больше читала.'],
+      ['Я бы уволилась и поехала путешествовать по миру.', 'I would quit my job and travel around the world.', 'I would quit and travel around the world.', 'I would resign and go travelling around the world.', '~Я бы уволился и поехал путешествовать по миру.'],
+      ['Если бы я мог, я бы навсегда уехал в деревню.', 'If I could, I would move to the countryside forever.', 'If I could, I would leave for the countryside forever.', 'If I could, I would go to the countryside forever.', '~Если бы я могла, я бы навсегда уехала в деревню.'],
+      ['Я бы ничего не менял.', 'I would not change anything.', 'I would change nothing.', '~Я бы ничего не меняла.'],
     ]),
     L('The future', [
       ['будущее', 'future'],
@@ -463,7 +463,7 @@ C.units.push(
       ['за границей', 'abroad'],
       ['планировать', 'to plan'],
     ], [
-      ['Я ещё не решил, что буду изучать.', 'I have not decided yet what I will study.', 'I still have not decided what I will study.', 'I have not yet decided what to study.', 'I have not decided yet what to study.'],
+      ['Я ещё не решил, что буду изучать.', 'I have not decided yet what I will study.', 'I still have not decided what I will study.', 'I have not yet decided what to study.', 'I have not decided yet what to study.', '~Я ещё не решила, что буду изучать.'],
       ['Многие молодые люди уезжают за границу.', 'Many young people go abroad.', 'Many young people move abroad.', 'Many young people are leaving for abroad.'],
       ['Мы планируем купить дом через пять лет.', 'We are planning to buy a house in five years.', 'We plan to buy a house in five years.'],
       ['Эта компания даёт хорошие возможности для карьеры.', 'This company offers good career opportunities.', 'This company gives good career opportunities.', 'This company offers good opportunities for a career.'],
@@ -493,8 +493,8 @@ C.units.push(
       ['полиция', 'police'],
       ['вдруг', 'suddenly', 'all of a sudden'],
     ], [
-      ['Когда я ехал на велосипеде, вдруг пошёл дождь.', 'While I was riding my bike, it suddenly started to rain.', 'While I was riding my bike, suddenly it started to rain.', 'When I was cycling, it suddenly started to rain.'],
-      ['Я упал и повредил ногу.', 'I fell and hurt my leg.', 'I fell and injured my leg.', 'I fell and hurt my foot.'],
+      ['Когда я ехал на велосипеде, вдруг пошёл дождь.', 'While I was riding my bike, it suddenly started to rain.', 'While I was riding my bike, suddenly it started to rain.', 'When I was cycling, it suddenly started to rain.', '~Когда я ехала на велосипеде, вдруг пошёл дождь.'],
+      ['Я упал и повредил ногу.', 'I fell and hurt my leg.', 'I fell and injured my leg.', 'I fell and hurt my foot.', '~Я упала и повредила ногу.'],
       ['Кто-то вызвал скорую помощь.', 'Someone called an ambulance.', 'Somebody called an ambulance.'],
       ['К счастью, ничего серьёзного.', 'Luckily, it was nothing serious.', 'Fortunately, it was nothing serious.', 'Luckily, nothing serious.'],
       ['Полиция приехала через десять минут.', 'The police arrived after ten minutes.', 'The police arrived ten minutes later.', 'The police came ten minutes later.'],
@@ -507,10 +507,10 @@ C.units.push(
       ['встретить', 'to meet (run into)', 'to meet', 'to run into', 'to bump into'],
       ['невероятный', 'incredible', 'unbelievable'],
     ], [
-      ['Ты не поверишь, кого я встретил в поезде!', 'You will not believe who I met on the train!', 'You will not believe who I ran into on the train!', 'You will not believe whom I met on the train!'],
+      ['Ты не поверишь, кого я встретил в поезде!', 'You will not believe who I met on the train!', 'You will not believe who I ran into on the train!', 'You will not believe whom I met on the train!', '~Ты не поверишь, кого я встретила в поезде!'],
       ['Мы случайно встретились через десять лет.', 'We met by chance ten years later.', 'We ran into each other by chance after ten years.', 'We met by chance after ten years.'],
       ['Друзья устроили мне вечеринку-сюрприз.', 'My friends threw me a surprise party.', 'My friends organised a surprise party for me.', 'My friends organized a surprise party for me.'],
-      ['Ты меня очень удивил!', 'You really surprised me!', 'You surprised me a lot!'],
+      ['Ты меня очень удивил!', 'You really surprised me!', 'You surprised me a lot!', '~Ты меня очень удивила!'],
       ['Это невероятная история.', 'That is an incredible story.', 'That is an unbelievable story.', 'It is an incredible story.'],
     ]),
     L('What people said', [
@@ -525,7 +525,7 @@ C.units.push(
       ['Он спросил меня, где я живу.', 'He asked me where I live.', 'He asked me where I lived.'],
       ['Он объяснил мне, как дойти до вокзала.', 'He explained to me how to get to the station.', 'He explained how to get to the station.'],
       ['Она не ответила на моё сообщение.', 'She did not answer my message.', 'She did not reply to my message.', 'She has not answered my message.', 'She has not replied to my message.'],
-      ['Ты обещал, что не будешь врать.', 'You promised you would not lie.', 'You promised that you would not lie.', 'You promised not to lie.'],
+      ['Ты обещал, что не будешь врать.', 'You promised you would not lie.', 'You promised that you would not lie.', 'You promised not to lie.', '~Ты обещала, что не будешь врать.'],
     ]),
   ], { title: 'Странный день', lines: [
     ['Аня', 'Как прошли выходные?', 'How was your weekend?'],
@@ -552,7 +552,7 @@ C.units.push(
       ['отдыхать', 'to rest'],
     ], [
       ['Тебе стоит меньше работать и больше отдыхать.', 'You should work less and rest more.'],
-      ['На твоём месте я бы поговорил с начальником.', 'If I were you, I would talk to the boss.', 'If I were you, I would speak to the boss.', 'In your place, I would talk to the boss.'],
+      ['На твоём месте я бы поговорил с начальником.', 'If I were you, I would talk to the boss.', 'If I were you, I would speak to the boss.', 'In your place, I would talk to the boss.', '~На твоём месте я бы поговорила с начальником.'],
       ['Не волнуйся, всё будет хорошо.', 'Do not worry, everything will be fine.', 'Do not worry, everything will be all right.', 'Do not worry, everything will be OK.'],
       ['Попробуй спать хотя бы восемь часов.', 'Try to sleep at least eight hours.', 'Try to get at least eight hours of sleep.'],
       ['Ты можешь дать мне совет?', 'Can you give me some advice?', 'Can you give me advice?', 'Could you give me some advice?'],

@@ -38,7 +38,7 @@ C.units.push(
       ['Хто сьогодні веде протокол?', 'Who is taking the minutes today?'],
       ['Рішення ухвалили одноголосно.', 'The decision was made unanimously.', 'The decision was taken unanimously.'],
       ['Збори перенесли на четвер.', 'The meeting was postponed until Thursday.', 'The meeting has been moved to Thursday.', 'The meeting was moved to Thursday.'],
-      ['Я хотів би порушити ще одне питання.', 'I would like to raise one more issue.', 'I would like to bring up one more issue.'],
+      ['Я хотів би порушити ще одне питання.', 'I would like to raise one more issue.', 'I would like to bring up one more issue.', '~Я хотіла б порушити ще одне питання.'],
       ['Половина учасників пішла до кінця.', 'Half of the participants left before the end.', 'Half the participants left before the end.'],
     ]),
     L('Making decisions', [
@@ -111,8 +111,8 @@ C.units.push(
       ['слушність', 'rightness', 'validity'],
     ], [
       ['Це, щоправда, дорого, але згодом окупиться.', 'Admittedly it is expensive, but in the long run it pays off.'],
-      ['Визнаю, що я про це не подумала.', 'I admit that I had not thought of that.', 'I admit that I did not think about that.'],
-      ['Я хотів би уточнити те, що казав учора.', 'I would like to clarify what I said yesterday.'],
+      ['Визнаю, що я про це не подумала.', 'I admit that I had not thought of that.', 'I admit that I did not think about that.', '~Визнаю, що я про це не подумав.'],
+      ['Я хотів би уточнити те, що казав учора.', 'I would like to clarify what I said yesterday.', '~Я хотіла б уточнити те, що казала учора.'],
       ['Він навіть не потрудився прочитати звіт.', 'He did not even bother to read the report.'],
       ['У мене одне застереження.', 'I have one reservation.', 'I have one objection.'],
     ]),
@@ -203,7 +203,7 @@ C.units.push(
       ['соромитися', 'to be ashamed'],
       ['зворушення', 'emotion (being moved)', 'emotion'],
     ], [
-      ['Я відчув величезне полегшення, почувши її голос.', 'I felt enormous relief on hearing her voice.', 'I felt huge relief hearing her voice.'],
+      ['Я відчув величезне полегшення, почувши її голос.', 'I felt enormous relief on hearing her voice.', 'I felt huge relief hearing her voice.', '~Я відчула величезне полегшення, почувши її голос.'],
       ['Іноді людині просто треба виговоритися.', 'Sometimes a person simply has to talk it all out.', 'Sometimes you just need to get it off your chest.'],
       ['Заздрість більше говорить про того, хто її відчуває.', 'Envy says more about the person who feels it.'],
       ['Немає чого соромитися.', 'There is nothing to be ashamed of.'],
@@ -399,7 +399,7 @@ C.units.push(
     ], [
       ['Не роби з мухи слона!', 'Do not make a mountain out of a molehill!', "Don't make a mountain out of a molehill!"],
       ['Начальник сьогодні встав не з тієї ноги.', 'The boss got out of bed on the wrong side today.', 'The boss got up on the wrong side of the bed today.', 'The boss is in a bad mood today.'],
-      ['Цим подарунком ти влучила в яблучко.', 'You were spot on with that present.', "You hit the bull's-eye with that present."],
+      ['Цим подарунком ти влучила в яблучко.', 'You were spot on with that present.', "You hit the bull's-eye with that present.", '~Цим подарунком ти влучив в яблучко.'],
       ['Вибач, я літав у хмарах.', 'Sorry, my head was in the clouds.', 'Sorry, I was daydreaming.'],
       ['Він точно доклав до цього рук.', 'He certainly had a hand in it.', 'He surely had a hand in this.'],
     ]),
@@ -581,7 +581,7 @@ C.units.push(
       ['Добре спить той, у кого чиста совість.', 'Those with a clear conscience sleep well.', 'He who has a clear conscience sleeps well.'],
       ['Легко судити здалеку.', 'It is easy to judge from a distance.', 'It is easy to judge from afar.'],
       ['Доброта не потребує свідків.', 'Kindness needs no witnesses.', 'Kindness does not need witnesses.'],
-      ['Якби я знала, я вчинила б інакше.', 'Had I known, I would have acted differently.', 'If I had known, I would have acted differently.'],
+      ['Якби я знала, я вчинила б інакше.', 'Had I known, I would have acted differently.', 'If I had known, I would have acted differently.', '~Якби я знав, я вчинив би інакше.'],
     ]),
     L('What matters', [
       ['вдячність', 'gratitude'],
@@ -591,7 +591,7 @@ C.units.push(
       ['дорожити', 'to cherish', 'to value'],
       ['здатися', 'to give up / to surrender', 'to give up', 'to surrender'],
     ], [
-      ['Якби не ти, я здався б.', 'If it were not for you, I would have given up.', 'If it were not for you, I would give up.'],
+      ['Якби не ти, я здався б.', 'If it were not for you, I would have given up.', 'If it were not for you, I would give up.', '~Якби не ти, я здалася б.'],
       ["Ми цінуємо здоров'я лише тоді, коли його втрачаємо.", 'We value health only when we lose it.', 'We only value health once we have lost it.'],
       ['Скороминуще теж буває цінним.', 'What is fleeting can also be valuable.'],
       ['Щоб змінити думку, потрібне смирення.', 'Changing your mind takes humility.', "Changing one's mind requires humility."],

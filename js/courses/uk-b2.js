@@ -51,10 +51,10 @@ C.units.push(
       ['звільнитися', 'to resign', 'to quit', 'to leave a job'],
     ], [
       ['Його звільнили без попередження.', 'They fired him without warning.'],
-      ['У понеділок я подала заяву на звільнення.', 'I handed in my notice on Monday.', 'I resigned on Monday.'],
+      ['У понеділок я подала заяву на звільнення.', 'I handed in my notice on Monday.', 'I resigned on Monday.', '~У понеділок я подав заяву на звільнення.'],
       ['Попри ризик, він вирішив відкрити власну компанію.', 'Despite the risk, he decided to open his own company.', 'Despite the risk, he decided to start his own company.'],
       ['Через два роки я виходжу на пенсію.', 'I am retiring in two years.', 'In two years I am retiring.'],
-      ['Я ніколи не шкодував, що пішов.', 'I have never regretted leaving.', 'I never regretted leaving.'],
+      ['Я ніколи не шкодував, що пішов.', 'I have never regretted leaving.', 'I never regretted leaving.', '~Я ніколи не шкодувала, що пішла.'],
     ]),
   ], { title: 'Вовк на пенсії', lines: [
     ['Журналістка', 'Пане Романе, ви сорок років грали вовка в дитячому театрі.', "Mr Roman, you played the wolf in a children's theatre for forty years."],
@@ -284,7 +284,7 @@ C.units.push(
       ['Вона не тільки працює, а й навчається.', 'She not only works but also studies.', 'He not only works but also studies.', 'She not only works, but also studies.'],
       ['Він так і не втратив українського акценту.', 'He never lost his Ukrainian accent.', 'He has never lost his Ukrainian accent.'],
       ['Мільйони українців живуть за кордоном.', 'Millions of Ukrainians live abroad.'],
-      ['Те, що я тут народився, не змінює мого коріння.', 'The fact that I was born here does not change my roots.'],
+      ['Те, що я тут народився, не змінює мого коріння.', 'The fact that I was born here does not change my roots.', '~Те, що я тут народилася, не змінює мого коріння.'],
     ]),
     L('Generations', [
       ['покоління', 'generation'],
@@ -296,7 +296,7 @@ C.units.push(
     ], [
       ['Кожне покоління вважає, що наступне гірше.', 'Every generation thinks that the next one is worse.', 'Every generation thinks the next one is worse.'],
       ['Мене виховали дідусь і бабуся.', 'My grandparents raised me.', 'My grandparents brought me up.'],
-      ['Я виріс без інтернету й вижив.', 'I grew up without the internet and survived.'],
+      ['Я виріс без інтернету й вижив.', 'I grew up without the internet and survived.', '~Я виросла без інтернету й вижила.'],
       ['Молодь не лінива, просто інша.', 'Young people are not lazy, just different.', 'Young people are not lazy but different.'],
       ['Цей звичай поступово зникає.', 'This custom is slowly dying out.', 'This custom is slowly disappearing.'],
     ]),
@@ -360,7 +360,7 @@ C.units.push(
       ['Злодій заліз через балкон.', 'The thief got in through the balcony.', 'The thief came in through the balcony.'],
       ['Жертва не хотіла давати свідчення.', 'The victim did not want to testify.'],
       ['Керувати машиною напідпитку — це злочин.', 'Drink-driving is a crime.', 'Drunk driving is a crime.'],
-      ['Я повідомила поліцію про крадіжку.', 'I reported the theft to the police.'],
+      ['Я повідомила поліцію про крадіжку.', 'I reported the theft to the police.', '~Я повідомив поліцію про крадіжку.'],
     ]),
   ], { title: 'Крадіжка велосипеда', lines: [
     ['Поліцейська', 'Який велосипед у вас украли?', 'What bicycle was stolen from you?'],
@@ -417,7 +417,7 @@ C.units.push(
       ['збитки', 'losses'],
     ], [
       ['Вони заснували компанію в гаражі.', 'They set up the company in a garage.', 'They started the company in a garage.', 'They founded the company in a garage.'],
-      ['Якби я знав про ризик, я не інвестував би.', 'If I had known the risk, I would not have invested.', 'If I knew the risk, I would not invest.'],
+      ['Якби я знав про ризик, я не інвестував би.', 'If I had known the risk, I would not have invested.', 'If I knew the risk, I would not invest.', '~Якби я знала про ризик, я не інвестувала б.'],
       ['Поразка навчила мене більше, ніж успіх.', 'Failure taught me more than success.'],
       ['Першого року ми мали самі збитки.', 'In the first year we had nothing but losses.', 'In the first year we only had losses.'],
       ['Хоч би що сталося, ми відкриваємося у квітні.', 'Whatever happens, we are opening in April.', 'Whatever happens, we open in April.'],
@@ -544,7 +544,7 @@ C.units.push(
       ['Іноді мені здається, що я ніде не свій.', 'Sometimes I feel that I do not belong anywhere.', 'Sometimes I feel I do not belong anywhere.'],
       ['Українська — моя рідна мова.', 'Ukrainian is my mother tongue.', 'Ukrainian is my native language.', 'Ukrainian is my first language.'],
       ["Без пам'яті немає ідентичності.", 'Without memory there is no identity.'],
-      ['Будинку, у якому я народився, вже не існує.', 'The house where I was born no longer exists.', 'The house in which I was born no longer exists.'],
+      ['Будинку, у якому я народився, вже не існує.', 'The house where I was born no longer exists.', 'The house in which I was born no longer exists.', '~Будинку, у якому я народилася, вже не існує.'],
     ]),
   ], { title: 'Бабусина скриня', lines: [
     ['Ярина', 'Бабусю, що в цій скрині?', 'Grandma, what is in this chest?'],
@@ -592,7 +592,7 @@ C.units.push(
       ['Річ не в ціні, а в принципах.', 'It is not about the price but about principles.', 'It is not about the price, it is about principles.'],
       ['Мабуть, це непорозуміння.', 'I think this is a misunderstanding.', 'It is probably a misunderstanding.', 'This is probably a misunderstanding.'],
       ['Може, я помиляюся, але сумніваюся.', 'Maybe I am wrong, but I doubt it.', 'I may be wrong, but I doubt it.'],
-      ['Хоч би що ти сказав, я не зміню думки.', 'No matter what you say, I will not change my mind.', 'Whatever you say, I will not change my mind.'],
+      ['Хоч би що ти сказав, я не зміню думки.', 'No matter what you say, I will not change my mind.', 'Whatever you say, I will not change my mind.', '~Хоч би що ти сказала, я не зміню думки.'],
     ]),
     L('Finding agreement', [
       ['компроміс', 'compromise'],

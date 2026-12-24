@@ -1,7 +1,7 @@
 // OpenLingo service worker: keeps the app working offline. Files are served from the cache
 // and refreshed from the network in the background, so an update shows on the next visit.
 // tests/validate.mjs checks that FILES lists every script and stylesheet in index.html.
-const V = 'openlingo-8';
+const V = 'openlingo-10';
 const FILES = [
   './',
   'index.html',
@@ -99,7 +99,7 @@ const FILES = [
 ];
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(V).then(c => c.addAll(FILES)));
+  e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));

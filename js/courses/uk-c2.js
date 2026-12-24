@@ -314,7 +314,7 @@ C.units.push(
       ['Коли вона подзвонила, мені камінь з душі впав.', 'When she called, it was a load off my mind.', 'When she rang, it was a weight off my mind.'],
       ['У дідуся золоте серце.', 'Grandpa has a heart of gold.', 'Grandfather has a heart of gold.'],
       ['Врешті мені урвався терпець.', 'In the end I lost my temper.', 'In the end I lost patience.', 'In the end I lost my patience.', 'Finally I lost my temper.', 'Finally I lost patience.'],
-      ['Я не знаходив собі місця, поки ти не подзвонив.', 'I was beside myself until you called.', 'I was restless with worry until you called.'],
+      ['Я не знаходив собі місця, поки ти не подзвонив.', 'I was beside myself until you called.', 'I was restless with worry until you called.', '~Я не знаходила собі місця, поки ти не подзвонив.', '~Я не знаходив собі місця, поки ти не подзвонила.', '~Я не знаходила собі місця, поки ти не подзвонила.'],
     ]),
     L('Idioms of deceit', [
       ['обвести круг пальця', 'to hoodwink', 'to fool', 'to trick'],
@@ -324,7 +324,7 @@ C.units.push(
       ['лити воду', 'to waffle', 'to pad things out'],
     ], [
       ['Не ходи околясом, кажи прямо.', 'Do not beat about the bush, say it straight.', "Don't beat around the bush, say it straight."],
-      ['Я дозволила обвести себе круг пальця.', 'I let myself be tricked.', 'I let myself be duped.', 'I got conned.'],
+      ['Я дозволила обвести себе круг пальця.', 'I let myself be tricked.', 'I let myself be duped.', 'I got conned.', '~Я дозволив обвести себе круг пальця.'],
       ['На іспиті він десять хвилин лив воду.', 'In the exam he waffled for ten minutes.', 'He waffled for ten minutes in the exam.'],
       ['Нас пошили в дурні.', 'They made fools of us.', 'They made a fool of us.', 'We were made fools of.'],
     ]),
@@ -357,7 +357,7 @@ C.units.push(
       ["Звісно, що пам'ятаю!", 'Of course I remember!', 'Yeah, sure I remember!'],
       ['Серйозно? Ти не жартуєш?', 'Seriously? You are not joking?', 'Really? You are not joking?'],
       ['Не парся, впораємося.', "Don't sweat it, we will manage.", 'No worries, we will manage.', 'Do not worry, we will manage.', "Don't stress, we will manage."],
-      ['Я вийшла буквально на хвилинку.', 'I went out for literally one minute.', 'I literally stepped out for a minute.'],
+      ['Я вийшла буквально на хвилинку.', 'I went out for literally one minute.', 'I literally stepped out for a minute.', '~Я вийшов буквально на хвилинку.'],
     ]),
     L('Slang', [
       ['бабло', 'dough (slang)', 'dough', 'cash', 'money'],
@@ -369,7 +369,7 @@ C.units.push(
       ['У мене немає грошей до зарплати.', 'I have no money until payday.', 'I do not have money until payday.', 'I have got no money until payday.', 'I have no cash until payday.'],
       ['Не хвилюйся, я все розрулю.', "Don't worry, I will sort it all out.", 'Do not worry, I will sort everything out.', "Don't worry, I will sort everything out."],
       ['Дядько, який танцює, — це повний крінж.', 'A dancing uncle is a total embarrassment.', 'The dancing uncle is a total embarrassment.'],
-      ['Не заливай, я тебе бачила.', 'Do not fib, I saw you.', "Don't kid me, I saw you.", 'Stop bluffing, I saw you.'],
+      ['Не заливай, я тебе бачила.', 'Do not fib, I saw you.', "Don't kid me, I saw you.", 'Stop bluffing, I saw you.', '~Не заливай, я тебе бачив.'],
       ['Мене це бісить.', 'That annoys me.', 'This annoys me.', 'It annoys me.', 'That drives me mad.', 'It drives me mad.'],
     ]),
     L('Reactions', [
@@ -382,7 +382,7 @@ C.units.push(
       ['Годі, це дрібниця.', 'Come off it, it is no big deal.', 'Enough, it is a trifle.', 'Drop it, it is no big deal.', 'Enough, it is no big deal.'],
       ['Нічого не вдієш, підемо пішки.', 'Oh well, we will walk.', 'Too bad, we will go on foot.'],
       ['Дякую за допомогу! Без проблем.', 'Thanks for the help! No problem.'],
-      ['Офігіти, я зустрів її в Японії!', 'Wow, I met her in Japan!'],
+      ['Офігіти, я зустрів її в Японії!', 'Wow, I met her in Japan!', '~Офігіти, я зустріла її в Японії!'],
       ['Зранку на дорозі був капець.', 'The road was a nightmare this morning.', 'It was a nightmare on the road this morning.'],
     ]),
   ], { title: 'Бабуся в чаті', lines: [

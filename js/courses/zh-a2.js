@@ -54,12 +54,12 @@ C.units.push(
       ['觉得', 'juéde', 'to feel / think', 'to feel', 'to think'],
       ['抽烟', 'chōuyān', 'to smoke'],
     ], [
-      ['我|每天|吃|水果|和|蔬菜。', 'wǒ|měitiān|chī|shuǐguǒ|hé|shūcài', 'I eat fruit and vegetables every day.'],
+      ['我|每天|吃|水果|和|蔬菜。', 'wǒ|měitiān|chī|shuǐguǒ|hé|shūcài', 'I eat fruit and vegetables every day.', 'I eat fruits and vegetables every day.', 'Every day I eat fruit and vegetables.'],
       ['我|一个|星期|运动|三|次。', 'wǒ|yí ge|xīngqī|yùndòng|sān|cì', 'I exercise three times a week.', 'I do sport three times a week.', 'I do sports three times a week.'],
       ['你|觉得|怎么样？', 'nǐ|juéde|zěnmeyàng', 'How do you feel?', 'How are you feeling?', 'What do you think?'],
       ['我|觉得|好|多|了。', 'wǒ|juéde|hǎo|duō|le', 'I feel much better.', 'I feel a lot better.', 'I am feeling much better.'],
       ['散步|对|身体|好。', 'sànbù|duì|shēntǐ|hǎo', 'Walking is good for your health.', 'Walking is good for the body.', 'Walking is good for health.', 'Taking a walk is good for your health.'],
-      ['我|不|抽烟。', 'wǒ|bù|chōuyān', 'I do not smoke.'],
+      ['我|不|抽烟。', 'wǒ|bù|chōuyān', 'I do not smoke.', 'I am a non-smoker.'],
     ]),
   ], { title: '看医生', lines: [
     ['医生', '你好，你哪儿不舒服？', 'Nǐ hǎo, nǐ nǎr bù shūfu?', 'Hello, what is wrong?'],
@@ -120,7 +120,7 @@ C.units.push(
       ['小时', 'xiǎoshí', 'hour'],
     ], [
       ['坐|火车|要|三|个|小时。', 'zuò|huǒchē|yào|sān|ge|xiǎoshí', 'It takes three hours by train.', 'The train takes three hours.', 'By train it takes three hours.'],
-      ['我|需要|签证|吗？', 'wǒ|xūyào|qiānzhèng|ma', 'Do I need a visa?'],
+      ['我|需要|签证|吗？', 'wǒ|xūyào|qiānzhèng|ma', 'Do I need a visa?', 'Will I need a visa?'],
       ['我们|在|边境|等。', 'wǒmen|zài|biānjìng|děng', 'We are waiting at the border.', 'We wait at the border.'],
       ['你|有|北京|地图|吗？', 'nǐ|yǒu|Běijīng|dìtú|ma', 'Do you have a map of Beijing?', 'Have you got a map of Beijing?'],
       ['夏天|这儿|有|很|多|游客。', 'xiàtiān|zhèr|yǒu|hěn|duō|yóukè', 'There are many tourists here in summer.', 'In summer there are many tourists here.', 'There are a lot of tourists here in summer.'],
@@ -183,7 +183,7 @@ C.units.push(
     ], [
       ['我|今天|上|夜班。', 'wǒ|jīntiān|shàng|yèbān', 'I am working the night shift today.', 'Today I am working the night shift.', 'Today I work the night shift.'],
       ['我们|中午|休息。', 'wǒmen|zhōngwǔ|xiūxi', 'We take a break at noon.', 'We rest at noon.', 'We have a break at noon.'],
-      ['我|常常|加班。', 'wǒ|chángcháng|jiābān', 'I often work overtime.'],
+      ['我|常常|加班。', 'wǒ|chángcháng|jiābān', 'I often work overtime.', 'I work overtime often.', 'I frequently work overtime.'],
       ['我|爷爷|已经|退休|了。', 'wǒ|yéye|yǐjīng|tuìxiū|le', 'My grandfather has already retired.', 'My grandfather is retired.', 'My grandpa is retired.', 'My grandpa has already retired.'],
       ['你|几|点|下班？', 'nǐ|jǐ|diǎn|xiàbān', 'What time do you finish work?', 'When do you finish work?', 'What time do you get off work?', 'What time do you leave work?'],
       ['客户|在|办公室|等|你。', 'kèhù|zài|bàngōngshì|děng|nǐ', 'The client is waiting for you in the office.', 'The customer is waiting for you in the office.'],
@@ -307,7 +307,7 @@ C.units.push(
       ['锅', 'guō', 'pot / wok', 'pot', 'wok', 'pan'],
     ], [
       ['把|盘子|放|在|桌子|上。', 'bǎ|pánzi|fàng|zài|zhuōzi|shàng', 'Put the plates on the table.', 'Put the plate on the table.'],
-      ['我|需要|一|把|刀|和|一|把|叉子。', 'wǒ|xūyào|yì|bǎ|dāo|hé|yì|bǎ|chāzi', 'I need a knife and a fork.'],
+      ['我|需要|一|把|刀|和|一|把|叉子。', 'wǒ|xūyào|yì|bǎ|dāo|hé|yì|bǎ|chāzi', 'I need a knife and a fork.', 'I need a knife and fork.'],
       ['你|会|用|筷子|吗？', 'nǐ|huì|yòng|kuàizi|ma', 'Can you use chopsticks?', 'Do you know how to use chopsticks?'],
       ['蛋糕|在|烤箱|里。', 'dàngāo|zài|kǎoxiāng|li', 'The cake is in the oven.'],
       ['喝|汤|要|用|勺子。', 'hē|tāng|yào|yòng|sháozi', 'You eat soup with a spoon.', 'You need a spoon for soup.', 'You need a spoon to eat soup.'],
@@ -338,7 +338,7 @@ C.units.push(
       ['担心', 'dānxīn', 'to worry', 'worried'],
       ['无聊', 'wúliáo', 'boring / bored', 'boring', 'bored'],
     ], [
-      ['你|为什么|难过？', 'nǐ|wèishénme|nánguò', 'Why are you sad?'],
+      ['你|为什么|难过？', 'nǐ|wèishénme|nánguò', 'Why are you sad?', 'How come you are sad?'],
       ['下班|以后|我|很|累。', 'xiàbān|yǐhòu|wǒ|hěn|lèi', 'I am very tired after work.', 'I am tired after work.', 'After work I am very tired.', 'After work I am tired.'],
       ['他|生|我|的|气。', 'tā|shēng|wǒ|de|qì', 'He is angry with me.', 'He is mad at me.', 'He is angry at me.'],
       ['考试|以前|我|有点儿|紧张。', 'kǎoshì|yǐqián|wǒ|yǒudiǎnr|jǐnzhāng', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.', 'Before the exam I am a little nervous.', 'Before the exam I am a bit nervous.'],
@@ -405,7 +405,7 @@ C.units.push(
       ['今天|比|昨天|更|冷。', 'jīntiān|bǐ|zuótiān|gèng|lěng', 'Today is even colder than yesterday.', 'Today is colder than yesterday.', 'It is even colder today than yesterday.', 'It is colder today than yesterday.'],
       ['我|和|妹妹|一样|高。', 'wǒ|hé|mèimei|yíyàng|gāo', 'My younger sister and I are the same height.', 'My sister and I are the same height.', 'I am as tall as my younger sister.', 'I am as tall as my sister.'],
       ['这|条|路|很|长。', 'zhè|tiáo|lù|hěn|cháng', 'This road is very long.', 'This road is long.'],
-      ['公共汽车|太|慢|了。', 'gōnggòng qìchē|tài|màn|le', 'The bus is too slow.'],
+      ['公共汽车|太|慢|了。', 'gōnggòng qìchē|tài|màn|le', 'The bus is too slow.', 'Buses are too slow.'],
     ]),
     L('The most', [
       ['最', 'zuì', 'the most', 'most'],
@@ -420,7 +420,7 @@ C.units.push(
       ['春天|是|最|好看|的|季节。', 'chūntiān|shì|zuì|hǎokàn|de|jìjié', 'Spring is the most beautiful season.', 'Spring is the prettiest season.', 'Spring is the nicest season.', 'Spring is the loveliest season.'],
       ['这|本|书|比|那|本|更|有意思。', 'zhè|běn|shū|bǐ|nà|běn|gèng|yǒu yìsi', 'This book is more interesting than that one.', 'This book is even more interesting than that one.', 'This book is more interesting than that book.'],
       ['今天|网络|很|差。', 'jīntiān|wǎngluò|hěn|chà', 'The internet is very bad today.', 'The internet is bad today.', 'Today the internet is very bad.', 'The connection is very bad today.'],
-      ['他|的|中文|最|好。', 'tā|de|Zhōngwén|zuì|hǎo', 'His Chinese is the best.'],
+      ['他|的|中文|最|好。', 'tā|de|Zhōngwén|zuì|hǎo', 'His Chinese is the best.', 'He speaks the best Chinese.', 'He has the best Chinese.'],
     ]),
     L('Describing places', [
       ['安静', 'ānjìng', 'quiet', 'calm', 'peaceful'],
@@ -494,11 +494,11 @@ C.units.push(
       ['保护', 'bǎohù', 'to protect'],
       ['环境', 'huánjìng', 'environment'],
     ], [
-      ['我们|应该|保护|环境。', 'wǒmen|yīnggāi|bǎohù|huánjìng', 'We should protect the environment.'],
+      ['我们|应该|保护|环境。', 'wǒmen|yīnggāi|bǎohù|huánjìng', 'We should protect the environment.', 'We ought to protect the environment.'],
       ['城市|的|空气|不|好。', 'chéngshì|de|kōngqì|bù|hǎo', 'The air in the city is not good.', 'The city air is not good.', 'The air in the city is bad.'],
       ['不要|乱|扔|垃圾。', 'búyào|luàn|rēng|lājī', 'Do not litter.', 'Do not throw rubbish around.', 'Do not throw trash around.', 'Do not throw garbage around.', 'Do not drop litter.'],
-      ['我们|回收|纸|和|玻璃。', 'wǒmen|huíshōu|zhǐ|hé|bōli', 'We recycle paper and glass.'],
-      ['污染|是|一个|大|问题。', 'wūrǎn|shì|yí ge|dà|wèntí', 'Pollution is a big problem.'],
+      ['我们|回收|纸|和|玻璃。', 'wǒmen|huíshōu|zhǐ|hé|bōli', 'We recycle paper and glass.', 'We are recycling paper and glass.'],
+      ['污染|是|一个|大|问题。', 'wūrǎn|shì|yí ge|dà|wèntí', 'Pollution is a big problem.', 'Pollution is a major problem.', 'Pollution is a large problem.'],
       ['我|喜欢|大|自然。', 'wǒ|xǐhuan|dà|zìrán', 'I love nature.', 'I like nature.'],
     ]),
   ], { title: '去农村过周末', lines: [
@@ -601,7 +601,7 @@ C.units.push(
       ['生日', 'shēngrì', 'birthday'],
       ['出国', 'chūguó', 'to go abroad'],
     ], [
-      ['她|去年|结婚|了。', 'tā|qùnián|jiéhūn|le', 'She got married last year.'],
+      ['她|去年|结婚|了。', 'tā|qùnián|jiéhūn|le', 'She got married last year.', 'She married last year.', 'Last year she got married.'],
       ['他|跟|安娜|结婚|了。', 'tā|gēn|Ānnà|jiéhūn|le', 'He married Anna.', 'He got married to Anna.'],
       ['婚礼|是|在|六月|举行|的。', 'hūnlǐ|shì|zài|liùyuè|jǔxíng|de', 'The wedding was held in June.', 'The wedding was in June.', 'The wedding took place in June.'],
       ['我们|搬|到|北京|了。', 'wǒmen|bān|dào|Běijīng|le', 'We moved to Beijing.', 'We have moved to Beijing.'],

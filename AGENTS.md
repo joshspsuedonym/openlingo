@@ -34,6 +34,7 @@ OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mand
 node tests/validate.mjs   # always; fast
 node tests/modes.mjs      # after app.js, practice, reading, grammar or pack changes
 node tests/e2e.mjs        # after unit changes; slow
+COURSE=es UNITS=1-20 node tests/e2e.mjs   # one part; run several at once to save time
 ```
 
 ## Rules specific to this repo

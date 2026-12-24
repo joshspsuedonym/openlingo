@@ -111,7 +111,7 @@ C.units.push(
       ['допустим', 'let us say (granted)', 'let us say', 'granted', 'suppose'],
     ], [
       ['План дорогой, впрочем, он окупится.', 'The plan is expensive; mind you, it will pay for itself.', 'The plan is expensive, though it will pay off.'],
-      ['Должен признать, что ты отчасти прав.', 'I have to admit that you are partly right.', 'I must admit that you are right to some extent.'],
+      ['Должен признать, что ты отчасти прав.', 'I have to admit that you are partly right.', 'I must admit that you are right to some extent.', '~Должна признать, что ты отчасти прав.', '~Должен признать, что ты отчасти права.', '~Должна признать, что ты отчасти права.'],
       ['Бесспорно, климат влияет на экономику.', 'Indisputably, the climate affects the economy.', 'Undeniably, climate affects the economy.'],
       ['Есть ли у кого-нибудь возражения?', 'Does anyone have any objections?', 'Has anybody got any objections?'],
       ['Как бы мы ни спорили, нам придётся пойти на уступку.', 'However much we argue, we will have to make a concession.', 'No matter how much we argue, we will have to make a concession.'],
@@ -203,7 +203,7 @@ C.units.push(
       ['выражать', 'to express', 'to show'],
     ], [
       ['Стыд часто сильнее страха.', 'Shame is often stronger than fear.', 'Embarrassment is often stronger than fear.'],
-      ['У меня чувство вины, что я не позвонил.', 'I feel guilty that I did not call.', 'I feel guilty for not calling.'],
+      ['У меня чувство вины, что я не позвонил.', 'I feel guilty that I did not call.', 'I feel guilty for not calling.', '~У меня чувство вины, что я не позвонила.'],
       ['Тревожность стала частой среди молодёжи.', 'Anxiety has become common among young people.', 'Anxiety has become frequent among the young.'],
       ['Если подавлять чувства, они вернутся.', 'If you suppress your feelings, they will come back.', 'If you repress feelings, they will return.'],
       ['Детям нужно научиться выражать гнев.', 'Children need to learn to express anger.', 'Children have to learn how to express anger.'],

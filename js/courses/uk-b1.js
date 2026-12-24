@@ -54,7 +54,7 @@ C.units.push(
       ["Меблі приїдуть тільки в п'ятницю.", 'The furniture will not come until Friday.', 'The furniture will only come on Friday.'],
       ['Це тихий район.', 'It is a quiet area.', 'This is a quiet area.'],
       ['Нам ще треба облаштувати кухню.', 'We still have to furnish the kitchen.'],
-      ['Якби я мав більше грошей, я купив би дім.', 'If I had more money, I would buy a house.'],
+      ['Якби я мав більше грошей, я купив би дім.', 'If I had more money, I would buy a house.', '~Якби я мала більше грошей, я купила б дім.'],
     ]),
   ], { title: 'Квартира з видом', lines: [
     ['Рієлторка', 'Ось квартира. Дуже світла!', 'Here is the flat. Very bright!'],
@@ -82,8 +82,8 @@ C.units.push(
       ['конспект', 'notes (from class)', 'notes'],
       ['учень', 'pupil', 'student'],
     ], [
-      ['Я склала іспит на водійські права!', 'I passed my driving test!', 'I passed the driving test!'],
-      ['Я не знаю, чи я склав.', 'I do not know whether I passed.', 'I do not know if I passed.'],
+      ['Я склала іспит на водійські права!', 'I passed my driving test!', 'I passed the driving test!', '~Я склав іспит на водійські права!'],
+      ['Я не знаю, чи я склав.', 'I do not know whether I passed.', 'I do not know if I passed.', '~Я не знаю, чи я склала.'],
       ['Моїм улюбленим предметом була історія.', 'My favourite subject was history.', 'My favorite subject was history.'],
       ['Можна позичити твій конспект?', 'Can I borrow your notes?', 'May I borrow your notes?'],
       ['Учні бояться цього вчителя.', 'The pupils are afraid of this teacher.', 'The students are afraid of that teacher.', 'The pupils are afraid of that teacher.'],
@@ -97,10 +97,10 @@ C.units.push(
       ['рівень', 'level'],
       ["обов'язковий", 'compulsory', 'mandatory', 'obligatory'],
     ], [
-      ['Я записався на курс кулінарії.', 'I signed up for a cooking course.', 'I signed up for a cooking class.'],
+      ['Я записався на курс кулінарії.', 'I signed up for a cooking course.', 'I signed up for a cooking class.', '~Я записалася на курс кулінарії.'],
       ['Заняття відбуваються двічі на тиждень.', 'The classes take place twice a week.', 'Classes take place twice a week.'],
       ['Якого рівня цей курс?', 'What level is this course?'],
-      ['Лекція була така нудна, що я заснула.', 'The lecture was so boring that I fell asleep.'],
+      ['Лекція була така нудна, що я заснула.', 'The lecture was so boring that I fell asleep.', '~Лекція була така нудна, що я заснув.'],
       ["Відвідування обов'язкове.", 'Attendance is compulsory.', 'Attendance is mandatory.'],
     ]),
     L('Learning a language', [
@@ -143,7 +143,7 @@ C.units.push(
       ['гарантія', 'guarantee', 'warranty'],
       ['дірка', 'hole'],
     ], [
-      ['Я хотіла б повернути цей светр.', 'I would like to return this sweater.', 'I would like to return this jumper.'],
+      ['Я хотіла б повернути цей светр.', 'I would like to return this sweater.', 'I would like to return this jumper.', '~Я хотів би повернути цей светр.'],
       ['У мене немає чека.', 'I do not have the receipt.', 'I do not have a receipt.'],
       ['Можна обміняти його на більший?', 'Can I exchange it for a bigger one?', 'Can I exchange it for a larger one?'],
       ['У рукаві дірка.', 'There is a hole in the sleeve.'],
@@ -163,7 +163,7 @@ C.units.push(
       ['Я вже місяць чекаю на відповідь.', 'I have been waiting for an answer for a month.', 'I have been waiting for a reply for a month.'],
       ['Мені пообіцяли повернути гроші.', 'They promised me a refund.'],
       ['Я втрачаю терпіння.', 'I am losing my patience.', 'I am losing patience.'],
-      ['Я незадоволена цією послугою.', 'I am dissatisfied with this service.', 'I am unhappy with this service.'],
+      ['Я незадоволена цією послугою.', 'I am dissatisfied with this service.', 'I am unhappy with this service.', '~Я незадоволений цією послугою.'],
     ]),
     L('Shopping online', [
       ['замовити', 'to order'],
@@ -173,7 +173,7 @@ C.units.push(
       ['знижка', 'discount', 'reduction'],
       ['безкоштовно', 'for free', 'free'],
     ], [
-      ['Я замовив книгу, а отримав лампу.', 'I ordered a book and got a lamp.', 'I ordered a book but got a lamp.'],
+      ['Я замовив книгу, а отримав лампу.', 'I ordered a book and got a lamp.', 'I ordered a book but got a lamp.', '~Я замовила книгу, а отримала лампу.'],
       ['Доставка безкоштовна.', 'Delivery is free.'],
       ['Замовлення відправлено вчора.', 'The order was sent yesterday.'],
       ['У моєму кошику три речі.', 'I have three things in my basket.', 'I have three things in my cart.'],
@@ -221,7 +221,7 @@ C.units.push(
     ], [
       ['Ми сваримося через дурниці.', 'We argue about silly things.', 'We argue about nonsense.'],
       ['Це не моя вина.', 'It is not my fault.'],
-      ['Вибач, я не хотів тебе образити.', 'I am sorry, I did not want to offend you.', 'Sorry, I did not mean to offend you.', 'I am sorry, I did not mean to offend you.'],
+      ['Вибач, я не хотів тебе образити.', 'I am sorry, I did not want to offend you.', 'Sorry, I did not mean to offend you.', 'I am sorry, I did not mean to offend you.', '~Вибач, я не хотіла тебе образити.'],
       ['Вони не розмовляють одне з одним уже рік.', 'They have not spoken to each other for a year.', 'They have not talked to each other for a year.'],
       ['Зрештою вони помирилися.', 'In the end they made up.', 'They finally made up.'],
       ['Я ніколи йому цього не пробачу.', 'I will never forgive him for that.', 'I will never forgive him for this.'],
@@ -234,7 +234,7 @@ C.units.push(
       ['довіряти', 'to trust'],
       ['ревнивий', 'jealous'],
     ], [
-      ['Я закохався з першого погляду.', 'I fell in love at first sight.', 'It was love at first sight.'],
+      ['Я закохався з першого погляду.', 'I fell in love at first sight.', 'It was love at first sight.', '~Я закохалася з першого погляду.'],
       ['Я тебе кохаю.', 'I love you.'],
       ['Вони разом уже десять років.', 'They have been together for ten years.'],
       ['Вона йому не довіряє.', 'She does not trust him.'],
@@ -357,7 +357,7 @@ C.units.push(
       ['дозвіл', 'permit', 'permission'],
     ], [
       ['Тут не можна паркуватися.', 'You may not park here.', 'Parking is not allowed here.', 'You are not allowed to park here.'],
-      ['Я отримала штраф за швидкість.', 'I got a speeding ticket.', 'I got a fine for speeding.'],
+      ['Я отримала штраф за швидкість.', 'I got a speeding ticket.', 'I got a fine for speeding.', '~Я отримав штраф за швидкість.'],
       ['У вас є водійські права?', 'Do you have a driving licence?', "Do you have a driver's license?"],
       ['Потрібен дозвіл на будівництво.', 'A building permit is needed.', 'You need a building permit.'],
       ['Правила змінюються щороку.', 'The regulations change every year.', 'The rules change every year.'],
@@ -422,7 +422,7 @@ C.units.push(
       ["Я віддам тобі в п'ятницю.", 'I will pay you back on Friday.', 'I will give it back to you on Friday.'],
       ['У нас кредит на тридцять років.', 'We have a thirty-year mortgage.', 'We have a thirty-year loan.', 'We have a loan for thirty years.'],
       ['Він купив телевізор у кредит.', 'He bought the television on credit.', 'He bought a television on credit.', 'He bought a TV on credit.', 'He bought the TV on credit.'],
-      ['Я нарешті віддав борги.', 'I have finally paid off my debts.', 'I finally paid off my debts.'],
+      ['Я нарешті віддав борги.', 'I have finally paid off my debts.', 'I finally paid off my debts.', '~Я нарешті віддала борги.'],
       ['Хто платить рахунки?', 'Who pays the bills?'],
     ]),
   ], { title: 'Скарб', lines: [
@@ -465,10 +465,10 @@ C.units.push(
       ['кинути', 'to throw / to quit', 'to throw', 'to quit'],
       ['хоробрий', 'brave', 'courageous'],
     ], [
-      ['Що б ти зробив, якби виграв мільйон?', 'What would you do if you won a million?'],
-      ['Я кинула б роботу й поїхала до Японії.', 'I would quit my job and go to Japan.'],
-      ['Якби я був хоробріший, я сказав би їй правду.', 'If I were braver, I would tell her the truth.'],
-      ['На твоєму місці я б почекала.', 'In your place I would wait.', 'If I were you, I would wait.'],
+      ['Що б ти зробив, якби виграв мільйон?', 'What would you do if you won a million?', '~Що б ти зробила, якби виграла мільйон?'],
+      ['Я кинула б роботу й поїхала до Японії.', 'I would quit my job and go to Japan.', '~Я кинув би роботу й поїхав до Японії.'],
+      ['Якби я був хоробріший, я сказав би їй правду.', 'If I were braver, I would tell her the truth.', '~Якби я була хоробріша, я сказала б їй правду.'],
+      ['На твоєму місці я б почекала.', 'In your place I would wait.', 'If I were you, I would wait.', '~На твоєму місці я б почекав.'],
       ['Якби не дощ, ми пішли б гуляти.', 'If it were not for the rain, we would go for a walk.'],
     ]),
     L('The future', [
@@ -479,7 +479,7 @@ C.units.push(
       ['стати', 'to become / to stay', 'to become', 'to stay'],
       ['намір', 'intention'],
     ], [
-      ['Я хочу, щоб ти була щаслива.', 'I want you to be happy.'],
+      ['Я хочу, щоб ти була щаслива.', 'I want you to be happy.', '~Я хочу, щоб ти був щасливий.'],
       ['Ким ти хочеш стати?', 'What do you want to be?', 'What do you want to become?'],
       ['Вона досягла своєї мети.', 'She achieved her goal.', 'She has achieved her goal.', 'She reached her goal.'],
       ['Ми прийняли важке рішення.', 'We made a difficult decision.', 'We made a hard decision.', 'We have made a difficult decision.'],
@@ -512,7 +512,7 @@ C.units.push(
       ['рятувати', 'to rescue', 'to save'],
     ], [
       ['Він зламав руку на лижах.', 'He broke his arm skiing.', 'He broke his arm while skiing.'],
-      ['Я впала на льоду.', 'I fell on the ice.', 'I slipped on the ice.'],
+      ['Я впала на льоду.', 'I fell on the ice.', 'I slipped on the ice.', '~Я впав на льоду.'],
       ["Швидка приїхала через п'ять хвилин.", 'The ambulance came after five minutes.', 'The ambulance arrived after five minutes.'],
       ['На щастя, ніхто не постраждав.', 'Fortunately nobody was hurt.', 'Luckily no one was injured.', 'Fortunately nobody was injured.'],
       ['Пожежники врятували кота з вогню.', 'The firefighters rescued a cat from the fire.', 'The firefighters saved a cat from the fire.'],
@@ -525,11 +525,11 @@ C.units.push(
       ['виявитися', 'to turn out'],
       ['неймовірний', 'incredible', 'amazing'],
     ], [
-      ['Коли я повернувся, двері були відчинені.', 'When I came back, the door was open.', 'When I got back, the door was open.'],
+      ['Коли я повернувся, двері були відчинені.', 'When I came back, the door was open.', 'When I got back, the door was open.', '~Коли я повернулася, двері були відчинені.'],
       ['Виявилося, що це був вітер.', 'It turned out that it was the wind.', 'It turned out to be the wind.'],
       ['Мій гаманець зник.', 'My wallet disappeared.', 'My wallet has disappeared.'],
       ['Ми почули дивний звук.', 'We heard a strange sound.', 'We heard a strange noise.'],
-      ["Я була здивована, що ти мене пам'ятаєш.", 'I was surprised that you remembered me.', 'I was surprised that you remember me.'],
+      ["Я була здивована, що ти мене пам'ятаєш.", 'I was surprised that you remembered me.', 'I was surprised that you remember me.', "~Я був здивований, що ти мене пам'ятаєш."],
     ]),
     L('What people said', [
       ['сказати', 'to say / to tell (once)', 'to say', 'to tell'],
@@ -541,9 +541,9 @@ C.units.push(
     ], [
       ['Він сказав, що хворий.', 'He said that he was ill.', 'He said he was sick.', 'He said he was ill.'],
       ['Вона запитала мене, де я живу.', 'She asked me where I lived.', 'She asked me where I live.'],
-      ['Мама сказала, щоб я її почекав.', 'Mum told me to wait for her.'],
+      ['Мама сказала, щоб я її почекав.', 'Mum told me to wait for her.', '~Мама сказала, щоб я її почекала.'],
       ['Нікому не кажи, це таємниця.', 'Do not tell anyone, it is a secret.', "Don't tell anyone, it is a secret."],
-      ['Я знала, що ти брешеш.', 'I knew that you were lying.', 'I knew you were lying.'],
+      ['Я знала, що ти брешеш.', 'I knew that you were lying.', 'I knew you were lying.', '~Я знав, що ти брешеш.'],
     ]),
   ], { title: 'Хто в саду?', lines: [
     ['Зоряна', 'Учора вночі я почула кроки в саду.', 'Last night I heard footsteps in the garden.'],
@@ -585,7 +585,7 @@ C.units.push(
       ['підтримка', 'support'],
       ['перебільшувати', 'to exaggerate', 'exaggerate'],
     ], [
-      ['Ти впораєшся, я впевнена.', 'You will manage, I am sure.', 'You will cope, I am sure.'],
+      ['Ти впораєшся, я впевнена.', 'You will manage, I am sure.', 'You will cope, I am sure.', '~Ти впораєшся, я впевнений.'],
       ['Мені треба трохи спокою.', 'I need a little peace.', 'I need some peace.', 'I need some peace and quiet.'],
       ['Розмова з другом допомагає від стресу.', 'Talking to a friend helps with stress.'],
       ['Не перебільшуй, це просто дощ.', 'Do not exaggerate, it is only rain.', "Don't exaggerate, it is only rain."],
