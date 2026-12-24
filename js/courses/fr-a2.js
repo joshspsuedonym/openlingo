@@ -340,9 +340,9 @@ C.units.push(
       ['surpris', 'surprised'],
     ], [
       ['Pourquoi tu es triste ?', 'Why are you sad?', 'How come you are sad?'],
-      ['Je suis fatiguée après le travail.', 'I am tired after work.', 'After work I am tired.'],
+      ['Je suis fatiguée après le travail.', 'I am tired after work.', 'After work I am tired.', '~Je suis fatigué après le travail.'],
       ['Il est fâché contre moi.', 'He is angry with me.', 'He is mad at me.', 'He is angry at me.', 'He is cross with me.'],
-      ["Je suis un peu stressé avant l'examen.", 'I am a little stressed before the exam.', 'I am a bit stressed before the exam.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.'],
+      ["Je suis un peu stressé avant l'examen.", 'I am a little stressed before the exam.', 'I am a bit stressed before the exam.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.', "~Je suis un peu stressée avant l'examen."],
       ['Les enfants sont très contents.', 'The children are very happy.', 'The kids are very happy.', 'The children are very pleased.'],
       ['Ce film est ennuyeux.', 'This film is boring.', 'This movie is boring.'],
     ]),
@@ -587,9 +587,9 @@ C.units.push(
       ['jouet', 'toy'],
       ['se souvenir', 'to remember'],
     ], [
-      ['Je suis né à Marseille.', 'I was born in Marseille.', 'I was born in Marseilles.'],
+      ['Je suis né à Marseille.', 'I was born in Marseille.', 'I was born in Marseilles.', '~Je suis née à Marseille.'],
       ["J'ai grandi à la campagne.", 'I grew up in the countryside.', 'I grew up in the country.'],
-      ["Quand j'étais petit, j'adorais le football.", 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was a child, I loved football.', 'When I was little, I loved soccer.'],
+      ["Quand j'étais petit, j'adorais le football.", 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was a child, I loved football.', 'When I was little, I loved soccer.', "~Quand j'étais petite, j'adorais le football."],
       ['Tu te souviens de notre école ?', 'Do you remember our school?', 'Do you recall our school?'],
       ["J'avais beaucoup de jouets.", 'I had a lot of toys.', 'I had many toys.', 'I had lots of toys.', 'I used to have a lot of toys.'],
       ["J'ai eu une enfance heureuse.", 'I had a happy childhood.', 'My childhood was happy.'],

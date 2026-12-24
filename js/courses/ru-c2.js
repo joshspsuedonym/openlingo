@@ -35,7 +35,7 @@ C.units.push(
     ], [
       ['Он не понял иронии и обиделся.', 'He did not get the irony and took offence.', 'He missed the irony and was offended.'],
       ['В её голосе слышалась лёгкая насмешка.', 'A slight mockery could be heard in her voice.', 'There was a hint of mockery in her voice.'],
-      ['Не будь таким язвительным, я просто спросил.', 'Do not be so caustic, I was only asking.', 'Do not be so snide, I just asked.'],
+      ['Не будь таким язвительным, я просто спросил.', 'Do not be so caustic, I was only asking.', 'Do not be so snide, I just asked.', '~Не будь таким язвительным, я просто спросила.', '~Не будь такой язвительной, я просто спросил.', '~Не будь такой язвительной, я просто спросила.'],
       ['Это не нужно понимать буквально, только в переносном смысле.', 'That should not be taken literally, only figuratively.', 'You should not take this literally, only in a figurative sense.'],
     ]),
     L('Understatement', [
@@ -292,7 +292,7 @@ C.units.push(
       ['на волосок', 'by a hair’s breadth', 'by a hair'],
       ['дыбом', 'on end', 'upright'],
     ], [
-      ['Когда я узнал, что он жив, у меня камень с души свалился.', 'When I learned that he was alive, a weight was lifted from my mind.', 'When I found out he was alive, a stone fell from my soul.'],
+      ['Когда я узнал, что он жив, у меня камень с души свалился.', 'When I learned that he was alive, a weight was lifted from my mind.', 'When I found out he was alive, a stone fell from my soul.', '~Когда я узнала, что он жив, у меня камень с души свалился.'],
       ['От этой музыки у меня мурашки по коже.', 'This music gives me goosebumps.', 'This music sends shivers down my spine.'],
       ['Он был на волосок от смерти.', 'He was within a hair’s breadth of death.', 'He came within a hair of dying.'],
       ['У меня волосы встали дыбом.', 'My hair stood on end.', 'My hair stood up on end.'],
@@ -337,7 +337,7 @@ C.units.push(
       ['Короче, мы опоздали на поезд.', 'Long story short, we missed the train.', 'Anyway, we missed the train.'],
       ['Подожди, щас приду.', 'Wait, I will be there in a sec.', 'Hang on, I am coming right now.'],
       ['Чё ты так смотришь?', 'What are you looking at me like that for?', 'Why are you looking at me like that?'],
-      ['Забыл? Да ничё, бывает.', 'You forgot? It is OK, it happens.', 'You forgot? Not a big deal, it happens.'],
+      ['Забыл? Да ничё, бывает.', 'You forgot? It is OK, it happens.', 'You forgot? Not a big deal, it happens.', '~Забыла? Да ничё, бывает.'],
     ]),
     L('Slang', [
       ['бабки', 'cash (slang)', 'cash', 'dough'],
@@ -360,8 +360,8 @@ C.units.push(
       ['баян', 'old news (stale joke)', 'old news', 'stale joke'],
     ], [
       ['Ой, больно!', 'Ouch, that hurts!', 'Oh, it hurts!'],
-      ['Ничего себе! Ты сам это сделал?', 'Wow! Did you do that yourself?', 'No way! Did you make this yourself?'],
-      ['Блин, я забыл ключи.', 'Damn, I forgot the keys.', 'Darn, I have forgotten my keys.'],
+      ['Ничего себе! Ты сам это сделал?', 'Wow! Did you do that yourself?', 'No way! Did you make this yourself?', '~Ничего себе! Ты сама это сделала?'],
+      ['Блин, я забыл ключи.', 'Damn, I forgot the keys.', 'Darn, I have forgotten my keys.', '~Блин, я забыла ключи.'],
       ['Реально? Не могу поверить.', 'Seriously? I cannot believe it.', 'Really? I cannot believe it.'],
       ['Этот анекдот — баян.', 'That joke is old news.', 'That joke is stale.'],
     ]),
@@ -488,10 +488,10 @@ C.units.push(
       ['как-никак', 'after all (when all is said)', 'when all is said and done'],
     ], [
       ['Пожалуй, я с тобой соглашусь.', 'I suppose I will agree with you.', 'Perhaps I will agree with you.'],
-      ['Именно это я и хотел сказать.', 'That is precisely what I wanted to say.', 'That is exactly what I meant to say.'],
+      ['Именно это я и хотел сказать.', 'That is precisely what I wanted to say.', 'That is exactly what I meant to say.', '~Именно это я и хотела сказать.'],
       ['Даже он не знал ответа, а я тем более.', 'Even he did not know the answer, let alone me.', 'Not even he knew the answer, much less me.'],
-      ['Я лишь теперь понимаю, что ты имел в виду.', 'Only now do I understand what you meant.', 'I am only now realising what you meant.'],
-      ['Всё-таки он лучше, чем я ожидал.', 'He is better than I expected, after all.', 'He is nevertheless better than I expected.'],
+      ['Я лишь теперь понимаю, что ты имел в виду.', 'Only now do I understand what you meant.', 'I am only now realising what you meant.', '~Я лишь теперь понимаю, что ты имела в виду.'],
+      ['Всё-таки он лучше, чем я ожидал.', 'He is better than I expected, after all.', 'He is nevertheless better than I expected.', '~Всё-таки он лучше, чем я ожидала.'],
     ]),
     L('Register', [
       ['к сожалению', 'unfortunately', 'regrettably'],

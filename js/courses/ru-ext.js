@@ -86,7 +86,7 @@ const L3 = [
       ['Музей не работает в понедельник.', 'The museum is closed on Monday.', 'The museum is closed on Mondays.', 'The museum is not open on Monday.'],
       ['Мы работаем с понедельника до пятницы.', 'We work from Monday to Friday.', 'We work Monday to Friday.'],
       ['Здесь сто человек.', 'There are a hundred people here.', 'There are one hundred people here.', 'There are 100 people here.'],
-      ['В среду я свободен.', 'On Wednesday I am free.', 'I am free on Wednesday.'],
+      ['В среду я свободен.', 'On Wednesday I am free.', 'I am free on Wednesday.', '~В среду я свободна.'],
     ],
   },
   {
@@ -380,11 +380,11 @@ C.units.push(
           ['смотреть', 'to watch', 'to look'],
         ],
         sents: [
-          ['Я съел яблоко.', 'I ate an apple.', 'I have eaten an apple.'],
+          ['Я съел яблоко.', 'I ate an apple.', 'I have eaten an apple.', '~Я съела яблоко.'],
           ['Вчера он работал.', 'He worked yesterday.', 'Yesterday he worked.'],
           ['Мы смотрели фильм.', 'We watched a film.', 'We watched a movie.', 'We were watching a movie.', 'We were watching a film.'],
           ['Она поехала в Париж.', 'She went to Paris.', 'She has gone to Paris.'],
-          ['Я уже закончил.', 'I have already finished.', 'I already finished.'],
+          ['Я уже закончил.', 'I have already finished.', 'I already finished.', '~Я уже закончила.'],
           ['На прошлой неделе они остались дома.', 'Last week they stayed at home.', 'They stayed at home last week.', 'They stayed home last week.', 'Last week they stayed home.'],
         ],
       },
@@ -419,7 +419,7 @@ C.units.push(
           ['самолёт', 'plane', 'airplane'],
         ],
         sents: [
-          ['Я забронировал номер.', 'I booked a room.', 'I have booked a room.', 'I reserved a room.'],
+          ['Я забронировал номер.', 'I booked a room.', 'I have booked a room.', 'I reserved a room.', '~Я забронировала номер.'],
           ['Где мой паспорт?', 'Where is my passport?'],
           ['Чемодан тяжёлый.', 'The suitcase is heavy.'],
           ['Мы идём на пляж.', 'We are going to the beach.', 'We go to the beach.'],

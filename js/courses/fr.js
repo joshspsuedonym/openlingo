@@ -66,7 +66,7 @@ window.OL_COURSES.fr = {
           sents: [
             ["Je m'appelle Paul.", 'My name is Paul.', 'I am called Paul.'],
             ["Comment tu t'appelles ?", 'What is your name?', 'What are you called?'],
-            ['Je suis étudiant.', 'I am a student.'],
+            ['Je suis étudiant.', 'I am a student.', '~Je suis étudiante.'],
             ['Elle est étudiante.', 'She is a student.'],
             ['Enchanté !', 'Nice to meet you!', 'Pleased to meet you!', 'Delighted!'],
             ['Et toi ?', 'And you?', 'What about you?'],
@@ -84,7 +84,7 @@ window.OL_COURSES.fr = {
             ['ville', 'city', 'town'],
           ],
           sents: [
-            ['Je suis français.', 'I am French.'],
+            ['Je suis français.', 'I am French.', '~Je suis française.'],
             ['Elle est américaine.', 'She is American.'],
             ["J'habite à Paris.", 'I live in Paris.', 'I am living in Paris.'],
             ['Tu habites où ?', 'Where do you live?', 'Where are you living?'],

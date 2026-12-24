@@ -38,7 +38,7 @@ C.units.push(
       ['кашель', 'cough'],
       ['больница', 'hospital'],
     ], [
-      ['Я болен.', 'I am ill.', 'I am sick.'],
+      ['Я болен.', 'I am ill.', 'I am sick.', '~Я больна.'],
       ['У меня температура.', 'I have a temperature.', 'I have a fever.'],
       ['Мне нужен врач.', 'I need a doctor.', 'I need to see a doctor.'],
       ['Аптека рядом с больницей.', 'The pharmacy is next to the hospital.', 'The pharmacy is near the hospital.', 'The chemist is next to the hospital.'],
@@ -101,7 +101,7 @@ C.units.push(
       ['полотенце', 'towel'],
     ], [
       ['У меня бронь на имя Петров.', 'I have a booking under the name Petrov.', 'I have a reservation under the name Petrov.', 'I have a reservation in the name of Petrov.'],
-      ['Я хотел бы номер на две ночи.', 'I would like a room for two nights.', 'I would like to have a room for two nights.', 'I want a room for two nights.'],
+      ['Я хотел бы номер на две ночи.', 'I would like a room for two nights.', 'I would like to have a room for two nights.', 'I want a room for two nights.', '~Я хотела бы номер на две ночи.'],
       ['Номер на третьем этаже.', 'The room is on the third floor.'],
       ['Лифт рядом с ресепшеном.', 'The lift is next to reception.', 'The elevator is next to reception.', 'The lift is next to the reception.', 'The elevator is next to the front desk.'],
       ['Завтрак включён?', 'Is breakfast included?', 'Is the breakfast included?'],
@@ -163,10 +163,10 @@ C.units.push(
       ['безработный', 'unemployed'],
     ], [
       ['Я ищу работу.', 'I am looking for a job.', 'I am looking for work.'],
-      ['Я видел объявление в интернете.', 'I saw an ad on the internet.', 'I saw an advert on the internet.', 'I saw an ad online.', 'I saw an advert online.'],
+      ['Я видел объявление в интернете.', 'I saw an ad on the internet.', 'I saw an advert on the internet.', 'I saw an ad online.', 'I saw an advert online.', '~Я видела объявление в интернете.'],
       ['У вас есть опыт?', 'Do you have experience?', 'Do you have any experience?'],
       ['Завтра у меня собеседование.', 'Tomorrow I have a job interview.', 'I have a job interview tomorrow.', 'Tomorrow I have an interview.', 'I have an interview tomorrow.'],
-      ['Я отправил резюме.', 'I sent my CV.', 'I sent my resume.', 'I have sent my CV.', 'I sent the CV.'],
+      ['Я отправил резюме.', 'I sent my CV.', 'I sent my resume.', 'I have sent my CV.', 'I sent the CV.', '~Я отправила резюме.'],
       ['Мой брат безработный.', 'My brother is unemployed.', 'My brother is out of work.', 'My brother does not have a job.'],
     ]),
     L('A working day', [
@@ -211,7 +211,7 @@ C.units.push(
     ], [
       ['Где ближайший банкомат?', 'Where is the nearest cash machine?', 'Where is the nearest ATM?', 'Where is the nearest cashpoint?'],
       ['Я хочу открыть счёт.', 'I want to open an account.', 'I would like to open an account.', 'I want to open a bank account.'],
-      ['Я потерял карточку.', 'I lost my card.', 'I have lost my card.'],
+      ['Я потерял карточку.', 'I lost my card.', 'I have lost my card.', '~Я потеряла карточку.'],
       ['Где можно обменять деньги?', 'Where can I exchange money?', 'Where can I change money?', 'Where can you exchange money?'],
       ['Какой сегодня курс евро?', 'What is the euro exchange rate today?', 'What is the exchange rate for the euro today?'],
       ['Банк работает до шести.', 'The bank is open until six.', 'The bank works until six.'],
@@ -335,11 +335,11 @@ C.units.push(
       ['скучный', 'boring'],
       ['удивлённый', 'surprised'],
     ], [
-      ['Почему ты грустный?', 'Why are you sad?', 'How come you are sad?'],
-      ['Я устала после работы.', 'I am tired after work.', 'After work I am tired.'],
+      ['Почему ты грустный?', 'Why are you sad?', 'How come you are sad?', '~Почему ты грустная?'],
+      ['Я устала после работы.', 'I am tired after work.', 'After work I am tired.', '~Я устал после работы.'],
       ['Он злится на меня.', 'He is angry with me.', 'He is mad at me.', 'He is angry at me.'],
       ['Я немного волнуюсь перед экзаменом.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.'],
-      ['Я рад тебя видеть.', 'I am glad to see you.', 'I am happy to see you.', 'Glad to see you.'],
+      ['Я рад тебя видеть.', 'I am glad to see you.', 'I am happy to see you.', 'Glad to see you.', '~Я рада тебя видеть.'],
       ['Этот фильм скучный.', 'This film is boring.', 'This movie is boring.'],
     ]),
     L('Opinions', [
@@ -351,8 +351,8 @@ C.units.push(
       ['может быть', 'maybe', 'perhaps'],
     ], [
       ['Я думаю, что это хорошая идея.', 'I think that is a good idea.', 'I think it is a good idea.', 'I think that it is a good idea.'],
-      ['Я с тобой согласен.', 'I agree with you.', 'I am in agreement with you.', '=Я согласен с тобой.'],
-      ['Я не согласна.', 'I do not agree.', 'I disagree.'],
+      ['Я с тобой согласен.', 'I agree with you.', 'I am in agreement with you.', '=Я согласен с тобой.', '~Я с тобой согласна.', '~Я согласна с тобой.'],
+      ['Я не согласна.', 'I do not agree.', 'I disagree.', '~Я не согласен.'],
       ['Мне нравится этот город.', 'I like this city.', 'I like this town.', '=Этот город мне нравится.'],
       ['Какое твоё мнение?', 'What is your opinion?', 'What do you think?'],
       ['Может быть, ты прав.', 'Maybe you are right.', 'Perhaps you are right.'],
@@ -367,7 +367,7 @@ C.units.push(
     ], [
       ['Почему ты учишь русский?', 'Why are you learning Russian?', 'Why do you learn Russian?', 'Why do you study Russian?', 'Why are you studying Russian?'],
       ['Я учу русский, потому что люблю Москву.', 'I am learning Russian because I love Moscow.', 'I learn Russian because I love Moscow.', 'I am learning Russian because I like Moscow.'],
-      ['Я остаюсь дома, так как я болен.', 'I am staying at home because I am ill.', 'I am staying home because I am sick.', 'I am staying at home because I am sick.', 'I am staying home because I am ill.', 'I am staying at home since I am ill.'],
+      ['Я остаюсь дома, так как я болен.', 'I am staying at home because I am ill.', 'I am staying home because I am sick.', 'I am staying at home because I am sick.', 'I am staying home because I am ill.', 'I am staying at home since I am ill.', '~Я остаюсь дома, так как я больна.'],
       ['Если будет дождь, мы пойдём в кино.', 'If it rains, we will go to the cinema.', 'If it rains, we will go to the movies.', 'If it rains, we go to the cinema.', 'If it rains, we go to the movies.'],
       ['Хотя холодно, я иду гулять.', 'Although it is cold, I am going for a walk.', 'Even though it is cold, I am going for a walk.', 'Although it is cold, I go for a walk.'],
       ['Уже поздно, поэтому я иду домой.', 'It is already late, so I am going home.', 'It is late, so I am going home.', 'It is already late, so I go home.'],
@@ -523,11 +523,11 @@ C.units.push(
       ['батарея', 'battery'],
     ], [
       ['Позвони мне вечером.', 'Call me in the evening.', 'Call me tonight.', 'Call me this evening.', 'Phone me in the evening.', 'Ring me in the evening.'],
-      ['Я отправил тебе сообщение.', 'I sent you a message.', 'I sent you a text.', 'I have sent you a message.'],
+      ['Я отправил тебе сообщение.', 'I sent you a message.', 'I sent you a text.', 'I have sent you a message.', '~Я отправила тебе сообщение.'],
       ['Какой у тебя номер телефона?', 'What is your phone number?', 'What is your telephone number?'],
       ['У меня села батарея.', 'My battery is dead.', 'My battery is flat.', 'My battery has died.', 'My battery ran out.'],
       ['У тебя есть зарядка?', 'Do you have a charger?', 'Have you got a charger?'],
-      ['Я потерял мобильный.', 'I lost my mobile.', 'I lost my phone.', 'I lost my cell phone.', 'I lost my mobile phone.', 'I have lost my phone.'],
+      ['Я потерял мобильный.', 'I lost my mobile.', 'I lost my phone.', 'I lost my cell phone.', 'I lost my mobile phone.', 'I have lost my phone.', '~Я потеряла мобильный.'],
     ]),
     L('The internet', [
       ['интернет', 'internet'],
@@ -542,7 +542,7 @@ C.units.push(
       ['Я покупаю билеты на сайте.', 'I buy tickets on the website.', 'I buy tickets through the website.', 'I buy tickets via the website.'],
       ['Скачай это приложение.', 'Download this app.', 'Download this application.'],
       ['Здесь нет интернета.', 'There is no internet here.', 'There is no internet connection here.', 'There is not any internet here.'],
-      ['Я забыл пароль.', 'I forgot my password.', 'I forgot the password.', 'I have forgotten my password.'],
+      ['Я забыл пароль.', 'I forgot my password.', 'I forgot the password.', 'I have forgotten my password.', '~Я забыла пароль.'],
     ]),
     L('The news', [
       ['новости', 'news'],
@@ -555,7 +555,7 @@ C.units.push(
       ['Я смотрю новости каждый вечер.', 'I watch the news every evening.', 'I watch the news every night.'],
       ['Папа читает газету за завтраком.', 'Dad reads the newspaper at breakfast.', 'Dad reads the newspaper over breakfast.', 'Dad is reading the newspaper at breakfast.'],
       ['Что сегодня по телевизору?', 'What is on TV today?', 'What is on television today?'],
-      ['Я прочитал интересную статью.', 'I read an interesting article.', 'I have read an interesting article.'],
+      ['Я прочитал интересную статью.', 'I read an interesting article.', 'I have read an interesting article.', '~Я прочитала интересную статью.'],
       ['Эта передача смешная.', 'This show is funny.', 'This programme is funny.', 'This program is funny.'],
       ['Её сестра журналистка.', 'Her sister is a journalist.', 'Her sister is a reporter.'],
     ]),
@@ -583,9 +583,9 @@ C.units.push(
       ['игрушка', 'toy'],
       ['помнить', 'to remember'],
     ], [
-      ['Я родился в Казани.', 'I was born in Kazan.'],
-      ['Я выросла в деревне.', 'I grew up in a village.', 'I grew up in the countryside.', 'I grew up in the country.'],
-      ['Когда я был маленьким, я любил футбол.', 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was little, I liked football.', 'When I was a child, I loved football.'],
+      ['Я родился в Казани.', 'I was born in Kazan.', '~Я родилась в Казани.'],
+      ['Я выросла в деревне.', 'I grew up in a village.', 'I grew up in the countryside.', 'I grew up in the country.', '~Я вырос в деревне.'],
+      ['Когда я был маленьким, я любил футбол.', 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was little, I liked football.', 'When I was a child, I loved football.', '~Когда я была маленькой, я любила футбол.'],
       ['Ты помнишь нашу школу?', 'Do you remember our school?', 'Do you recall our school?'],
       ['У меня было много игрушек.', 'I had a lot of toys.', 'I had many toys.', 'I had lots of toys.'],
       ['У меня было счастливое детство.', 'I had a happy childhood.', 'My childhood was happy.'],
@@ -613,11 +613,11 @@ C.units.push(
       ['прошлое', 'the past', 'past'],
       ['назад', 'ago / back', 'ago', 'back'],
     ], [
-      ['Раньше я курил, а теперь не курю.', 'I used to smoke, but now I do not smoke.', 'I used to smoke, but now I do not.', 'I used to smoke, and now I do not smoke.'],
+      ['Раньше я курил, а теперь не курю.', 'I used to smoke, but now I do not smoke.', 'I used to smoke, but now I do not.', 'I used to smoke, and now I do not smoke.', '~Раньше я курила, а теперь не курю.'],
       ['Город сильно изменился.', 'The city has changed a lot.', 'The town has changed a lot.', 'The city changed a lot.'],
       ['Жизнь была труднее.', 'Life was harder.', 'Life was more difficult.'],
       ['Это хорошее воспоминание.', 'That is a good memory.', 'That is a nice memory.', 'This is a good memory.', 'It is a good memory.'],
-      ['Десять лет назад я жил в Германии.', 'Ten years ago I lived in Germany.', 'I lived in Germany ten years ago.'],
+      ['Десять лет назад я жил в Германии.', 'Ten years ago I lived in Germany.', 'I lived in Germany ten years ago.', '~Десять лет назад я жила в Германии.'],
       ['Я не думаю о прошлом.', 'I do not think about the past.'],
     ]),
   ], { title: 'Старая фотография', lines: [

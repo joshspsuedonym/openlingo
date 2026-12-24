@@ -1,7 +1,7 @@
 {
   "name": "OpenLingo",
   "short_name": "OpenLingo",
-  "description": "Free courses in Serbian, Russian, Chinese, French and Spanish, from A1 to C2, with no account.",
+  "description": "Free courses in Serbian, Russian, Chinese, French, Spanish and Polish, from A1 to C2, with no account.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

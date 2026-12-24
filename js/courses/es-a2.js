@@ -38,7 +38,7 @@ C.units.push(
       ['tos', 'cough'],
       ['hospital', 'hospital'],
     ], [
-      ['Estoy enfermo.', 'I am ill.', 'I am sick.'],
+      ['Estoy enfermo.', 'I am ill.', 'I am sick.', '~Estoy enferma.'],
       ['Tengo fiebre y tos.', 'I have a fever and a cough.', 'I have fever and a cough.', 'I have a temperature and a cough.', 'I have got a fever and a cough.'],
       ['Necesito un médico.', 'I need a doctor.', 'I need to see a doctor.'],
       ['La farmacia está al lado del hospital.', 'The pharmacy is next to the hospital.', 'The drugstore is next to the hospital.'],
@@ -181,7 +181,7 @@ C.units.push(
       ['ganar', 'to earn / to win', 'to earn', 'to win'],
     ], [
       ['Empiezo a trabajar a las nueve.', 'I start work at nine.', 'I start working at nine.'],
-      ['Hoy estoy muy ocupado.', 'I am very busy today.', 'Today I am very busy.'],
+      ['Hoy estoy muy ocupado.', 'I am very busy today.', 'Today I am very busy.', '~Hoy estoy muy ocupada.'],
       ['Hacemos un descanso a las cuatro.', 'We take a break at four.', 'We have a break at four.'],
       ['Hace dos años que trabajo aquí.', 'I have worked here for two years.', 'I have been working here for two years.'],
       ['Termino tarde y llego cansado.', 'I finish late and get home tired.', 'I finish late and arrive tired.'],
@@ -344,7 +344,7 @@ C.units.push(
       ['Ella está enojada con su hermano.', 'She is angry with her brother.', 'She is mad at her brother.'],
       ['Tengo miedo de los perros.', 'I am afraid of dogs.', 'I am scared of dogs.'],
       ['Mi madre está preocupada por mí.', 'My mother is worried about me.', 'My mom is worried about me.'],
-      ['Siempre me pongo nervioso antes de un examen.', 'I always get nervous before an exam.', 'I always get nervous before a test.'],
+      ['Siempre me pongo nervioso antes de un examen.', 'I always get nervous before an exam.', 'I always get nervous before a test.', '~Siempre me pongo nerviosa antes de un examen.'],
     ]),
     L('Opinions', [
       ['creer', 'to believe / to think', 'to believe', 'to think'],
@@ -370,7 +370,7 @@ C.units.push(
       ['importante', 'important'],
       ['explicar', 'to explain'],
     ], [
-      ['No vine porque estaba enfermo.', 'I did not come because I was ill.', 'I did not come because I was sick.'],
+      ['No vine porque estaba enfermo.', 'I did not come because I was ill.', 'I did not come because I was sick.', '~No vine porque estaba enferma.'],
       ['Es tarde, por eso me voy.', 'It is late, that is why I am leaving.', 'It is late, so I am leaving.'],
       ['Como llueve, me quedo en casa.', 'Since it is raining, I am staying at home.', 'As it is raining, I am staying at home.'],
       ['El problema es el precio.', 'The problem is the price.', 'The price is the problem.'],
@@ -404,7 +404,7 @@ C.units.push(
       ['Mi hermana es mayor que yo.', 'My sister is older than me.', 'My sister is older than I am.'],
       ['El tren es más rápido que el autobús.', 'The train is faster than the bus.', 'Trains are faster than buses.', 'The train is quicker than the bus.'],
       ['Este café es mejor que el otro.', 'This coffee is better than the other one.', 'This coffee is better than the other.'],
-      ['Soy tan alto como mi padre.', 'I am as tall as my father.'],
+      ['Soy tan alto como mi padre.', 'I am as tall as my father.', '~Soy tan alta como mi padre.'],
       ['No tengo tanto tiempo como tú.', 'I do not have as much time as you.', 'I do not have as much time as you do.'],
       ['Para mí es igual.', 'It is all the same to me.', 'It is the same to me.'],
     ]),
@@ -587,7 +587,7 @@ C.units.push(
       ['pueblo', 'town / village', 'town', 'village'],
       ['recordar', 'to remember', 'to recall'],
     ], [
-      ['Cuando era pequeño, vivía en un pueblo.', 'When I was little, I lived in a village.', 'When I was little, I lived in a small town.', 'When I was small, I lived in a village.', '=Vivía en un pueblo cuando era pequeño.'],
+      ['Cuando era pequeño, vivía en un pueblo.', 'When I was little, I lived in a village.', 'When I was little, I lived in a small town.', 'When I was small, I lived in a village.', '=Vivía en un pueblo cuando era pequeño.', '~Cuando era pequeña, vivía en un pueblo.', '~Vivía en un pueblo cuando era pequeña.'],
       ['Mi abuela me contaba cuentos.', 'My grandmother used to tell me stories.', 'My grandmother told me stories.'],
       ['Jugábamos en la calle todos los días.', 'We used to play in the street every day.', 'We played in the street every day.'],
       ['No recuerdo su nombre.', 'I do not remember his name.', 'I do not remember her name.', 'I do not remember their name.'],

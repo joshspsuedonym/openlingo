@@ -300,7 +300,7 @@ C.units.push(
       ['dar pena', 'to make sad / to be a shame', 'to make sad', 'to be a shame'],
       ['partirse de risa', 'to split your sides laughing', 'to crack up', 'to laugh your head off'],
     ], [
-      ['Estoy harta de repetir lo mismo.', 'I am fed up with repeating the same thing.', 'I am sick of repeating the same thing.', 'I am tired of repeating the same thing.'],
+      ['Estoy harta de repetir lo mismo.', 'I am fed up with repeating the same thing.', 'I am sick of repeating the same thing.', 'I am tired of repeating the same thing.', '~Estoy harto de repetir lo mismo.'],
       ['Se puso rojo como un tomate.', 'He went as red as a beetroot.', 'He went as red as a tomato.', 'He turned red as a tomato.', 'He turned as red as a beet.'],
       ['No tengo ganas de salir hoy.', 'I do not feel like going out today.'],
       ['Nos partimos de risa con la anécdota.', 'We laughed our heads off at the story.', 'We cracked up at the anecdote.', 'We split our sides laughing at the anecdote.'],

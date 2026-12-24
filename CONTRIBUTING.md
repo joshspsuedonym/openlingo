@@ -27,7 +27,7 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | `manifest.webmanifest`, `icons/` | App install info, icons and the link preview image |
 | `js/courses/sr.js`, `ru.js`, `zh.js` | Units 1–6, lessons 1–2 of each course |
 | `js/courses/*-ext.js` | Third lessons for units 1–6, units 7–10, and the stories |
-| `js/courses/fr.js`, `es.js` | French and Spanish units 1–10 (A1) |
+| `js/courses/fr.js`, `es.js`, `pl.js` | French, Spanish and Polish units 1–10 (A1) |
 | `js/courses/*-a2.js` | Units 11–20 (A2) of each course, with stories and hints |
 | `js/courses/*-b1.js` | Units 21–30 (B1) of each course, with stories and hints |
 | `js/courses/*-b2.js` | Units 31–40 (B2) of each course, with longer stories and hints |
@@ -39,7 +39,7 @@ Run `npm test` before every pull request. It must report `0 errors`; please fix 
 | `js/grammar-ext.js` | More A2 and B1 grammar topics with drills |
 | `js/grammar-b2.js` | B2 grammar topics with drills |
 | `js/grammar-c1.js` | C1 and C2 grammar topics with drills |
-| `js/grammar-es.js` | All Spanish grammar topics (A1–C2), drills and verb tables |
+| `js/grammar-es.js`, `js/grammar-pl.js` | All Spanish and all Polish grammar topics (A1–C2), drills and verb tables |
 | `js/app.js` | The app: exercises, grading, spaced repetition, views |
 | `css/style.css`, `css/fonts.css` | Styles and the bundled Rubik font |
 | `tests/validate.mjs` | Data checks |
@@ -50,7 +50,7 @@ Each course file adds to `window.OL_COURSES.<id>`.
 
 **Words**
 ```js
-['кафа', 'coffee']                                  // Serbian, Russian, French, Spanish: [target, English, ...more accepted English]
+['кафа', 'coffee']                                  // Serbian, Russian, French, Spanish, Polish: [target, English, ...more accepted English]
 ['咖啡', 'kāfēi', 'coffee']                          // Chinese: [characters, pinyin, English, ...]
 ```
 In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a note and is not required when typing.
@@ -64,10 +64,12 @@ In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a no
   Don't list variants the app already treats as equal: contractions (`I'm` / `I am`), digits (`10` / `ten`), British and American spelling, and missing articles.
 - A typed answer with a one-letter slip is accepted as a typo only if the slip doesn't make another word the course uses, so `could` never passes for `would` or `кафа` for `кафу`.
 - `=` marks another correct word order in the target language. It must use exactly the same words.
+- `~` marks another correct sentence that uses different words, such as the form a woman would use (`'~Jestem głodna.'` for `Jestem głodny.`) or a common synonym. It is accepted only when the learner types a translation.
 - Chinese splits words with `|`, and the pinyin must have the same number of `|` parts.
 - Serbian is written in Cyrillic; the Latin version is generated automatically.
 - French uses straight apostrophes (`'`) and a space before `? ! :` as in French typography.
 - Spanish is Latin American by default (`ustedes`, `carro`, `computadora`); `vosotros` appears only in tips and verb tables. Questions and exclamations open with `¿` and `¡`.
+- Polish quotations use `„` and `”`. Strangers are addressed as `pan` or `pani`, friends as `ty`.
 
 **Hover hints**: every word in a sentence needs a hint, either as a lesson word or in the course's `gloss` map
 (`'воду': 'water (object form)'`). The validator lists any that are missing.
@@ -95,6 +97,7 @@ verbs: [['говорити', 'to speak', [6 present forms], [past m, past f, pas
 - Every wrong option must be really wrong, not just less common. When in doubt, leave it out.
 - Chinese drills add the sentence's pinyin and each option's pinyin: `[s, opts, en, pinyin, [optPinyin]]`.
 - Spanish verbs are `[inf, en, [6 present forms], [6 preterite forms]]`.
+- Polish verbs are `[inf, en, [6 present forms], [he, she, they (with men)]]`; the app builds the other past forms from those three.
 - French verbs are `[inf, en, [6 forms], 'avoir' | 'être', participle]`. A gap may attach to the next word (`"___ami"` with `"l'"`).
 - Serbian and Russian drills must contain no Latin letters except English hints in brackets.
 

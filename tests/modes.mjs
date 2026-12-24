@@ -9,9 +9,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
 const SHOTS = path.join(here, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
-const ALL = ['sr', 'ru', 'zh', 'fr', 'es'];
+const ALL = ['sr', 'ru', 'zh', 'fr', 'es', 'pl'];
 const RUN = process.env.COURSE ? process.env.COURSE.split(',') : ALL;       // COURSE=es runs one course
-if (!RUN.every(id => ALL.includes(id))) { console.error('Use COURSE=sr,ru,zh,fr,es'); process.exit(2); }
+if (!RUN.every(id => ALL.includes(id))) { console.error('Use COURSE=sr,ru,zh,fr,es,pl'); process.exit(2); }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
@@ -191,6 +191,13 @@ const checks = await page.evaluate(() => {
     T('es', 'yo estoy', ['estoy'], true, null, false, true),
     T('es', 'Ella esta en casa', ['Ella está en casa.'], true, null, true),
     T('es', 'hablas', ['habla'], false, null, false, true),
+    T('pl', 'Dziekuje, jestem zmeczony', ['Dziękuję, jestem zmęczony.'], true, null, true),
+    T('pl', 'mały dom', ['Mały dom.'], true),
+    T('pl', 'Ja mam brata', ['Mam brata.'], true),
+    T('pl', 'Mam siostra', ['Mam brata.'], false),
+    T('pl', 'pije', ['piję'], false, null, false, true),
+    T('pl', 'mogl', ['mógł'], false, null, false, true),
+    T('pl', 'ja piję', ['piję'], true, null, false, true),
     T('sr', 'Ja sam student', ['Ја сам студент.'], true),
     T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
     T('sr', 'Живим у Београду', ['Живим у Београду.'], true),
@@ -200,6 +207,9 @@ const checks = await page.evaluate(() => {
     T('zh', 'wǒ shì xuésheng', ['我|是|学生。'], true, zhItem),
     T('zh', 'wǒ shí xuésheng', ['我|是|学生。'], true, zhItem, true),
     T('zh', 'ni shi xuesheng', ['我|是|学生。'], false, zhItem),
+    // sentences about the speaker accept a man's and a woman's form
+    ...[['sr', 'Болестан сам.', 'Болесна сам'], ['ru', 'Я устала после работы.', 'Я устал после работы'], ['fr', 'Je suis étudiant.', 'Je suis étudiante'], ['es', 'Estoy enfermo.', 'Estoy enferma']]
+      .map(([id, s, typed]) => T(id, typed, COURSES[id].sents.filter(x => x.t === s).flatMap(x => [x.t, ...x.also]), true)),
     // a wrong ending or another real word is a mistake; a slip that makes no word is a typo
     T('sr', 'Пијем кафа', ['Пијем кафу.'], false),
     T('sr', 'Живим Београду', ['Живим у Београду.'], false),
@@ -213,6 +223,8 @@ const checks = await page.evaluate(() => {
     T('es', 'Quiero una cervezza', ['Quiero una cerveza.'], true),
     T('es', 'Quiero unacerveza', ['Quiero una cerveza.'], true),
     T('es', 'Tenga dos hermanos', ['Tengo dos hermanos.'], false),
+    T('pl', 'Mam brat', ['Mam brata.'], false),
+    T('pl', 'Dziękuję, jestem zmęczomy', ['Dziękuję, jestem zmęczony.'], true),
     T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], false),
     T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], true, { heard: true }),
     T('zh', '我喜欢喝中国茶', ['我|不|喜欢|喝|中国|茶。'], false),
@@ -222,17 +234,18 @@ const checks = await page.evaluate(() => {
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 
-// Spanish verb practice types some past forms, accents required; other courses only choose them
+// Spanish and Polish verb practice types some past forms, accents required; other courses only choose them
 const past = await page.evaluate(() => {
   const { buildConj, checkTarget, COURSES } = window.__OL, plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const errs = []; let typed = 0, accented = 0;
-  for (const id of ['es', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
+  for (const id of ['es', 'pl', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
     const c = COURSES[id], q = buildConj(c, null).filter(e => /past tense/.test(e.prompt)), w = q.filter(e => e.k === 'write');
-    if (q.length !== 3 || w.length !== (id === 'es' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
+    if (q.length !== 3 || w.length !== (id === 'es' || id === 'pl' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
     for (const e of w) {
       const a = e.answers[0], ok = t => checkTarget(c, t, e.answers, e.item, e.mode === 'conj').ok;
       typed++;
-      if (!c.gram.verbs.some(v => v[3].includes(a)) || !ok(a)) errs.push('rejected ' + a);
+      const known = c.gram.verbs.some(v => v[3].includes(a) || (id === 'pl' && v[3][1].replace(/a$/, 'y') === a));
+      if (!known || !ok(a)) errs.push('rejected ' + a);
       if (plain(a) !== a) { accented++; if (ok(plain(a))) errs.push('accepted without accent ' + a); }
     }
   }

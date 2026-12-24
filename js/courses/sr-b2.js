@@ -24,7 +24,7 @@ C.units.push(
       ['Пошаљите биографију и мотивационо писмо до петка.', 'Send your CV and cover letter by Friday.', 'Send a CV and a cover letter by Friday.', 'Send your résumé and cover letter by Friday.', 'Send your resume and cover letter by Friday.'],
       ['Које вештине тражите од кандидата?', 'What skills do you look for in candidates?', 'What skills are you looking for in candidates?', 'Which skills are you looking for in candidates?', 'What skills do you look for in a candidate?'],
       ['Имам искуство у вођењу тима.', 'I have experience in leading a team.', 'I have experience leading a team.'],
-      ['Поднео сам пријаву пре две недеље, али ми још нису одговорили.', 'I submitted my application two weeks ago, but they still have not replied.', 'I submitted the application two weeks ago, but they have not answered me yet.', 'I submitted my application two weeks ago, but they have not replied yet.'],
+      ['Поднео сам пријаву пре две недеље, али ми још нису одговорили.', 'I submitted my application two weeks ago, but they still have not replied.', 'I submitted the application two weeks ago, but they have not answered me yet.', 'I submitted my application two weeks ago, but they have not replied yet.', '~Поднела сам пријаву пре две недеље, али ми још нису одговорили.'],
       ['Ова позиција носи велику одговорност.', 'This position carries a lot of responsibility.', 'This position carries great responsibility.', 'This position comes with great responsibility.'],
     ]),
     L('Getting ahead', [
@@ -39,7 +39,7 @@ C.units.push(
       ['Желим да преговарам о повишици.', 'I want to negotiate a raise.', 'I want to negotiate a pay rise.', 'I would like to negotiate a raise.'],
       ['Шеф је задовољан мојим учинком.', 'The boss is satisfied with my performance.', 'The boss is happy with my performance.', 'My boss is pleased with my performance.'],
       ['Нисмо испунили циљеве за овај квартал.', 'We did not meet the targets for this quarter.', 'We have not met the goals for this quarter.', 'We did not meet the goals for this quarter.'],
-      ['Радећи на том пројекту, много сам научио.', 'Working on that project, I learned a lot.', 'While working on that project, I learned a lot.', 'By working on that project, I learned a lot.'],
+      ['Радећи на том пројекту, много сам научио.', 'Working on that project, I learned a lot.', 'While working on that project, I learned a lot.', 'By working on that project, I learned a lot.', '~Радећи на том пројекту, много сам научила.'],
       ['У нашем колективу влада добра атмосфера.', 'There is a good atmosphere in our team.', 'Our workplace has a good atmosphere.', 'There is a good atmosphere in our workplace.'],
     ]),
     L('Changing jobs', [
@@ -361,7 +361,7 @@ C.units.push(
       ['Крађа је пријављена полицији.', 'The theft was reported to the police.', 'The theft has been reported to the police.'],
       ['Осуђен је на пет година затвора.', 'He was sentenced to five years in prison.', 'He was sentenced to five years of prison.'],
       ['Криминал у граду је опао.', 'Crime in the city has fallen.', 'Crime in the city has gone down.', 'Crime in the town has fallen.'],
-      ['Да сам знао, не бих оставио бицикл напољу.', 'If I had known, I would not have left the bike outside.', 'If I had known, I would not have left my bike outside.'],
+      ['Да сам знао, не бих оставио бицикл напољу.', 'If I had known, I would not have left the bike outside.', 'If I had known, I would not have left my bike outside.', '~Да сам знала, не бих оставила бицикл напољу.'],
     ]),
   ], { title: 'Украден бицикл', lines: [
     ['Огњен', 'Добар дан, желим да пријавим крађу.', 'Good afternoon, I want to report a theft.'],
@@ -419,7 +419,7 @@ C.units.push(
     ], [
       ['Желим да покренем сопствени посао.', 'I want to start my own business.', 'I would like to start my own business.'],
       ['Тражимо инвеститора за наш пројекат.', 'We are looking for an investor for our project.'],
-      ['Кад будем имао довољно новца, отворићу кафић.', 'When I have enough money, I will open a café.', 'When I have enough money, I will open a cafe.'],
+      ['Кад будем имао довољно новца, отворићу кафић.', 'When I have enough money, I will open a café.', 'When I have enough money, I will open a cafe.', '~Кад будем имала довољно новца, отворићу кафић.'],
       ['Не плашим се да ризикујем.', 'I am not afraid to take risks.', 'I am not afraid of taking risks.'],
       ['Књиговођа ми помаже око пореза.', 'An accountant helps me with my taxes.', 'My accountant helps me with taxes.', 'The accountant helps me with my taxes.'],
       ['После две године посао је постао профитабилан.', 'After two years the business became profitable.', 'After two years the business has become profitable.'],
@@ -454,7 +454,7 @@ C.units.push(
       ['Мој први утисак је био позитиван.', 'My first impression was positive.'],
       ['Глума је изузетна, али прича је просечна.', 'The acting is exceptional, but the story is average.', 'The acting is outstanding, but the story is average.'],
       ['По мом мишљењу, тај роман је прецењен.', 'In my opinion, that novel is overrated.', 'In my opinion that novel is overrated.'],
-      ['Крај је био толико дирљив да сам плакала.', 'The ending was so moving that I cried.', 'The ending was so touching that I cried.'],
+      ['Крај је био толико дирљив да сам плакала.', 'The ending was so moving that I cried.', 'The ending was so touching that I cried.', '~Крај је био толико дирљив да сам плакао.'],
     ]),
     L('Taste and style', [
       ['укус', 'taste'],
@@ -573,7 +573,7 @@ C.units.push(
     ], [
       ['То није аргумент, то је само мишљење.', 'That is not an argument, that is just an opinion.', 'That is not an argument, it is only an opinion.', 'That is not an argument, it is just an opinion.'],
       ['Он тврди да је то немогуће.', 'He claims that it is impossible.', 'He claims it is impossible.'],
-      ['Покушала сам да га уверим, али није хтео да слуша.', 'I tried to convince him, but he would not listen.', 'I tried to persuade him, but he did not want to listen.', 'I tried to convince him, but he did not want to listen.'],
+      ['Покушала сам да га уверим, али није хтео да слуша.', 'I tried to convince him, but he would not listen.', 'I tried to persuade him, but he did not want to listen.', 'I tried to convince him, but he did not want to listen.', '~Покушао сам да га уверим, али није хтео да слуша.'],
       ['Идеја је добра. Међутим, превише је скупа.', 'The idea is good. However, it is too expensive.'],
       ['С једне стране, плата је боља, а с друге стране, морам да се селим.', 'On the one hand the pay is better, and on the other hand I have to move.', 'On the one hand the salary is better, but on the other hand I have to move.', 'On the one hand the pay is better, but on the other hand I have to move.'],
       ['Стан је јефтин, а штавише, близу је посла.', 'The flat is cheap and, moreover, it is close to work.', 'The apartment is cheap and, moreover, it is close to work.', 'The flat is cheap, and what is more, it is close to work.'],

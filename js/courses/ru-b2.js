@@ -24,7 +24,7 @@ C.units.push(
       ['Пришлите резюме и сопроводительное письмо до пятницы.', 'Send your CV and cover letter by Friday.', 'Send a CV and a cover letter by Friday.', 'Send your résumé and cover letter by Friday.', 'Send your resume and cover letter by Friday.'],
       ['Какие навыки вы ищете у кандидатов?', 'What skills do you look for in candidates?', 'What skills are you looking for in candidates?', 'Which skills are you looking for in candidates?'],
       ['У меня есть опыт руководства командой.', 'I have experience in leading a team.', 'I have experience leading a team.', 'I have experience managing a team.'],
-      ['Я подал заявку две недели назад, но мне ещё не ответили.', 'I submitted my application two weeks ago, but they still have not replied.', 'I submitted the application two weeks ago, but they have not answered me yet.', 'I submitted my application two weeks ago, but they have not replied yet.'],
+      ['Я подал заявку две недели назад, но мне ещё не ответили.', 'I submitted my application two weeks ago, but they still have not replied.', 'I submitted the application two weeks ago, but they have not answered me yet.', 'I submitted my application two weeks ago, but they have not replied yet.', '~Я подала заявку две недели назад, но мне ещё не ответили.'],
       ['Эта должность требует большой ответственности.', 'This position requires a lot of responsibility.', 'This position demands great responsibility.', 'This position requires great responsibility.'],
     ]),
     L('Getting ahead', [
@@ -39,7 +39,7 @@ C.units.push(
       ['Я хочу вести переговоры о прибавке к зарплате.', 'I want to negotiate a pay rise.', 'I want to negotiate a raise.', 'I would like to negotiate a raise.'],
       ['Начальник доволен результатами моей работы.', 'The boss is satisfied with my performance.', 'The boss is happy with my performance.', 'My boss is pleased with my work.'],
       ['Мы не выполнили план на этот квартал.', 'We did not meet the targets for this quarter.', 'We did not fulfil the plan for this quarter.', 'We have not met the plan for this quarter.'],
-      ['Работая над этим проектом, я многому научился.', 'Working on that project, I learned a lot.', 'While working on this project, I learned a lot.', 'By working on this project, I learned a lot.'],
+      ['Работая над этим проектом, я многому научился.', 'Working on that project, I learned a lot.', 'While working on this project, I learned a lot.', 'By working on this project, I learned a lot.', '~Работая над этим проектом, я многому научилась.'],
       ['У нас в коллективе хорошая атмосфера.', 'There is a good atmosphere in our team.', 'Our team has a good atmosphere.', 'There is a good atmosphere among our staff.'],
     ]),
     L('Changing jobs', [
@@ -361,7 +361,7 @@ C.units.push(
       ['О краже сообщили в полицию.', 'The theft was reported to the police.', 'The theft has been reported to the police.'],
       ['Его приговорили к пяти годам тюрьмы.', 'He was sentenced to five years in prison.', 'They sentenced him to five years in prison.'],
       ['Преступность в городе снизилась.', 'Crime in the city has fallen.', 'Crime in the city has gone down.', 'The crime rate in the city has fallen.'],
-      ['Если бы я знал, я бы не оставил велосипед на улице.', 'If I had known, I would not have left the bike outside.', 'If I had known, I would not have left my bike outside.'],
+      ['Если бы я знал, я бы не оставил велосипед на улице.', 'If I had known, I would not have left the bike outside.', 'If I had known, I would not have left my bike outside.', '~Если бы я знала, я бы не оставила велосипед на улице.'],
     ]),
   ], { title: 'Украденный велосипед', lines: [
     ['Олег', 'Здравствуйте, я хочу заявить о краже.', 'Hello, I want to report a theft.'],
@@ -455,7 +455,7 @@ C.units.push(
       ['Моё первое впечатление было положительным.', 'My first impression was positive.'],
       ['Актёрская игра выдающаяся, но сюжет средний.', 'The acting is outstanding, but the plot is average.', 'The acting is exceptional, but the plot is average.', 'The acting is outstanding but the plot is average.'],
       ['По-моему, этот роман переоценён.', 'In my opinion, this novel is overrated.', 'I think this novel is overrated.', 'In my opinion that novel is overrated.'],
-      ['Конец был такой трогательный, что я заплакала.', 'The ending was so moving that I cried.', 'The ending was so touching that I cried.'],
+      ['Конец был такой трогательный, что я заплакала.', 'The ending was so moving that I cried.', 'The ending was so touching that I cried.', '~Конец был такой трогательный, что я заплакал.'],
     ]),
     L('Taste and style', [
       ['вкус', 'taste'],
@@ -469,7 +469,7 @@ C.units.push(
       ['Его стиль сразу узнаваем.', 'His style is instantly recognisable.', 'His style is instantly recognizable.', 'His style is immediately recognisable.'],
       ['Где ты находишь вдохновение?', 'Where do you find inspiration?', 'Where do you get inspiration?', 'Where do you find your inspiration?'],
       ['Идея довольно оригинальная.', 'The idea is quite original.', 'The idea is fairly original.'],
-      ['Что касается музыки, я с тобой согласен.', 'As far as the music is concerned, I agree with you.', 'As for the music, I agree with you.', 'Regarding the music, I agree with you.'],
+      ['Что касается музыки, я с тобой согласен.', 'As far as the music is concerned, I agree with you.', 'As for the music, I agree with you.', 'Regarding the music, I agree with you.', '~Что касается музыки, я с тобой согласна.'],
     ]),
     L('Interpretation', [
       ['смысл', 'meaning (sense)', 'meaning', 'sense', 'point'],
@@ -576,7 +576,7 @@ C.units.push(
     ], [
       ['Это не аргумент, это просто мнение.', 'That is not an argument, that is just an opinion.', 'That is not an argument, it is only an opinion.', 'That is not an argument, it is just an opinion.'],
       ['Он утверждает, что это невозможно.', 'He claims that it is impossible.', 'He claims it is impossible.'],
-      ['Я пыталась его убедить, но он не хотел слушать.', 'I tried to convince him, but he did not want to listen.', 'I tried to persuade him, but he would not listen.', 'I tried to convince him, but he would not listen.'],
+      ['Я пыталась его убедить, но он не хотел слушать.', 'I tried to convince him, but he did not want to listen.', 'I tried to persuade him, but he would not listen.', 'I tried to convince him, but he would not listen.', '~Я пытался его убедить, но он не хотел слушать.'],
       ['Идея хорошая. Однако она слишком дорогая.', 'The idea is good. However, it is too expensive.'],
       ['С одной стороны, зарплата больше, а с другой стороны, нужно переезжать.', 'On the one hand the pay is higher, and on the other hand I have to move.', 'On the one hand the salary is bigger, but on the other hand I have to move.', 'On the one hand the pay is higher, but on the other hand I need to move.'],
       ['Квартира дешёвая, и более того, она близко к работе.', 'The flat is cheap and, moreover, it is close to work.', 'The apartment is cheap and, moreover, it is close to work.', 'The flat is cheap, and what is more, it is close to work.'],

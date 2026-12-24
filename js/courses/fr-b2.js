@@ -594,7 +594,7 @@ C.units.push(
       ['Tu as en partie raison.', 'You are partly right.', 'You are right in part.', 'You are right to some extent.'],
       ['Je doute que ça marche.', 'I doubt that it will work.', 'I doubt it will work.', 'I doubt that this works.'],
       ['Je trouve que tu exagères un peu.', 'I think you are exaggerating a bit.', 'I think you are exaggerating a little.'],
-      ['Malgré nos disputes, nous sommes restés amis.', 'Despite our arguments, we stayed friends.', 'In spite of our arguments, we remained friends.'],
+      ['Malgré nos disputes, nous sommes restés amis.', 'Despite our arguments, we stayed friends.', 'In spite of our arguments, we remained friends.', '~Malgré nos disputes, nous sommes restées amies.'],
       ["Bref, il faut prendre une décision.", 'In short, we have to make a decision.', 'Anyway, we need to make a decision.'],
     ]),
     L('Finding agreement', [

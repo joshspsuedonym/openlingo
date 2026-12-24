@@ -35,7 +35,7 @@ C.units.push(
     ], [
       ['Није разумео иронију, па се увредио.', 'He did not understand the irony, so he took offence.', 'He missed the irony and got offended.'],
       ['У њеном гласу се осећао благ подсмех.', 'A gentle mockery could be felt in her voice.', 'There was a hint of mockery in her voice.'],
-      ['Немој бити заједљив, само сам питао.', 'Do not be snide, I was only asking.', 'Do not be sarcastic, I was just asking.'],
+      ['Немој бити заједљив, само сам питао.', 'Do not be snide, I was only asking.', 'Do not be sarcastic, I was just asking.', '~Немој бити заједљива, само сам питала.'],
       ['То не треба схватити дословно, него преносно.', 'That should not be taken literally, but figuratively.', 'You should not take that literally but figuratively.'],
     ]),
     L('Understatement', [
@@ -292,7 +292,7 @@ C.units.push(
       ['длака', 'hair (on the body)', 'hair'],
       ['образ', 'cheek (honour)', 'honour', 'cheek', 'honor'],
     ], [
-      ['Кад сам чуо да је жив, пао ми је камен са срца.', 'When I heard he was alive, a weight was lifted from my heart.', 'When I heard he was alive, a stone fell from my heart.'],
+      ['Кад сам чуо да је жив, пао ми је камен са срца.', 'When I heard he was alive, a weight was lifted from my heart.', 'When I heard he was alive, a stone fell from my heart.', '~Кад сам чула да је жив, пао ми је камен са срца.'],
       ['Није ми било лако у његовој кожи.', 'It was not easy being in his shoes.', 'It was not easy in his skin.'],
       ['Извукао се за длаку.', 'He escaped by a hair’s breadth.', 'He got away by a hair.'],
       ['Коса ми се дигла на глави.', 'My hair stood on end.', 'My hair rose on my head.'],
@@ -334,9 +334,9 @@ C.units.push(
     ], [
       ['Ајде, бре, касно је!', 'Come on, it is late!', 'Come on, man, it is late!'],
       ['Ма, пусти, није важно.', 'Oh, forget it, it is not important.', 'Nah, leave it, it does not matter.'],
-      ['Овај, хтео сам да те питам нешто.', 'Um, I wanted to ask you something.', 'Er, I meant to ask you something.'],
+      ['Овај, хтео сам да те питам нешто.', 'Um, I wanted to ask you something.', 'Er, I meant to ask you something.', '~Овај, хтела сам да те питам нешто.'],
       ['Значи, он је, значи, само отишао.', 'So he, like, just left.', 'So, like, he just left.'],
-      ['Заборавио си? Нема везе.', 'You forgot? Never mind.', 'You forgot? No big deal.'],
+      ['Заборавио си? Нема везе.', 'You forgot? Never mind.', 'You forgot? No big deal.', '~Заборавила си? Нема везе.'],
     ]),
     L('Slang', [
       ['лова', 'cash (slang)', 'cash', 'dough'],
@@ -359,7 +359,7 @@ C.units.push(
     ], [
       ['Ајао, ово боли!', 'Ouch, this hurts!', 'Ow, that hurts!'],
       ['Стварно? Не могу да верујем.', 'Really? I cannot believe it.', 'Seriously? I cannot believe it.'],
-      ['Јао, заборавио сам кључеве.', 'Oh no, I have forgotten my keys.', 'Oh dear, I forgot the keys.'],
+      ['Јао, заборавио сам кључеве.', 'Oh no, I have forgotten my keys.', 'Oh dear, I forgot the keys.', '~Јао, заборавила сам кључеве.'],
       ['Тај виц је бајат.', 'That joke is stale.', 'That joke is old news.'],
     ]),
   ], { title: 'Кафа', lines: [
@@ -485,10 +485,10 @@ C.units.push(
       ['макар', 'at least (even if)', 'at least', 'even if'],
     ], [
       ['Ваљда ће стићи на време.', 'I suppose they will arrive on time.', 'Hopefully they will arrive on time.'],
-      ['Управо то сам хтео да кажем.', 'That is precisely what I wanted to say.', 'That is exactly what I wanted to say.'],
+      ['Управо то сам хтео да кажем.', 'That is precisely what I wanted to say.', 'That is exactly what I wanted to say.', '~Управо то сам хтела да кажем.'],
       ['Чак ни он није знао одговор.', 'Not even he knew the answer.', 'Even he did not know the answer.'],
-      ['Тек сад схватам шта си мислио.', 'Only now do I understand what you meant.', 'I am only now realising what you meant.'],
-      ['Ипак је бољи него што сам очекивао.', 'It is better than I expected, after all.', 'It is nevertheless better than I expected.'],
+      ['Тек сад схватам шта си мислио.', 'Only now do I understand what you meant.', 'I am only now realising what you meant.', '~Тек сад схватам шта си мислила.'],
+      ['Ипак је бољи него што сам очекивао.', 'It is better than I expected, after all.', 'It is nevertheless better than I expected.', '~Ипак је бољи него што сам очекивала.'],
     ]),
     L('Register', [
       ['нажалост', 'unfortunately', 'regrettably'],

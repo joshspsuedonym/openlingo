@@ -2,7 +2,7 @@
 
 Guide for AI coding agents (and people) changing or forking this repo. Read it before editing.
 
-OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mandarin Chinese, French and Spanish, from CEFR A1 to C2. Live at https://joshspsuedonym.github.io/openlingo/.
+OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mandarin Chinese, French, Spanish and Polish, from CEFR A1 to C2. Live at https://joshspsuedonym.github.io/openlingo/.
 
 ## Layout
 
@@ -26,7 +26,7 @@ OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mand
 - Word: `[word, english, ...altEnglish]`. Chinese: `[hanzi, pinyin, english, ...]`.
 - Sentence: `[target, english, ...altEnglish]`. Chinese sentences are pipe-tokenised: `['我|喜欢|茶。', 'wǒ|xǐhuan|chá', 'I like tea.']`.
 - Story: `{ title, lines: [[speaker, line, english], ...], q: [...] }` (Chinese lines add pinyin).
-- Glosses (hover hints): `Object.assign(C.gloss, { word: 'meaning' })`. French tokens with apostrophes stay whole (`l'oubli`). Spanish glosses are lowercase, without `¿ ¡`.
+- Glosses (hover hints): `Object.assign(C.gloss, { word: 'meaning' })`. French tokens with apostrophes stay whole (`l'oubli`). Spanish and Polish glosses are lowercase, without `¿ ¡` or `„ ”`.
 
 ## Tests
 

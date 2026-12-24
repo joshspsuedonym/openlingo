@@ -10,10 +10,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
 const SHOTS = path.join(here, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
-const ALL = ['sr', 'ru', 'zh', 'fr', 'es'];
+const ALL = ['sr', 'ru', 'zh', 'fr', 'es', 'pl'];
 const RUN = process.env.COURSE ? process.env.COURSE.split(',') : ALL;
 const [FROM, TO] = (process.env.UNITS || '1-999').split('-').map(Number);
-if (!RUN.every(id => ALL.includes(id)) || !(FROM >= 1 && TO >= FROM)) { console.error('Use COURSE=sr,ru,zh,fr,es and UNITS=first-last'); process.exit(2); }
+if (!RUN.every(id => ALL.includes(id)) || !(FROM >= 1 && TO >= FROM)) { console.error('Use COURSE=sr,ru,zh,fr,es,pl and UNITS=first-last'); process.exit(2); }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });

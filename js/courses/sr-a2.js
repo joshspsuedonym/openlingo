@@ -38,7 +38,7 @@ C.units.push(
       ['кашаљ', 'cough'],
       ['болница', 'hospital'],
     ], [
-      ['Болестан сам.', 'I am ill.', 'I am sick.'],
+      ['Болестан сам.', 'I am ill.', 'I am sick.', '~Болесна сам.'],
       ['Имам температуру.', 'I have a temperature.', 'I have a fever.'],
       ['Треба ми лекар.', 'I need a doctor.', 'I need to see a doctor.'],
       ['Апотека је близу болнице.', 'The pharmacy is near the hospital.', 'The chemist is near the hospital.'],
@@ -101,7 +101,7 @@ C.units.push(
       ['пешкир', 'towel'],
     ], [
       ['Имам резервацију на име Петровић.', 'I have a reservation under the name Petrović.', 'I have a booking under the name Petrović.', 'I have a reservation in the name of Petrović.'],
-      ['Желео бих собу за две ноћи.', 'I would like a room for two nights.', 'I would like to have a room for two nights.', 'I want a room for two nights.'],
+      ['Желео бих собу за две ноћи.', 'I would like a room for two nights.', 'I would like to have a room for two nights.', 'I want a room for two nights.', '~Желела бих собу за две ноћи.'],
       ['Соба је на трећем спрату.', 'The room is on the third floor.'],
       ['Лифт је поред рецепције.', 'The lift is next to reception.', 'The elevator is next to reception.', 'The lift is next to the reception.', 'The elevator is next to the front desk.'],
       ['Да ли је доручак укључен?', 'Is breakfast included?', 'Is the breakfast included?'],
@@ -163,10 +163,10 @@ C.units.push(
       ['незапослен', 'unemployed'],
     ], [
       ['Тражим посао.', 'I am looking for a job.', 'I am looking for work.'],
-      ['Видео сам оглас на интернету.', 'I saw an ad on the internet.', 'I saw an advert on the internet.', 'I saw an ad online.', 'I saw an advert online.'],
+      ['Видео сам оглас на интернету.', 'I saw an ad on the internet.', 'I saw an advert on the internet.', 'I saw an ad online.', 'I saw an advert online.', '~Видела сам оглас на интернету.'],
       ['Имате ли искуства?', 'Do you have experience?', 'Do you have any experience?'],
       ['Сутра имам разговор за посао.', 'Tomorrow I have a job interview.', 'I have a job interview tomorrow.', '=Имам сутра разговор за посао.'],
-      ['Пријавио сам се за тај посао.', 'I applied for that job.', 'I have applied for that job.'],
+      ['Пријавио сам се за тај посао.', 'I applied for that job.', 'I have applied for that job.', '~Пријавила сам се за тај посао.'],
       ['Мој брат је незапослен.', 'My brother is unemployed.', 'My brother is out of work.', 'My brother does not have a job.'],
     ]),
     L('A working day', [
@@ -211,7 +211,7 @@ C.units.push(
     ], [
       ['Где је најближи банкомат?', 'Where is the nearest cash machine?', 'Where is the nearest ATM?', 'Where is the nearest cashpoint?'],
       ['Желим да отворим текући рачун.', 'I want to open a current account.', 'I want to open a checking account.', 'I would like to open a current account.', 'I want to open an account.'],
-      ['Изгубио сам картицу.', 'I lost my card.', 'I have lost my card.'],
+      ['Изгубио сам картицу.', 'I lost my card.', 'I have lost my card.', '~Изгубила сам картицу.'],
       ['Где могу да разменим новац?', 'Where can I exchange money?', 'Where can I change money?'],
       ['Какав је курс евра данас?', 'What is the euro exchange rate today?', 'What is the exchange rate for the euro today?'],
       ['Банка ради до четири.', 'The bank is open until four.', 'The bank works until four.'],
@@ -335,10 +335,10 @@ C.units.push(
       ['забринут', 'worried'],
       ['досадан', 'boring'],
     ], [
-      ['Зашто си тужан?', 'Why are you sad?', 'How come you are sad?'],
-      ['Уморна сам после посла.', 'I am tired after work.', 'After work I am tired.'],
+      ['Зашто си тужан?', 'Why are you sad?', 'How come you are sad?', '~Зашто си тужна?'],
+      ['Уморна сам после посла.', 'I am tired after work.', 'After work I am tired.', '~Уморан сам после посла.'],
       ['Он је љут на мене.', 'He is angry with me.', 'He is mad at me.', 'He is angry at me.'],
-      ['Мало сам нервозан пре испита.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.'],
+      ['Мало сам нервозан пре испита.', 'I am a little nervous before the exam.', 'I am a bit nervous before the exam.', '~Мало сам нервозна пре испита.'],
       ['Деца су узбуђена.', 'The children are excited.', 'The kids are excited.'],
       ['Овај филм је досадан.', 'This film is boring.', 'This movie is boring.'],
     ]),
@@ -367,7 +367,7 @@ C.units.push(
     ], [
       ['Зашто учиш српски?', 'Why are you learning Serbian?', 'Why do you learn Serbian?', 'Why do you study Serbian?', 'Why are you studying Serbian?'],
       ['Учим српски зато што волим Београд.', 'I am learning Serbian because I love Belgrade.', 'I learn Serbian because I love Belgrade.', 'I am learning Serbian because I like Belgrade.'],
-      ['Остајем код куће јер сам болестан.', 'I am staying at home because I am ill.', 'I am staying home because I am sick.', 'I am staying at home because I am sick.', 'I am staying home because I am ill.'],
+      ['Остајем код куће јер сам болестан.', 'I am staying at home because I am ill.', 'I am staying home because I am sick.', 'I am staying at home because I am sick.', 'I am staying home because I am ill.', '~Остајем код куће јер сам болесна.'],
       ['Ако пада киша, идемо у биоскоп.', 'If it rains, we will go to the cinema.', 'If it rains, we go to the cinema.', 'If it rains, we are going to the cinema.', 'If it rains, we will go to the movies.', 'If it rains, we go to the movies.'],
       ['Иако је хладно, идем у шетњу.', 'Although it is cold, I am going for a walk.', 'Even though it is cold, I am going for a walk.', 'Although it is cold, I go for a walk.'],
       ['Касно је, дакле идем кући.', 'It is late, so I am going home.', 'It is late, so I go home.'],
@@ -523,11 +523,11 @@ C.units.push(
       ['батерија', 'battery'],
     ], [
       ['Позови ме вечерас.', 'Call me tonight.', 'Phone me tonight.', 'Call me this evening.', 'Ring me tonight.'],
-      ['Послао сам ти поруку.', 'I sent you a message.', 'I sent you a text.', 'I have sent you a message.'],
+      ['Послао сам ти поруку.', 'I sent you a message.', 'I sent you a text.', 'I have sent you a message.', '~Послала сам ти поруку.'],
       ['Који је твој број телефона?', 'What is your phone number?', 'What is your telephone number?'],
       ['Батерија ми је празна.', 'My battery is dead.', 'My battery is empty.', 'My battery is flat.'],
       ['Имаш ли пуњач?', 'Do you have a charger?', 'Have you got a charger?'],
-      ['Изгубио сам мобилни.', 'I lost my mobile.', 'I lost my phone.', 'I lost my cell phone.', 'I lost my mobile phone.', 'I have lost my phone.'],
+      ['Изгубио сам мобилни.', 'I lost my mobile.', 'I lost my phone.', 'I lost my cell phone.', 'I lost my mobile phone.', 'I have lost my phone.', '~Изгубила сам мобилни.'],
     ]),
     L('The internet', [
       ['интернет', 'internet'],
@@ -542,7 +542,7 @@ C.units.push(
       ['Купујем карте преко сајта.', 'I buy tickets through the website.', 'I buy tickets on the website.', 'I buy tickets via the website.'],
       ['Преузми ову апликацију.', 'Download this app.', 'Download this application.'],
       ['Овде нема интернета.', 'There is no internet here.', 'There is no internet connection here.', 'There is not any internet here.'],
-      ['Заборавио сам лозинку.', 'I forgot my password.', 'I forgot the password.', 'I have forgotten my password.'],
+      ['Заборавио сам лозинку.', 'I forgot my password.', 'I forgot the password.', 'I have forgotten my password.', '~Заборавила сам лозинку.'],
     ]),
     L('The news', [
       ['вести', 'news'],
@@ -555,7 +555,7 @@ C.units.push(
       ['Гледам вести сваке вечери.', 'I watch the news every evening.', 'I watch the news every night.'],
       ['Мој отац чита новине уз кафу.', 'My father reads the newspaper with his coffee.', 'My father reads the newspaper over coffee.', 'My dad reads the newspaper with his coffee.'],
       ['Шта има на телевизији?', 'What is on television?', 'What is on TV?'],
-      ['Прочитао сам занимљив чланак.', 'I read an interesting article.', 'I have read an interesting article.'],
+      ['Прочитао сам занимљив чланак.', 'I read an interesting article.', 'I have read an interesting article.', '~Прочитала сам занимљив чланак.'],
       ['Ова емисија је смешна.', 'This show is funny.', 'This programme is funny.', 'This program is funny.'],
       ['Њена сестра је новинарка.', 'Her sister is a journalist.', 'Her sister is a reporter.'],
     ]),
@@ -583,11 +583,11 @@ C.units.push(
       ['играчка', 'toy'],
       ['сећати се', 'to remember'],
     ], [
-      ['Рођен сам у Крагујевцу.', 'I was born in Kragujevac.'],
-      ['Одрастала сам на селу.', 'I grew up in the countryside.', 'I grew up in a village.', 'I grew up in the country.'],
-      ['Кад сам био мали, волео сам фудбал.', 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was little, I liked football.', 'When I was a child, I loved football.'],
+      ['Рођен сам у Крагујевцу.', 'I was born in Kragujevac.', '~Рођена сам у Крагујевцу.'],
+      ['Одрастала сам на селу.', 'I grew up in the countryside.', 'I grew up in a village.', 'I grew up in the country.', '~Одрастао сам на селу.'],
+      ['Кад сам био мали, волео сам фудбал.', 'When I was little, I loved football.', 'When I was small, I loved football.', 'When I was little, I liked football.', 'When I was a child, I loved football.', '~Кад сам била мала, волела сам фудбал.'],
       ['Сећаш ли се наше школе?', 'Do you remember our school?', 'Do you recall our school?'],
-      ['Имао сам много играчака.', 'I had a lot of toys.', 'I had many toys.', 'I had lots of toys.'],
+      ['Имао сам много играчака.', 'I had a lot of toys.', 'I had many toys.', 'I had lots of toys.', '~Имала сам много играчака.'],
       ['Моје детињство је било срећно.', 'My childhood was happy.', 'I had a happy childhood.'],
     ]),
     L('Big events', [
@@ -613,11 +613,11 @@ C.units.push(
       ['прошлост', 'the past', 'past'],
       ['пре', 'before / ago', 'before', 'ago'],
     ], [
-      ['Некад сам пушио, а сада не пушим.', 'I used to smoke, but now I do not smoke.', 'I used to smoke, but now I do not.', 'I used to smoke, and now I do not smoke.'],
+      ['Некад сам пушио, а сада не пушим.', 'I used to smoke, but now I do not smoke.', 'I used to smoke, but now I do not.', 'I used to smoke, and now I do not smoke.', '~Некад сам пушила, а сада не пушим.'],
       ['Град се много променио.', 'The city has changed a lot.', 'The town has changed a lot.', 'The city changed a lot.'],
       ['Живот је био тежи.', 'Life was harder.', 'Life was more difficult.'],
       ['То је лепо сећање.', 'That is a nice memory.', 'That is a beautiful memory.', 'It is a nice memory.'],
-      ['Пре десет година сам живео у Немачкој.', 'Ten years ago I lived in Germany.', 'I lived in Germany ten years ago.'],
+      ['Пре десет година сам живео у Немачкој.', 'Ten years ago I lived in Germany.', 'I lived in Germany ten years ago.', '~Пре десет година сам живела у Немачкој.'],
       ['Не мислим много о прошлости.', 'I do not think much about the past.', 'I do not think a lot about the past.'],
     ]),
   ], { title: 'Стара фотографија', lines: [

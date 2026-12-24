@@ -86,7 +86,7 @@ const L3 = [
       ['Музеј не ради понедељком.', 'The museum is closed on Mondays.', 'The museum is not open on Mondays.'],
       ['Радимо од понедељка до петка.', 'We work from Monday to Friday.', 'We work Monday to Friday.'],
       ['Овде има сто људи.', 'There are a hundred people here.', 'There are one hundred people here.', 'There are 100 people here.'],
-      ['У среду сам слободан.', 'On Wednesday I am free.', 'I am free on Wednesday.'],
+      ['У среду сам слободан.', 'On Wednesday I am free.', 'I am free on Wednesday.', '~У среду сам слободна.'],
     ],
   },
   {
@@ -377,11 +377,11 @@ C.units.push(
           ['гледати', 'to watch', 'to look'],
         ],
         sents: [
-          ['Појео сам јабуку.', 'I ate an apple.', 'I have eaten an apple.'],
+          ['Појео сам јабуку.', 'I ate an apple.', 'I have eaten an apple.', '~Појела сам јабуку.'],
           ['Јуче је радио.', 'He worked yesterday.', 'Yesterday he worked.'],
           ['Гледали смо филм.', 'We watched a film.', 'We watched a movie.', 'We saw a film.', 'We saw a movie.'],
           ['Она је отишла у Париз.', 'She went to Paris.', 'She has gone to Paris.'],
-          ['Већ сам завршио.', 'I have already finished.', 'I already finished.'],
+          ['Већ сам завршио.', 'I have already finished.', 'I already finished.', '~Већ сам завршила.'],
           ['Прошле недеље су остали код куће.', 'Last week they stayed at home.', 'They stayed at home last week.', 'They stayed home last week.', 'Last week they stayed home.'],
         ],
       },
@@ -416,7 +416,7 @@ C.units.push(
           ['авион', 'plane', 'airplane'],
         ],
         sents: [
-          ['Резервисао сам собу.', 'I booked a room.', 'I have booked a room.', 'I reserved a room.'],
+          ['Резервисао сам собу.', 'I booked a room.', 'I have booked a room.', 'I reserved a room.', '~Резервисала сам собу.'],
           ['Где је мој пасош?', 'Where is my passport?'],
           ['Кофер је тежак.', 'The suitcase is heavy.'],
           ['Идемо на плажу.', 'We are going to the beach.', 'We go to the beach.'],
