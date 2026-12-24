@@ -55,7 +55,7 @@ window.OL_GRAMMAR.pl = {
         ['Nie ma ___.', ['mleka', 'mleko', 'mlekiem'], 'There is no milk.'],
         ['Jestem z ___.', ['Polski', 'Polska', 'Polskę'], 'I am from Poland.'],
         ['To prezent dla ___.', ['siostry', 'siostrę', 'siostra'], 'It is a present for my sister.'],
-        ['Szklanka ___, proszę.', ['wody', 'wodę', 'woda'], 'A glass of water, please.'],
+        ['Poproszę szklankę ___.', ['wody', 'wodę', 'woda'], 'A glass of water, please.'],
       ] },
     { id: 'locative', t: 'Locative: w domu, na stole', lv: 'A1',
       body: `<p>The locative always follows a preposition: <b>w</b> (in), <b>na</b> (on, at), <b>o</b> (about), <b>po</b> (after), <b>przy</b> (by).</p>
@@ -95,7 +95,7 @@ window.OL_GRAMMAR.pl = {
 <p>It also follows <b>nad, pod, przed, za, między</b> for a position: <b>pod stołem, za domem</b>.</p>`,
       d: [
         ['Jadę do pracy ___.', ['autobusem', 'autobus', 'autobusie'], 'I go to work by bus.'],
-        ['Kawa z ___, proszę.', ['mlekiem', 'mleka', 'mleko'], 'Coffee with milk, please.'],
+        ['Poproszę kawę z ___.', ['mlekiem', 'mleka', 'mleko'], 'Coffee with milk, please.'],
         ['Ona jest ___.', ['lekarką', 'lekarkę', 'lekarki'], 'She is a doctor.'],
         ['Kot śpi pod ___.', ['stołem', 'stole', 'stołu'], 'The cat is sleeping under the table.'],
         ['Idę do kina z ___.', ['siostrą', 'siostrę', 'siostrze'], 'I am going to the cinema with my sister.'],
@@ -136,7 +136,7 @@ window.OL_GRAMMAR.pl = {
     { id: 'numbers', t: 'Numbers: dwa koty, pięć kotów', lv: 'A2',
       body: `<p><b>2, 3, 4</b> (and 22, 23, 24, 32 …) take the normal plural and a plural verb: <b>Dwa koty śpią.</b></p>
 <p><b>5 to 21</b> (and 25 to 31 …) take the genitive plural and a singular verb: <b>Pięć kotów śpi.</b> So do <b>dużo, mało, kilka, ile</b>.</p>
-<p><b>Dwa</b> is for masculine things and neuter, <b>dwie</b> for feminine: <b>dwa domy, dwie kawy</b>. For men: <b>dwóch braci</b>.</p>`,
+<p><b>Dwa</b> is for masculine things and animals and for neuter, <b>dwie</b> for feminine: <b>dwa domy, dwie kawy</b>. For men: <b>dwóch braci</b>.</p>`,
       d: [
         ['Mam pięć ___.', ['książek', 'książki', 'książka'], 'I have five books.'],
         ['Poproszę ___ kawy.', ['dwie', 'dwa', 'dwóch'], 'Two coffees, please.'],

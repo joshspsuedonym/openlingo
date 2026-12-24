@@ -59,6 +59,7 @@ In the English meaning, `a / b` lists alternatives; text in `(brackets)` is a no
 ```
 - After the English, list **every natural English translation** a learner might give. Missing ones are the most common bug.
 - `=` marks another correct word order in the target language. It must use exactly the same words.
+- `~` marks another correct sentence that uses different words, such as the form a woman would use (`'~Jestem głodna.'` for `Jestem głodny.`) or a common synonym. It is accepted only when the learner types a translation.
 - Chinese splits words with `|`, and the pinyin must have the same number of `|` parts.
 - Serbian is written in Cyrillic; the Latin version is generated automatically.
 - French uses straight apostrophes (`'`) and a space before `? ! :` as in French typography.

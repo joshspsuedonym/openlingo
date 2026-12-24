@@ -94,9 +94,10 @@ function prep(c) {
     L.sents = L.sents.map((a, i) => {
       const rest = a.slice(zh ? 3 : 2);
       const s = { t: a[0], r: zh ? a[1] : null, e: zh ? a[2] : a[1], id: `s:${u}.${l}.${i}`, u, l, kind: 's' };
-      s.a = rest.filter(x => x[0] !== '=');
+      s.a = rest.filter(x => !/^[=~]/.test(x));
       s.toks = toks(c, s.t);
       s.alts = rest.filter(x => x[0] === '=').map(x => toks(c, x.slice(1)));
+      s.also = rest.filter(x => x[0] === '~').map(x => x.slice(1));   // other correct sentences, for typed translations only
       if (zh) { s.pins = s.r.split('|'); s.toks.forEach((t, k) => { c.tokPin[t] ??= s.pins[k]; }); }
       c.sents.push(s);
       return s;
@@ -741,7 +742,7 @@ function mkWrite(c, s, mode) {
   const answers = [s.t, ...s.alts.map(a => a.join(c.id === 'zh' ? '' : ' '))];
   return mode === 'dict'
     ? { k: 'write', mode, title: 'Type what you hear', item: s, speak: s.t, answers, sol: solHtml(c, s), meaning: s.e }
-    : { k: 'write', mode, title: `Write this in ${c.name}`, item: s, speakAfter: s.t, answers, prompt: `<div class="sent-prompt en"><p>${esc(s.e)}</p></div>`, sol: solHtml(c, s) };
+    : { k: 'write', mode, title: `Write this in ${c.name}`, item: s, speakAfter: s.t, answers: [...answers, ...s.also], prompt: `<div class="sent-prompt en"><p>${esc(s.e)}</p></div>`, sol: solHtml(c, s) };
 }
 const buildWriting = c => metItems(c, 's', 8).slice(0, 8).map((s, i) => mkWrite(c, s, i % 2 ? 'tr' : 'dict'));
 const bare = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/dj/g, 'd').replace(/ł/g, 'l');
@@ -781,7 +782,8 @@ function checkTarget(c, text, answers, item, strict) {
     if (lat.some(a => a === bare(t) || nearT(a, bare(t)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
   if (strict && (c.id === 'es' || c.id === 'pl')) return { ok: false };   // verb forms need their accents here: esta is not está, pije is not piję
-  if (A.some(a => bare(a) === bare(t))) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[0], c) };
+  const m = A.findIndex(a => bare(a) === bare(t));
+  if (m >= 0) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[m], c) };
   const k = strict ? -1 : A.findIndex(a => nearT(bare(a), bare(t)));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
 }
