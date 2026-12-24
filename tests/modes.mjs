@@ -84,7 +84,7 @@ async function play(tag, wrongAt = -1) {
   throw new Error(tag + ' never ended');
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr']) {
+for (const cid of ['sr', 'ru', 'zh', 'fr', 'es']) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
@@ -178,6 +178,11 @@ const checks = await page.evaluate(() => {
     T('fr', 'etes', ['êtes'], true, null, true, true),
     T('ru', 'говорит', ['говорят'], false, null, false, true),
     T('fr', 'Il est tres fatigue', ['Il est très fatigué.'], true, null, true),
+    T('es', 'soy de mexico', ['Soy de México.'], true, null, true),
+    T('es', 'Yo soy de México', ['Soy de México.'], true),
+    T('es', 'Ella come pan', ['Él come pan.'], false),
+    T('es', 'hablo', ['habló'], true, null, true, true),
+    T('es', 'hablas', ['habla'], false, null, false, true),
     T('sr', 'Ja sam student', ['Ја сам студент.'], true),
     T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
     T('sr', 'Живим у Београду', ['Живим у Београду.'], true),

@@ -3,7 +3,7 @@
 'use strict';
 
 const COURSES = window.OL_COURSES;
-const ORDER = ['sr', 'ru', 'zh', 'fr'];
+const ORDER = ['sr', 'ru', 'zh', 'fr', 'es'];
 const DAY = 864e5, HEART_MS = 30 * 60 * 1000, MAXH = 5;
 const INT = [0, 1, 2, 4, 8, 16, 32];           // spaced-repetition intervals in days, per box
 const KEY = 'openlingo.v1';
@@ -327,6 +327,7 @@ const starPts = (cx, cy, r, rot = -90) => Array.from({ length: 10 }, (_, i) => {
   return `${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`;
 }).join(' ');
 const FLAG = {
+  es: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
   fr: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EF4135"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#0055A4"/></svg>',
   sr: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="13.33" fill="#0C4076"/><rect width="30" height="6.67" fill="#C6363C"/></svg>',
   ru: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="13.33" fill="#0039A6"/><rect width="30" height="6.67" fill="#fff"/></svg>',
@@ -563,8 +564,9 @@ function storyLines(c, lines, n, read) {
       <button class="st-tr" data-line aria-pressed="false" aria-label="Show the English translation">EN</button></div>`;
   }).join('')}</div>`;
 }
+const hasSounds = c => c.id === 'fr' || c.id === 'es';      // Latin-script courses get a sound guide instead of an alphabet
 function buildLetters(c) {
-  if (c.id === 'fr') {
+  if (hasSounds(c)) {
     const L = c.letters, out = [], voice = canListen(c);
     for (let i = 0; i < 10; i++) {
       const x = rnd(L);
@@ -657,6 +659,7 @@ function pastCell(c, v, i) {
     const etre = v[3] === 'être', aux = (etre ? FR_ETRE : FR_AVOIR)[i];
     return frJe(c.gram.pron[i], aux) + aux + ' ' + v[4] + (etre ? ['(e)', '(e)', '(e)', '(e)s', '(e)(s)', '(e)s'][i] : '');
   }
+  if (c.id === 'es') return c.gram.pron[i] + ' ' + v[3][i];
   const [m, f, pl] = v[3], form = i < 3 ? `${m} / ${f}` : pl;
   return `${c.gram.pron[i]} ${c.id === 'sr' ? SR_AUX[i] + ' ' : ''}${form}`;
 }
@@ -670,6 +673,7 @@ function verbTableHtml(c, v) {
   }).join('');
   const note = c.id === 'fr' && v[3] === 'être' ? 'This verb forms its past with être, so the participle agrees: add -e for a woman and -s for more than one person.'
     : c.id === 'fr' ? 'The past here is the passé composé: avoir plus the past participle.'
+    : c.id === 'es' ? 'The past here is the pretérito, for finished actions. Usted takes the él / ella form, and ustedes takes the ellos / ellas form. Vosotros is used in Spain.'
     : c.id === 'ru' ? 'In the past, the ending shows gender: -л for a man, -ла for a woman, -ли for more than one person.'
     : 'In the past, the ending shows gender: -о for a man, -ла for a woman, -ли for more than one person.';
   return `<table class="verb-table"><thead><tr><th><span class="sr-only">Listen</span></th><th>Present</th><th>Past</th></tr></thead><tbody>${rows}</tbody></table><p class="muted small">${esc(show(note, c))}</p>`;
@@ -686,7 +690,11 @@ function mkConj(c, v, i, typed) {
 function mkPast(c, v) {
   const g = Math.random() * 3 | 0, i = g === 2 ? 5 : 2;
   let pron, right, wrong;
-  if (c.id === 'fr') {
+  if (c.id === 'es') {
+    const k = Math.random() * 6 | 0;
+    pron = c.gram.pron[k]; right = v[3][k];
+    wrong = shuffle([...v[3], v[2][k]].filter(f => f !== right));
+  } else if (c.id === 'fr') {
     pron = ['il', 'elle', 'ils'][g];
     const etre = v[3] === 'être', aux = (etre ? FR_ETRE : FR_AVOIR)[i], auxW = (etre ? FR_AVOIR : FR_ETRE)[i];
     right = `${aux} ${v[4]}${etre ? ['', 'e', 's'][g] : ''}`;
@@ -725,6 +733,8 @@ function looseT(c, t) {
   t = String(t).replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
   if (c.id === 'ru') t = t.replace(/ё/g, 'е');
   if (c.id === 'sr') t = translit(t, SR_LAT);
+  // yo, tú, nosotros and usted are optional in Spanish: the verb already shows them
+  if (c.id === 'es') { const u = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
   return t;
 }
 function checkTarget(c, text, answers, item, strict) {
@@ -751,7 +761,7 @@ function checkTarget(c, text, answers, item, strict) {
     const lat = A.map(a => bare(translit(a, RU_LAT)));
     if (lat.some(a => a === bare(t) || nearT(a, bare(t)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
-  if (A.some(a => bare(a) === bare(t))) return { ok: true, note: c.id === 'fr' ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[0], c) };
+  if (A.some(a => bare(a) === bare(t))) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[0], c) };
   const k = strict ? -1 : A.findIndex(a => nearT(bare(a), bare(t)));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
 }
@@ -760,15 +770,16 @@ const KEYS = {
   srC: 'а б в г д ђ е ж з и ј к л љ м н њ о п р с т ћ у ф х ц ч џ ш'.split(' '),
   srL: 'č ć ž š đ'.split(' '),
   fr: 'é è ê à â ç ù û î ï ô ë œ'.split(' '),
+  es: 'á é í ó ú ü ñ ¿ ¡'.split(' '),
 };
 function writeKeys(c) {
-  const k = c.id === 'ru' ? KEYS.ru : c.id === 'fr' ? KEYS.fr : c.id === 'sr' ? (S.settings.srLatin ? KEYS.srL : KEYS.srC) : null;
+  const k = c.id === 'ru' ? KEYS.ru : c.id === 'fr' ? KEYS.fr : c.id === 'es' ? KEYS.es : c.id === 'sr' ? (S.settings.srLatin ? KEYS.srL : KEYS.srC) : null;
   if (!k) return '<p class="muted small center">Type Chinese characters, or pinyin with or without tone marks.</p>';
   return `<div class="keys" role="group" aria-label="Special letters">${k.map(x => `<button class="key" data-key="${x}" lang="${c.id}">${x}</button>`).join('')}</div>${c.id === 'sr' ? '<p class="muted small center">Cyrillic or Latin both count.</p>' : ''}`;
 }
 // ---- speaking
 const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-const REC_LANG = { sr: 'sr-RS', ru: 'ru-RU', zh: 'zh-CN', fr: 'fr-FR' };
+const REC_LANG = { sr: 'sr-RS', ru: 'ru-RU', zh: 'zh-CN', fr: 'fr-FR', es: 'es-MX' };
 const mkSpeak = (c, s) => ({ k: 'speak', title: 'Say this out loud', item: s, speak: s.t, prompt: `${sentPrompt(c, s)}<p class="muted center">${esc(s.e)}</p>`, sol: solHtml(c, s) });
 let recog = null, mediaRec = null, recStream = null;
 function stopMic() {
@@ -1508,12 +1519,12 @@ function render() {
   if (view === 'learn') { const cur = $('.node.current'); if (cur && !render.scrolled) { cur.scrollIntoView({ block: 'center' }); render.scrolled = true; } }
 }
 
-const lettersLabel = c => c.id === 'zh' ? 'Tones' : c.id === 'fr' ? 'Sounds' : 'Letters';
+const lettersLabel = c => c.id === 'zh' ? 'Tones' : hasSounds(c) ? 'Sounds' : 'Letters';
 function viewWelcome() {
   return `<div class="welcome">
     <div class="wel-hero">
       <div class="logo big">${I.fish}<span>OpenLingo</span></div>
-      <h1>Learn Serbian, Russian, Chinese or French, a few minutes a day.</h1>
+      <h1>Learn Serbian, Russian, Chinese, French or Spanish, a few minutes a day.</h1>
       <p>Sixty units per course, from greetings to poetry, covering the CEFR A1, A2, B1, B2, C1 and C2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, handwriting, flashcards and spaced review. Free and open, with no account: your progress stays on this computer.</p>
       <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
     </div>
@@ -1583,11 +1594,11 @@ function viewLetters() {
       <h2 class="sec-h">Sounds to watch</h2>
       <div class="letters">${c.letters.map(x => `<button class="letter" data-say="${esc(x[2])}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small><span lang="zh">${esc(x[2])}</span> ${esc(x[3])} · ${esc(x[4])}</small></button>`).join('')}</div></div>`;
   }
-  if (c.id === 'fr') {
-    return `<div class="page"><header class="page-h"><div><h1>French sounds</h1><p class="muted">French spelling follows patterns. Learn these and you can read most words aloud. Tap a card to hear an example.</p></div><button class="btn primary" data-letters-quiz>Practice sounds</button></header>${voiceNote}
+  if (hasSounds(c)) {
+    return `<div class="page"><header class="page-h"><div><h1>${esc(c.name)} sounds</h1><p class="muted">${c.id === 'es' ? 'Spanish is spelled almost exactly as it sounds. Learn these and you can read any word aloud.' : 'French spelling follows patterns. Learn these and you can read most words aloud.'} Tap a card to hear an example.</p></div><button class="btn primary" data-letters-quiz>Practice sounds</button></header>${voiceNote}
       <div class="letters">${c.letters.map(x => `<button class="letter" data-say="${esc(x[3])}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small><small class="ex">${esc(x[3])} · ${esc(x[4])}</small></button>`).join('')}</div>
       <h2 class="sec-h">Rules to remember</h2>
-      <div class="tips card">${FR_RULES}</div></div>`;
+      <div class="tips card">${c.id === 'es' ? ES_RULES : FR_RULES}</div></div>`;
   }
   const lat = c.id === 'sr';
   return `<div class="page"><header class="page-h"><div><h1>${lat ? 'Serbian Cyrillic' : 'The Russian alphabet'}</h1><p class="muted">${lat ? 'Thirty letters, one sound each. Tap a letter to hear its example word.' : 'Thirty-three letters. Tap a letter to hear its example word.'}</p></div><button class="btn primary" data-letters-quiz>Practice letters</button></header>${voiceNote}
@@ -1601,6 +1612,13 @@ const FR_RULES = `
   <h3>Elision</h3><p>Short words drop their vowel before a vowel and take an apostrophe: <b>le + eau → l'eau</b>, <b>je + ai → j'ai</b>, <b>ne + aime → n'aime</b>.</p>
   <h3>Accents</h3><p><b>é</b> is a closed “ay”, <b>è</b> and <b>ê</b> an open “eh”, <b>ç</b> is always “s”. A diaeresis splits two vowels: <b>Noël</b>. Accents are part of the spelling.</p>
   <h3>Rhythm</h3><p>Syllables are even, with a light stress on the last syllable of a phrase: <b>je voudrais un café</b>.</p>`;
+const ES_RULES = `
+  <h3>Five pure vowels</h3><p><b>a, e, i, o, u</b> always sound the same, short and clear, even when unstressed: <b>banana</b> has three equal “a” sounds.</p>
+  <h3>Where the stress goes</h3><p>Words ending in a vowel, <b>-n</b> or <b>-s</b> are stressed on the second-last syllable: <b>casa</b>, <b>hablan</b>. Other words are stressed on the last: <b>hotel</b>, <b>hablar</b>. A written accent marks every exception: <b>café</b>, <b>médico</b>, <b>canción</b>.</p>
+  <h3>Accents that change meaning</h3><p><b>tú</b> (you) and <b>tu</b> (your), <b>sí</b> (yes) and <b>si</b> (if), <b>él</b> (he) and <b>el</b> (the), <b>hablo</b> (I speak) and <b>habló</b> (he spoke). The accent on question words, as in <b>qué</b> and <b>dónde</b>, does not change the sound.</p>
+  <h3>Silent letters</h3><p><b>H</b> is always silent: <b>hola</b>. The <b>u</b> is silent in <b>que, qui, gue, gui</b>: <b>queso</b>, <b>guitarra</b>.</p>
+  <h3>Linking</h3><p>Words run together. A final consonant joins the next vowel, and equal vowels merge: <b>los amigos</b> “lo-sa-mi-gos”, <b>la abuela</b> “la-bue-la”.</p>
+  <h3>Regional differences</h3><p>In most of Spain, <b>z</b> and <b>c</b> before e or i sound like “th” in “think”. In Argentina and Uruguay, <b>ll</b> and <b>y</b> sound like “sh”. In the Caribbean and on many coasts, a final <b>-s</b> is often dropped.</p>`;
 const SOURCES = {
   all: [
     ['Council of Europe: CEFR descriptors (A1 can-do statements)', 'https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search'],
@@ -1626,6 +1644,9 @@ const SOURCES = {
     ['StudyCLI: HSK 1 vocabulary', 'https://studycli.org/chinese-tools/hsk-1-vocabulary/'],
     ['RIT: Integrated Chinese Level 1 lessons', 'https://www.rit.edu/liberalarts/mltc/integrated-chinese-level-1-english-subtitles'],
   ],
+  es: [
+    ['Instituto Cervantes: Plan curricular (Spanish A1 to C2)', 'https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/'],
+  ],
   fr: [
     ['France Éducation International: DELF A1', 'https://www.france-education-international.fr/en/diplome/delf-tout-public/niveau-a1'],
     ['italki: DELF A1 vocabulary list', 'https://www.italki.com/en/blog/delf-a1-vocabulary-list'],
@@ -1646,7 +1667,7 @@ function viewPractice() {
       ${card('data-go-practice', 'dumbbell', 'Smart review', due ? `${due} item${due === 1 ? '' : 's'} due for review` : 'Strengthen what you have learned')}
       ${card('data-start-kind="cards"', 'cards', 'Flashcards', 'Recall each word, then rate how well you knew it')}
       ${(c.packs || []).length ? card('data-packs', 'cards', 'Word packs', `${c.packs.length} themed packs, ${c.packs.reduce((n, P) => n + P.words.length, 0)} extra words`) : ''}
-      ${card('data-letters-quiz', 'letters', c.id === 'zh' ? 'Tone training' : c.id === 'fr' ? 'Sound drill' : 'Alphabet drill', c.id === 'zh' ? 'Hear a syllable, pick the tone' : c.id === 'fr' ? 'Spelling patterns and words you hear' : 'Read letters and whole words', c.id === 'zh' && !hasVoice(c))}
+      ${card('data-letters-quiz', 'letters', c.id === 'zh' ? 'Tone training' : hasSounds(c) ? 'Sound drill' : 'Alphabet drill', c.id === 'zh' ? 'Hear a syllable, pick the tone' : hasSounds(c) ? 'Spelling patterns and words you hear' : 'Read letters and whole words', c.id === 'zh' && !hasVoice(c))}
     </div>
     <h2 class="sec-h">Listening and speaking</h2>
     <div class="prac-grid">
@@ -1659,7 +1680,7 @@ function viewPractice() {
     <div class="prac-grid">
       ${(c.readings || []).length ? card('data-reading', 'book', 'Reading', `${c.readings.length} longer texts with questions, A1 to C2`) : ''}
       ${card('data-start-kind="writing"', 'pen', 'Writing', `${canListen(c) ? 'Dictation and translation' : 'Translation'}, typed in ${esc(c.name)}`)}
-      ${c.id !== 'fr' ? card('data-start-kind="draw"', 'brush', 'Handwriting', c.id === 'zh' ? 'Trace characters, then write them from memory' : 'Write Cyrillic words by hand') : ''}
+      ${!hasSounds(c) ? card('data-start-kind="draw"', 'brush', 'Handwriting', c.id === 'zh' ? 'Trace characters, then write them from memory' : 'Write Cyrillic words by hand') : ''}
       ${card('data-go-grammar', 'grammar', 'Grammar', 'Explanations, tables and drills')}
     </div>
     <h2 class="sec-h">Weakest words</h2>
@@ -1776,7 +1797,7 @@ function viewSettings() {
     <section class="set-group"><h2>Audio</h2>
       <div class="row-set"><span><b>Speech speed</b></span><select id="set-rate" aria-label="Speech speed">${[[0.7, 'Slow'], [0.9, 'Normal'], [1, 'Fast']].map(([r, n]) => `<option value="${r}" ${st.rate === r ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       ${voiceRows}
-      <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French and Serbian or Croatian. Reload OpenLingo afterwards.</p>
+      <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French, Spanish (Mexico) and Serbian or Croatian. Reload OpenLingo afterwards.</p>
     </section>
     <section class="set-group"><h2>Your data</h2>
       <p class="muted small">Copy your progress to move it to another browser, or paste a copy here to restore it.</p>

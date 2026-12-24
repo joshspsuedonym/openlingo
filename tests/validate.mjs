@@ -6,8 +6,8 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-c1', 'sr-c2', 'sr-read', 'sr-words', 'sr-read2', 'sr-read3', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-c1', 'ru-c2', 'ru-read', 'ru-words', 'ru-read2', 'ru-read3', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-c1', 'zh-c2', 'zh-read', 'zh-words', 'zh-read2', 'zh-read3', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-c1', 'fr-c2', 'fr-read', 'fr-words', 'fr-read2', 'fr-read3']) if (!/-(words|read2|read3|c1)$/.test(f) || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
-for (const f of ['grammar', 'grammar-ext', 'grammar-b2', 'grammar-c1']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
+for (const f of ['sr', 'sr-ext', 'sr-a2', 'sr-b1', 'sr-b2', 'sr-c1', 'sr-c2', 'sr-read', 'sr-words', 'sr-read2', 'sr-read3', 'ru', 'ru-ext', 'ru-a2', 'ru-b1', 'ru-b2', 'ru-c1', 'ru-c2', 'ru-read', 'ru-words', 'ru-read2', 'ru-read3', 'zh', 'zh-ext', 'zh-a2', 'zh-b1', 'zh-b2', 'zh-c1', 'zh-c2', 'zh-read', 'zh-words', 'zh-read2', 'zh-read3', 'fr', 'fr-a2', 'fr-b1', 'fr-b2', 'fr-c1', 'fr-c2', 'fr-read', 'fr-words', 'fr-read2', 'fr-read3', 'es', 'es-a2', 'es-b1', 'es-b2', 'es-c1', 'es-c2', 'es-read', 'es-words', 'es-read2', 'es-read3']) if (!/-(words|read2|read3|c1)$/.test(f) || fs.existsSync(path.join(root, `js/courses/${f}.js`))) vm.runInContext(fs.readFileSync(path.join(root, `js/courses/${f}.js`), 'utf8'), ctx);
+for (const f of ['grammar', 'grammar-ext', 'grammar-b2', 'grammar-c1', 'grammar-es']) vm.runInContext(fs.readFileSync(path.join(root, `js/${f}.js`), 'utf8'), ctx);
 const GRAMMAR = ctx.window.OL_GRAMMAR;
 const COURSES = ctx.window.OL_COURSES;
 const PUNCT = /[.,!?;:«»"“”„…()¿¡，。？！、：；—–]/g;
@@ -16,8 +16,8 @@ const err = m => { errors++; console.log('ERROR', m); };
 const warn = m => { warns++; console.log('warn ', m); };
 const TONE = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g;
 
-for (const id of ['sr', 'ru', 'zh', 'fr']) {
-  const c = COURSES[id], zh = id === 'zh', fr = id === 'fr';
+for (const id of ['sr', 'ru', 'zh', 'fr', 'es']) {
+  const c = COURSES[id], zh = id === 'zh', fr = id === 'fr' || id === 'es';     // fr: Latin script (French, Spanish)
   const words = new Map(), gl = c.gloss;
   const enOf = new Map();
   let nW = 0, nS = 0;
@@ -143,8 +143,8 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
 // grammar topics, drills and verb tables
 const LATIN = /[a-zA-Zčćžšđ]/, CYR = /[Ѐ-ӿ]/;
 const noHint = t => t.replace(/\([^)]*\)/g, '');      // English hints in brackets are allowed
-for (const id of ['sr', 'ru', 'zh', 'fr']) {
-  const G = GRAMMAR?.[id], zh = id === 'zh', fr = id === 'fr', cyr = id === 'sr' || id === 'ru';
+for (const id of ['sr', 'ru', 'zh', 'fr', 'es']) {
+  const G = GRAMMAR?.[id], zh = id === 'zh', fr = id === 'fr', es = id === 'es', cyr = id === 'sr' || id === 'ru';
   if (!G) { err(`${id} has no grammar`); continue; }
   const ids = new Set();
   let nd = 0;
@@ -169,7 +169,7 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
       }
       if (cyr) [noHint(s), ...o].forEach(x => { if (LATIN.test(x)) err(`${where} has Latin letters in "${x}"`); });
       if (cyr && !CYR.test(noHint(s) + o[0])) err(`${where} is not Cyrillic`);
-      if (fr && [s, ...o].some(x => /’/.test(x))) err(`${where} uses a curly apostrophe`);
+      if ((fr || es) && [s, ...o].some(x => /’/.test(x))) err(`${where} uses a curly apostrophe`);
       if (id === 'sr' && [s, ...o].some(x => /[ыэъёщ]/.test(x))) err(`${where} has Russian-only letters`);
       if (id === 'ru' && [s, ...o].some(x => /[јљњћђџ]/.test(x))) err(`${where} has Serbian-only letters`);
     });
@@ -177,6 +177,7 @@ for (const id of ['sr', 'ru', 'zh', 'fr']) {
   (G.verbs || []).forEach(v => {
     if (v[2].length !== 6 || v[2].some(f => !f)) err(`${id} verb ${v[0]} needs 6 present forms`);
     if (fr) { if (!['avoir', 'être'].includes(v[3]) || !v[4]) err(`${id} verb ${v[0]} needs an auxiliary and a participle`); }
+    else if (es) { if (!Array.isArray(v[3]) || v[3].length !== 6 || v[3].some(f => !f)) err(`${id} verb ${v[0]} needs 6 past forms`); }
     else if (!Array.isArray(v[3]) || v[3].length !== 3) err(`${id} verb ${v[0]} needs 3 past forms`);
     if (cyr && [v[0], ...v[2], ...v[3]].some(f => LATIN.test(f))) err(`${id} verb ${v[0]} has Latin letters`);
   });

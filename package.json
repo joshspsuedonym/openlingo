@@ -1,7 +1,7 @@
 {
   "name": "openlingo",
   "version": "1.0.0",
-  "description": "Free, offline language courses for Serbian, Russian, Mandarin Chinese and French. Plain HTML, CSS and JavaScript.",
+  "description": "Free, offline language courses for Serbian, Russian, Mandarin Chinese, French and Spanish. Plain HTML, CSS and JavaScript.",
   "private": true,
   "license": "MIT",
   "type": "module",
