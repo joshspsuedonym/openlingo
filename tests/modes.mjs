@@ -9,9 +9,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
 const SHOTS = path.join(here, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
-const ALL = ['sr', 'ru', 'zh', 'fr', 'es', 'pl'];
+const ALL = ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk'];
 const RUN = process.env.COURSE ? process.env.COURSE.split(',') : ALL;       // COURSE=es runs one course
-if (!RUN.every(id => ALL.includes(id))) { console.error('Use COURSE=sr,ru,zh,fr,es,pl'); process.exit(2); }
+if (!RUN.every(id => ALL.includes(id))) { console.error('Use COURSE=sr,ru,zh,fr,es,pl,uk'); process.exit(2); }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
@@ -197,6 +197,18 @@ const checks = await page.evaluate(() => {
     T('pl', 'Mam siostra', ['Mam brata.'], false),
     T('pl', 'pije', ['piję'], false, null, false, true),
     T('pl', 'mogl', ['mógł'], false, null, false, true),
+    T('uk', 'dyakuyu, ya vtomlenyi', ['Дякую, я втомлений.'], true, null, true),
+    T('uk', 'Ya zhyvu v Kyievi', ['Я живу в Києві.'], true, null, true),
+    T('uk', 'Ya lyublyu chai', ['Я люблю каву.'], false),
+    T('uk', 'Kava', ['Кава'], true, null, true),
+    T('uk', 'Я живу в Києві', ['Я живу у Києві.'], true, null, false),
+    T('uk', 'Оля і Марко йдуть зі мною', ['Оля й Марко ідуть із мною.'], true, null, false),
+    T('uk', 'Люблю каву', ['Я люблю каву.'], true),
+    T('uk', 'п’ять', ["п'ять"], true, null, false),
+    T('uk', 'Я люблю чай', ['Я люблю каву.'], false),
+    T('uk', 'ім', ['їм'], false, null, false, true),
+    T('uk', 'пишет', ['пише'], false, null, false, true),
+    T('uk', 'йдеш', ['ідеш'], true, null, false, true),
     T('pl', 'ja piję', ['piję'], true, null, false, true),
     T('sr', 'Ja sam student', ['Ја сам студент.'], true),
     T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
@@ -208,7 +220,7 @@ const checks = await page.evaluate(() => {
     T('zh', 'wǒ shí xuésheng', ['我|是|学生。'], true, zhItem, true),
     T('zh', 'ni shi xuesheng', ['我|是|学生。'], false, zhItem),
     // sentences about the speaker accept a man's and a woman's form
-    ...[['sr', 'Болестан сам.', 'Болесна сам'], ['ru', 'Я устала после работы.', 'Я устал после работы'], ['fr', 'Je suis étudiant.', 'Je suis étudiante'], ['es', 'Estoy enfermo.', 'Estoy enferma']]
+    ...[['sr', 'Болестан сам.', 'Болесна сам'], ['ru', 'Я устала после работы.', 'Я устал после работы'], ['fr', 'Je suis étudiant.', 'Je suis étudiante'], ['es', 'Estoy enfermo.', 'Estoy enferma'], ['uk', 'Я голодний.', 'Я голодна']]
       .map(([id, s, typed]) => T(id, typed, COURSES[id].sents.filter(x => x.t === s).flatMap(x => [x.t, ...x.also]), true)),
     // a wrong ending or another real word is a mistake; a slip that makes no word is a typo
     T('sr', 'Пијем кафа', ['Пијем кафу.'], false),
@@ -223,6 +235,8 @@ const checks = await page.evaluate(() => {
     T('es', 'Quiero una cervezza', ['Quiero una cerveza.'], true),
     T('es', 'Quiero unacerveza', ['Quiero una cerveza.'], true),
     T('es', 'Tenga dos hermanos', ['Tengo dos hermanos.'], false),
+    T('uk', 'Я живу у великий квартирі', ['Я живу у великій квартирі.'], false),
+    T('uk', 'Я працюю в офіссі', ['Я працюю в офісі.'], true),
     T('pl', 'Mam brat', ['Mam brata.'], false),
     T('pl', 'Dziękuję, jestem zmęczomy', ['Dziękuję, jestem zmęczony.'], true),
     T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], false),
@@ -234,13 +248,13 @@ const checks = await page.evaluate(() => {
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 
-// Spanish and Polish verb practice types some past forms, accents required; other courses only choose them
+// Spanish, Polish and Ukrainian verb practice types some past forms, accents required; other courses only choose them
 const past = await page.evaluate(() => {
   const { buildConj, checkTarget, COURSES } = window.__OL, plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const errs = []; let typed = 0, accented = 0;
-  for (const id of ['es', 'pl', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
+  for (const id of ['es', 'pl', 'uk', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
     const c = COURSES[id], q = buildConj(c, null).filter(e => /past tense/.test(e.prompt)), w = q.filter(e => e.k === 'write');
-    if (q.length !== 3 || w.length !== (id === 'es' || id === 'pl' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
+    if (q.length !== 3 || w.length !== (['es', 'pl', 'uk'].includes(id) ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
     for (const e of w) {
       const a = e.answers[0], ok = t => checkTarget(c, t, e.answers, e.item, e.mode === 'conj').ok;
       typed++;

@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [sr, ru, zh, fr, es, pl]
+        course: [sr, ru, zh, fr, es, pl, uk]
         part: ['1-20', '21-40', '41-60', modes]
     env:
       COURSE: ${{ matrix.course }}
