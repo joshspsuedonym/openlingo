@@ -192,6 +192,7 @@ const checks = await page.evaluate(() => {
     T('es', 'Ella esta en casa', ['Ella está en casa.'], true, null, true),
     T('es', 'hablas', ['habla'], false, null, false, true),
     T('pl', 'Dziekuje, jestem zmeczony', ['Dziękuję, jestem zmęczony.'], true, null, true),
+    T('pl', 'Jestem głodna', COURSES.pl.sents.filter(s => s.t === 'Jestem głodny.').flatMap(s => [s.t, ...s.also]), true),
     T('pl', 'mały dom', ['Mały dom.'], true),
     T('pl', 'Ja mam brata', ['Mam brata.'], true),
     T('pl', 'Mam siostra', ['Mam brata.'], false),
@@ -245,6 +246,12 @@ const checks = await page.evaluate(() => {
     T('zh', '你是学生', ['我|是|学生。'], false, zhItem),
   ];
 });
+// a woman's form counts as correct, not as a typo, and accent help shows the form that was typed
+const forms = await page.evaluate(() => {
+  const { checkTarget, COURSES } = window.__OL, A = ['Jestem zmęczony.', 'Jestem zmęczona.'];
+  return { exact: checkTarget(COURSES.pl, 'Jestem zmęczona', A), plain: checkTarget(COURSES.pl, 'Jestem zmeczona', A) };
+});
+if (forms.exact.typo || forms.exact.note || forms.plain.fix !== 'Jestem zmęczona.') errors.push('typed forms: ' + JSON.stringify(forms));
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 

@@ -21,7 +21,7 @@ C.units.push(
       ['autorytet', 'authority (respect)', 'authority'],
       ['przełożony', 'superior', 'supervisor'],
     ], [
-      ['Kieruje zespołem dwunastu osób.', 'She leads a team of twelve people.', 'He leads a team of twelve people.', 'She manages a team of twelve people.'],
+      ['Kieruje zespołem dwunastu osób.', 'She leads a team of twelve people.', 'He leads a team of twelve people.', 'She manages a team of twelve people.', 'He manages a team of twelve people.', 'She runs a team of twelve people.', 'He runs a team of twelve people.', '~Kieruje zespołem 12 osób.'],
       ['Zaufanie buduje się latami, a traci w chwilę.', 'Trust takes years to build and a moment to lose.', 'Trust is built over years and lost in a moment.'],
       ['Dobry szef motywuje, a nie straszy.', 'A good boss motivates rather than frightens.', 'A good boss motivates and does not frighten.'],
       ['Autorytetu nie da się narzucić.', 'Authority cannot be imposed.', 'You cannot impose authority.'],
@@ -35,10 +35,10 @@ C.units.push(
       ['poruszyć', 'to raise (a topic) / to move', 'to raise', 'to bring up', 'to move'],
       ['uczestnik', 'participant'],
     ], [
-      ['Kto dziś spisuje protokół?', 'Who is taking the minutes today?'],
-      ['Decyzję podjęto jednogłośnie.', 'The decision was made unanimously.', 'The decision was taken unanimously.'],
-      ['Zebranie przełożono na czwartek.', 'The meeting was postponed until Thursday.', 'The meeting has been moved to Thursday.', 'The meeting was moved to Thursday.'],
-      ['Chciałbym poruszyć jeszcze jedną kwestię.', 'I would like to raise one more issue.', 'I would like to bring up one more issue.'],
+      ['Kto dziś spisuje protokół?', 'Who is taking the minutes today?', '~Kto dzisiaj spisuje protokół?'],
+      ['Decyzję podjęto jednogłośnie.', 'The decision was made unanimously.', 'The decision was taken unanimously.', 'The decision was unanimous.', '=Jednogłośnie podjęto decyzję.', '=Podjęto decyzję jednogłośnie.'],
+      ['Zebranie przełożono na czwartek.', 'The meeting was postponed until Thursday.', 'The meeting has been moved to Thursday.', 'The meeting was moved to Thursday.', 'The meeting has been postponed until Thursday.', 'The meeting has been postponed to Thursday.'],
+      ['Chciałbym poruszyć jeszcze jedną kwestię.', 'I would like to raise one more issue.', 'I would like to bring up one more issue.', 'I would like to raise another issue.', 'I would like to bring up another issue.', '~Chciałabym poruszyć jeszcze jedną kwestię.'],
       ['Połowa uczestników wyszła przed końcem.', 'Half of the participants left before the end.', 'Half the participants left before the end.'],
     ]),
     L('Making decisions', [
@@ -49,7 +49,7 @@ C.units.push(
       ['rozważyć', 'to consider', 'to weigh up'],
       ['skutek', 'effect', 'result', 'consequence'],
     ], [
-      ['Rozważyliśmy wszystkie możliwości.', 'We considered all the possibilities.', 'We have considered all the options.', 'We considered all the options.'],
+      ['Rozważyliśmy wszystkie możliwości.', 'We considered all the possibilities.', 'We have considered all the options.', 'We considered all the options.', 'We have considered all the possibilities.', '~Rozważyłyśmy wszystkie możliwości.'],
       ['Kto weźmie na siebie odpowiedzialność?', 'Who will take responsibility?'],
       ['Zważywszy, że czasu jest mało, to nasz priorytet.', 'Given that time is short, this is our priority.', 'Given that there is little time, this is our priority.'],
       ['Wskazana byłaby większa ostrożność.', 'Greater caution would be advisable.', 'More caution would be advisable.'],
@@ -96,7 +96,7 @@ C.units.push(
       ['pusty frazes', 'empty phrase', 'platitude'],
     ], [
       ['Przemówienie poruszyło nawet jego przeciwników.', 'The speech moved even his opponents.'],
-      ['Dobry mówca słucha swoich słuchaczy.', 'A good speaker listens to his listeners.'],
+      ['Dobry mówca słucha swoich słuchaczy.', 'A good speaker listens to his listeners.', 'A good speaker listens to their audience.', 'A good speaker listens to his audience.', 'A good speaker listens to their listeners.'],
       ['Powtórzenie to najstarsze narzędzie retoryki.', 'Repetition is the oldest tool of rhetoric.'],
       ['Za pięknymi słowami nic się nie kryło.', 'There was nothing behind the beautiful words.', 'Nothing was hidden behind the beautiful words.'],
       ['Im zwięźlej, tym lepiej.', 'The more concise, the better.'],
@@ -110,9 +110,9 @@ C.units.push(
       ['słuszność', 'rightness', 'validity'],
     ], [
       ['Wprawdzie jest drogi, ale na dłuższą metę się opłaca.', 'Admittedly it is expensive, but in the long run it pays off.'],
-      ['Przyznaję, że o tym nie pomyślałam.', 'I admit that I had not thought of that.', 'I admit that I did not think about that.'],
-      ['Chciałbym doprecyzować to, co mówiłem wczoraj.', 'I would like to clarify what I said yesterday.'],
-      ['Nawet nie raczył przeczytać raportu.', 'He did not even bother to read the report.'],
+      ['Przyznaję, że o tym nie pomyślałam.', 'I admit that I had not thought of that.', 'I admit that I did not think about that.', 'I admit I had not thought of that.', 'I admit I did not think of that.', 'I admit that I did not think of that.', '~Przyznaję, że o tym nie pomyślałem.'],
+      ['Chciałbym doprecyzować to, co mówiłem wczoraj.', 'I would like to clarify what I said yesterday.', '~Chciałabym doprecyzować to, co mówiłam wczoraj.'],
+      ['Nawet nie raczył przeczytać raportu.', 'He did not even bother to read the report.', 'He did not even deign to read the report.'],
       ['Mam jedno zastrzeżenie.', 'I have one reservation.', 'I have one objection.'],
     ]),
   ], { title: 'Mowa weselna', lines: [
@@ -142,8 +142,8 @@ C.units.push(
       ['pieczątka', '(rubber) stamp', 'stamp'],
     ], [
       ['Odsyłali mnie od okienka do okienka.', 'They sent me from counter to counter.', 'They sent me from one counter to another.'],
-      ['Pani wniosek został odrzucony.', 'Your application has been rejected.', 'Your application was rejected.'],
-      ['Bez pieczątki dokument jest nieważny.', 'Without a stamp the document is invalid.', 'The document is not valid without a stamp.'],
+      ['Pani wniosek został odrzucony.', 'Your application has been rejected.', 'Your application was rejected.', '~Pana wniosek został odrzucony.', '~Pański wniosek został odrzucony.', '~Twój wniosek został odrzucony.'],
+      ['Bez pieczątki dokument jest nieważny.', 'Without a stamp the document is invalid.', 'The document is not valid without a stamp.', 'A document without a stamp is invalid.', '=Dokument bez pieczątki jest nieważny.', '=Dokument jest nieważny bez pieczątki.'],
       ['Urzędnik nawet nie podniósł wzroku.', 'The official did not even look up.', 'The clerk did not even look up.'],
       ['Załatwienie sprawy trwa do dwóch miesięcy.', 'Dealing with the matter takes up to two months.', 'The matter takes up to two months to settle.'],
     ]),
@@ -157,7 +157,7 @@ C.units.push(
     ], [
       ['Ustawa wchodzi w życie pierwszego stycznia.', 'The act comes into force on the first of January.', 'The law comes into force on the first of January.'],
       ['Kto narusza przepisy, podlega karze grzywny.', 'Whoever breaks the regulations is liable to a fine.', 'Whoever violates the regulations is subject to a fine.'],
-      ['Zasada obowiązuje wszystkich bez wyjątku.', 'The rule applies to everyone without exception.'],
+      ['Zasada obowiązuje wszystkich bez wyjątku.', 'The rule applies to everyone without exception.', 'The rule applies to everybody without exception.'],
       ['Kto nadzoruje nadzorców?', 'Who oversees the overseers?', 'Who supervises the supervisors?'],
       ['Regulamin wyraźnie tego zabrania.', 'The regulations expressly forbid it.', 'The rules expressly forbid this.'],
     ]),
@@ -170,7 +170,7 @@ C.units.push(
       ['uiścić', 'to pay (formal)', 'to pay'],
     ], [
       ['Opłatę należy uiścić w ciągu czternastu dni.', 'The fee must be paid within fourteen days.'],
-      ['Zgodnie z prawem ma pan dziesięć dni na odpowiedź.', 'In accordance with the law, you have ten days to reply.', 'According to the law, you have ten days to reply.'],
+      ['Zgodnie z prawem ma pan dziesięć dni na odpowiedź.', 'In accordance with the law, you have ten days to reply.', 'According to the law, you have ten days to reply.', 'According to the law, you have ten days to respond.', 'By law, you have ten days to reply.', '~Zgodnie z prawem ma pani dziesięć dni na odpowiedź.'],
       ['Od decyzji przysługuje odwołanie.', 'The decision may be appealed.', 'There is a right to appeal against the decision.'],
       ['Uprasza się o zachowanie ciszy.', 'You are requested to keep silent.', 'Silence is requested.', 'Please keep quiet.'],
       ['Obywatele zasługują na zrozumiały język.', 'Citizens deserve understandable language.', 'Citizens deserve clear language.'],
@@ -201,11 +201,11 @@ C.units.push(
       ['wstydzić się', 'to be ashamed'],
       ['wzruszenie', 'emotion (being moved)', 'emotion'],
     ], [
-      ['Poczułem ogromną ulgę, słysząc jej głos.', 'I felt enormous relief on hearing her voice.', 'I felt huge relief hearing her voice.'],
+      ['Poczułem ogromną ulgę, słysząc jej głos.', 'I felt enormous relief on hearing her voice.', 'I felt huge relief hearing her voice.', 'I felt a huge relief when I heard her voice.', 'I felt an enormous relief when I heard her voice.', '~Poczułam ogromną ulgę, słysząc jej głos.'],
       ['Czasem człowiek musi się po prostu wygadać.', 'Sometimes a person simply has to talk it all out.', 'Sometimes you just need to get it off your chest.'],
-      ['Zazdrość mówi więcej o tym, kto ją czuje.', 'Envy says more about the person who feels it.'],
+      ['Zazdrość mówi więcej o tym, kto ją czuje.', 'Envy says more about the person who feels it.', 'Jealousy says more about the person who feels it.', 'Envy says more about whoever feels it.'],
       ['Nie ma się czego wstydzić.', 'There is nothing to be ashamed of.'],
-      ['Lęk ma wielkie oczy.', 'Fear has big eyes.', 'Fear makes things look bigger.'],
+      ['Strach ma wielkie oczy.', 'Fear has big eyes.', 'Fear makes things look bigger.'],
     ]),
     L('Thinking', [
       ['umysł', 'mind'],
@@ -231,7 +231,7 @@ C.units.push(
     ], [
       ['Dzieci naśladują zachowanie dorosłych.', 'Children imitate the behaviour of adults.', "Children imitate adults' behavior."],
       ['Pochwała działa lepiej niż kara.', 'Praise works better than punishment.'],
-      ['Działał pod wpływem impulsu i od razu pożałował.', 'He acted on impulse and regretted it at once.', 'He acted on impulse and immediately regretted it.'],
+      ['Działał pod wpływem impulsu i od razu pożałował.', 'He acted on impulse and regretted it at once.', 'He acted on impulse and immediately regretted it.', 'He acted on impulse and regretted it immediately.', 'He acted on an impulse and regretted it right away.'],
       ['Przezwyciężyła lęk wysokości.', 'She overcame her fear of heights.'],
       ['To był odruch, nie decyzja.', 'It was a reflex, not a decision.'],
     ]),
@@ -261,7 +261,7 @@ C.units.push(
       ['hamować', 'to brake / to slow down', 'to brake', 'to slow down'],
       ['współzależność', 'interdependence'],
     ], [
-      ['Firma przeniosła produkcję na inny kontynent.', 'The company moved production to another continent.', 'The company has moved production to another continent.'],
+      ['Firma przeniosła produkcję na inny kontynent.', 'The company moved production to another continent.', 'The company has moved production to another continent.', 'The company relocated production to another continent.', 'The company moved its production to another continent.'],
       ['Towary przekraczają granice, których ludzie nie mogą przekroczyć.', 'Goods cross borders that people cannot cross.'],
       ['Zarówno zwolennicy, jak i przeciwnicy mają trochę racji.', 'Both the supporters and the opponents are partly right.'],
       ['Szukają taniej siły roboczej.', 'They are looking for cheap labour.', 'They are looking for a cheap workforce.', 'They are looking for cheap labor.'],
@@ -279,7 +279,7 @@ C.units.push(
       ['Wczoraj byli wrogami, dziś są sojusznikami.', 'Yesterday they were enemies, today they are allies.'],
       ['Mały kraj zaproponował, że będzie pośredniczyć.', 'A small country offered to mediate.'],
       ['Sama groźba wystarczyła.', 'The threat alone was enough.', 'The mere threat was enough.'],
-      ['Wydalono trzech dyplomatów.', 'Three diplomats were expelled.'],
+      ['Wydalono trzech dyplomatów.', 'Three diplomats were expelled.', 'They expelled three diplomats.', 'Three diplomats have been expelled.'],
     ]),
     L('Development', [
       ['rozwój', 'development'],
@@ -290,10 +290,10 @@ C.units.push(
       ['współpracować', 'to cooperate', 'to collaborate'],
     ], [
       ['To kraj, którego gospodarka zależy od miedzi.', 'It is a country whose economy depends on copper.'],
-      ['Korupcja hamuje rozwój.', 'Corruption slows down development.', 'Corruption hampers development.'],
+      ['Korupcja hamuje rozwój.', 'Corruption slows down development.', 'Corruption hampers development.', 'Corruption hinders development.', 'Corruption holds back development.'],
       ['Pomoc nie dotarła do tych, którzy jej potrzebowali.', 'The aid did not reach those who needed it.'],
       ['Sprzedają surowce, a kupują gotowe produkty.', 'They sell raw materials and buy finished products.'],
-      ['Nikt nie rozwija się w pojedynkę: trzeba współpracować.', 'Nobody develops alone: we have to cooperate.', 'No one develops alone: one must cooperate.'],
+      ['Nikt nie rozwija się w pojedynkę: trzeba współpracować.', 'Nobody develops alone: we have to cooperate.', 'No one develops alone: one must cooperate.', 'No one develops alone: we have to cooperate.', 'Nobody develops alone: you have to cooperate.'],
     ]),
   ], { title: 'Koszulka', lines: [
     ['Uczennica', 'Proszę pana, skąd jest moja koszulka?', 'Sir, where is my T-shirt from?'],
@@ -335,7 +335,7 @@ C.units.push(
       ['inwigilacja', 'surveillance'],
       ['śledzić', 'to follow / to track', 'to follow', 'to track'],
     ], [
-      ['Wszystko, co robimy w sieci, zostawia ślad.', 'Everything we do online leaves a trace.'],
+      ['Wszystko, co robimy w sieci, zostawia ślad.', 'Everything we do online leaves a trace.', 'Everything we do on the internet leaves a trace.'],
       ['Nikt nie czyta regulaminu przed wyrażeniem zgody.', 'Nobody reads the terms before giving consent.', 'No one reads the terms before giving their consent.'],
       ['Wyciek ujawnił dane tysięcy klientów.', 'The leak revealed the data of thousands of customers.', 'A leak exposed the data of thousands of customers.'],
       ['Gdzie są przechowywane nasze zdjęcia?', 'Where are our photos stored?', 'Where are our pictures stored?'],
@@ -381,7 +381,7 @@ C.units.push(
       ['akapit', 'paragraph'],
       ['wątek', '(plot) thread', 'thread', 'plot line'],
     ], [
-      ['Narrator okłamuje nas od pierwszego akapitu.', 'The narrator lies to us from the first paragraph.'],
+      ['Narrator okłamuje nas od pierwszego akapitu.', 'The narrator lies to us from the first paragraph.', 'The narrator has been lying to us since the first paragraph.'],
       ['Dobra przenośnia oświetla, zła zasłania.', 'A good metaphor illuminates, a bad one obscures.'],
       ['W ostatnim rozdziale ton zupełnie się zmienia.', 'In the last chapter the tone changes completely.', 'The tone changes completely in the last chapter.'],
       ['Pisanie to przede wszystkim skreślanie.', 'Writing is above all crossing out.'],
@@ -396,9 +396,9 @@ C.units.push(
       ['maczać w czymś palce', 'to have a hand in something'],
     ], [
       ['Nie rób z igły widły!', 'Do not make a mountain out of a molehill!', "Don't make a mountain out of a molehill!"],
-      ['Szef ma dzisiaj muchy w nosie.', 'The boss is in a bad mood today.'],
-      ['Tym prezentem trafiłaś w dziesiątkę.', 'You were spot on with that present.', "You hit the bull's-eye with that present."],
-      ['Przepraszam, bujałem w obłokach.', 'Sorry, my head was in the clouds.', 'Sorry, I was daydreaming.'],
+      ['Szef ma dzisiaj muchy w nosie.', 'The boss is in a bad mood today.', '=Szef dzisiaj ma muchy w nosie.', '=Dzisiaj szef ma muchy w nosie.', '~Szef ma dziś muchy w nosie.'],
+      ['Tym prezentem trafiłaś w dziesiątkę.', 'You were spot on with that present.', "You hit the bull's-eye with that present.", '~Tym prezentem trafiłeś w dziesiątkę.'],
+      ['Przepraszam, bujałem w obłokach.', 'Sorry, my head was in the clouds.', 'Sorry, I was daydreaming.', 'Sorry, I had my head in the clouds.', '~Przepraszam, bujałam w obłokach.'],
       ['Na pewno maczał w tym palce.', 'He certainly had a hand in it.', 'He surely had a hand in this.'],
     ]),
     L('The classics', [
@@ -442,7 +442,7 @@ C.units.push(
       ['łagodzić', 'to relieve / to soothe', 'to relieve', 'to ease', 'to soothe'],
     ], [
       ['Rozpoznanie przyszło za późno.', 'The diagnosis came too late.'],
-      ['Proszę nic nie jeść, dopóki pana nie zawołamy.', 'Please do not eat anything until we call you.'],
+      ['Proszę nic nie jeść, dopóki pana nie zawołamy.', 'Please do not eat anything until we call you.', '~Proszę nic nie jeść, dopóki pani nie zawołamy.'],
       ['Skutki uboczne mijają po kilku dniach.', 'The side effects pass after a few days.', 'The side effects go away after a few days.'],
       ['Opieka paliatywna nie leczy, ale łagodzi ból.', 'Palliative care does not cure, but it relieves pain.'],
       ['Operacja poszła lepiej, niż się spodziewano.', 'The operation went better than expected.'],
@@ -455,7 +455,7 @@ C.units.push(
       ['bezpłatny', 'free of charge', 'free'],
       ['oddział ratunkowy', 'emergency department', 'emergency room', 'accident and emergency'],
     ], [
-      ['Oddział ratunkowy pęka w szwach.', 'The emergency department is bursting at the seams.'],
+      ['Oddział ratunkowy pęka w szwach.', 'The emergency department is bursting at the seams.', 'The emergency ward is bursting at the seams.', 'The emergency room is bursting at the seams.'],
       ['Dostęp do leczenia nie powinien zależeć od portfela.', 'Access to treatment should not depend on your wallet.'],
       ['Kogo stać, ten leczy się prywatnie.', 'Those who can afford it get private treatment.', 'Whoever can afford it gets treated privately.'],
       ['Na wsi jest niedobór lekarzy.', 'There is a shortage of doctors in the countryside.', 'There is a shortage of doctors in rural areas.'],
@@ -531,8 +531,8 @@ C.units.push(
     ], [
       ['Najem krótkoterminowy wypiera mieszkańców.', 'Short-term rental is pushing out the residents.', 'Short-term rentals are pushing out residents.'],
       ['Lubię anonimowość wielkich miast.', 'I like the anonymity of big cities.'],
-      ['Przestrzeń publiczna należy do wszystkich.', 'Public space belongs to everyone.'],
-      ['Brakuje mi zgiełku mojej dzielnicy.', 'I miss the hustle and bustle of my neighbourhood.', 'I miss the bustle of my district.'],
+      ['Przestrzeń publiczna należy do wszystkich.', 'Public space belongs to everyone.', 'Public space belongs to everybody.'],
+      ['Brakuje mi zgiełku mojej dzielnicy.', 'I miss the hustle and bustle of my neighbourhood.', 'I miss the bustle of my district.', 'I miss the bustle of my neighbourhood.', 'I miss the hustle and bustle of my district.'],
       ['Gdy tylko skończą budowę, otworzą park.', 'As soon as they finish construction, they will open the park.'],
     ]),
   ], { title: 'Ostatni lokator', lines: [
@@ -561,7 +561,7 @@ C.units.push(
       ['dusza', 'soul'],
       ['wieczność', 'eternity'],
     ], [
-      ['Czy istnieje wolna wola, czy wszystko jest losem?', 'Does free will exist, or is everything fate?'],
+      ['Czy istnieje wolna wola, czy wszystko jest losem?', 'Does free will exist, or is everything fate?', 'Is there free will, or is everything fate?', 'Does free will exist, or is everything destiny?'],
       ['Każdy sam nadaje życiu sens.', 'Everyone gives meaning to life themselves.', 'Each person gives life its own meaning.'],
       ['Dziesięć minut u dentysty to wieczność.', "Ten minutes at the dentist's is an eternity.", 'Ten minutes at the dentist is an eternity.'],
       ['Niektóre pytania są cenniejsze niż odpowiedzi.', 'Some questions are more valuable than answers.'],
@@ -576,10 +576,10 @@ C.units.push(
       ['obowiązek', 'duty', 'obligation'],
     ], [
       ['To, co legalne, nie zawsze jest sprawiedliwe.', 'What is legal is not always just.', 'What is legal is not always fair.'],
-      ['Dobrze śpi ten, kto ma czyste sumienie.', 'Those with a clear conscience sleep well.', 'He who has a clear conscience sleeps well.'],
-      ['Łatwo oceniać z daleka.', 'It is easy to judge from a distance.', 'It is easy to judge from afar.'],
+      ['Dobrze śpi ten, kto ma czyste sumienie.', 'Those with a clear conscience sleep well.', 'He who has a clear conscience sleeps well.', 'Whoever has a clear conscience sleeps well.'],
+      ['Łatwo oceniać z daleka.', 'It is easy to judge from a distance.', 'It is easy to judge from afar.', '~Łatwo jest oceniać z daleka.'],
       ['Dobroć nie potrzebuje świadków.', 'Kindness needs no witnesses.', 'Kindness does not need witnesses.'],
-      ['Gdybym wiedziała, postąpiłabym inaczej.', 'Had I known, I would have acted differently.', 'If I had known, I would have acted differently.'],
+      ['Gdybym wiedziała, postąpiłabym inaczej.', 'Had I known, I would have acted differently.', 'If I had known, I would have acted differently.', '~Gdybym wiedział, postąpiłbym inaczej.'],
     ]),
     L('What matters', [
       ['wdzięczność', 'gratitude'],
@@ -589,7 +589,7 @@ C.units.push(
       ['cenić', 'to value', 'to appreciate'],
       ['poddać się', 'to give up / to surrender', 'to give up', 'to surrender'],
     ], [
-      ['Gdyby nie ty, poddałbym się.', 'If it were not for you, I would have given up.', 'If it were not for you, I would give up.'],
+      ['Gdyby nie ty, poddałbym się.', 'If it were not for you, I would have given up.', 'If it were not for you, I would give up.', 'Were it not for you, I would have given up.', 'If it had not been for you, I would have given up.', '~Gdyby nie ty, poddałabym się.'],
       ['Zdrowie cenimy dopiero wtedy, gdy je stracimy.', 'We value health only when we lose it.', 'We only value health once we have lost it.'],
       ['To, co ulotne, też bywa cenne.', 'What is fleeting can also be valuable.'],
       ['Zmiana zdania wymaga pokory.', 'Changing your mind takes humility.', "Changing one's mind requires humility."],
@@ -618,7 +618,7 @@ Object.assign(C.gloss, {
   'byłaby': 'would be', 'większa': 'greater', 'ostrożność': 'caution', 'skutków': 'effects', 'rozstrzygnąć': 'to settle', 'filię': 'branch',
   'lublinie': 'Lublin', 'przejrzałem': '(I) looked through (man)', 'koszty': 'costs', 'pierwsze': 'first', 'pierwszy': 'first',
   'będziemy': '(we) will be', 'minusie': 'minus (na minusie = in the red)', 'świetni': 'excellent', 'fachowcy': 'specialists', 'mała': 'small',
-  'dwoma': 'two', 'zespołami': 'teams', 'naraz': 'at once', 'kogoś': 'someone', 'okolicy': 'area', 'wobec': 'in view of',
+  'dwoma': 'two', 'zespołami': 'teams', 'naraz': 'at once', 'kogoś': 'someone', 'okolicy': 'area', 'wobec': 'towards / in view of', 'strach': 'fear',
   'zacząłbym': '(I) would start (man)', 'małego': 'small', 'rozsądne': 'reasonable', 'ocenimy': '(we) will assess', 'postanowione': 'decided',
   'spiszę': '(I) will write down', 'opinia': 'opinion', 'popiera': 'supports', 'swoje': "one's own", 'swojemu': "one's own", 'swoją': "one's own",
   'swoich': "one's own", 'tezy': 'theses', 'konkretnymi': 'concrete', 'przykładami': 'examples', 'obaliła': 'refuted', 'zdaniach': 'sentences',

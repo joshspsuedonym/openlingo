@@ -20,14 +20,14 @@ C.units.push(
       ['o ile wiem', 'as far as I know'],
       ['bez mała', 'almost (literary)', 'almost', 'nearly'],
     ], [
-      ['Ma poniekąd rację.', 'He is right, in a way.', 'In a way, he is right.', 'She is right, in a way.'],
-      ['O ile wiem, nikt tego nie sprawdził.', 'As far as I know, nobody has checked it.', 'As far as I know, nobody checked it.'],
+      ['Ma poniekąd rację.', 'He is right, in a way.', 'In a way, he is right.', 'She is right, in a way.', 'In a way, she is right.', '=Poniekąd ma rację.'],
+      ['O ile wiem, nikt tego nie sprawdził.', 'As far as I know, nobody has checked it.', 'As far as I know, nobody checked it.', 'As far as I know, no one has checked it.', 'As far as I know, no one checked it.'],
       ['To raczej nie był przypadek.', 'It was probably not a coincidence.', 'That was hardly a coincidence.'],
-      ['Czekaliśmy bez mała trzy godziny.', 'We waited for almost three hours.', 'We waited nearly three hours.'],
+      ['Czekaliśmy bez mała trzy godziny.', 'We waited for almost three hours.', 'We waited nearly three hours.', 'We waited almost three hours.', 'We waited for nearly three hours.', '~Czekałyśmy bez mała trzy godziny.'],
       ['Śmiem wątpić.', 'I beg to differ.', 'I dare to doubt it.'],
     ]),
     L('Irony', [
-      ['przekąs', '(ironic) sting', 'irony', 'sarcasm'],
+      ['z przekąsem', 'sarcastically / wryly', 'sarcastically', 'wryly', 'ironically'],
       ['aluzja', 'allusion', 'hint'],
       ['drwić', 'to mock', 'to jeer'],
       ['niby', 'supposedly / as if', 'supposedly', 'as if'],
@@ -158,7 +158,7 @@ C.units.push(
       ['Wydawca poszedł autorce na rękę.', 'The publisher accommodated the author.', 'The publisher met the author halfway.'],
       ['Więcej już nie ugramy.', 'We will not gain any more.', 'We are not going to gain anything more.'],
       ['Lepszy chudy kompromis niż tłusty proces.', 'Better a lean compromise than a fat lawsuit.', 'A lean compromise is better than a fat lawsuit.'],
-      ['Rozstali się w obopólnej zgodzie.', 'They parted by mutual agreement.', 'They parted by mutual consent.'],
+      ['Rozstali się za obopólną zgodą.', 'They parted by mutual agreement.', 'They parted by mutual consent.'],
     ]),
   ], { title: 'Pchli targ', lines: [
     ['Kupująca', 'Ile za ten zegar?', 'How much for this clock?'],
@@ -213,7 +213,7 @@ C.units.push(
       ['Wyrok nie jest jeszcze prawomocny.', 'The verdict is not yet final.', 'The verdict is not final yet.'],
       ['Sąd wziął pod uwagę okoliczności łagodzące.', 'The court took mitigating circumstances into account.', 'The court took the mitigating circumstances into account.'],
       ['Dostał rok w zawieszeniu na trzy lata.', 'He got a year, suspended for three years.', 'He was given one year suspended for three years.'],
-      ['Uniewinniono ją z braku dowodów.', 'She was acquitted for lack of evidence.'],
+      ['Uniewinniono ją z braku dowodów.', 'She was acquitted for lack of evidence.', 'She was acquitted due to lack of evidence.', 'She was acquitted because of a lack of evidence.'],
       ['Sprawiedliwości stało się zadość.', 'Justice has been done.', 'Justice was done.'],
     ]),
   ], { title: 'Kogut przed sądem', lines: [
@@ -257,7 +257,7 @@ C.units.push(
       ['Związek to jeszcze nie przyczyna.', 'A connection is not yet a cause.', 'A correlation is not a cause.'],
       ['Z tego, że nie widać, nie wynika, że nie ma.', 'Just because you cannot see it does not mean it is not there.', 'From the fact that it cannot be seen it does not follow that it does not exist.'],
       ['To coś więcej niż zbieg okoliczności.', 'It is more than a coincidence.', 'This is more than a coincidence.'],
-      ['Pozostaję sceptyczna.', 'I remain sceptical.', 'I remain skeptical.'],
+      ['Pozostaję sceptyczna.', 'I remain sceptical.', 'I remain skeptical.', '~Pozostaję sceptyczny.'],
     ]),
     L('Knowledge', [
       ['wiedza', 'knowledge'],
@@ -311,7 +311,7 @@ C.units.push(
       ['Ta praca spadła mi z nieba.', 'That job was a godsend.', 'This job was a godsend to me.'],
       ['Kiedy zadzwoniła, kamień spadł mi z serca.', 'When she called, it was a load off my mind.', 'When she rang, it was a weight off my mind.'],
       ['Dziadek ma serce na dłoni.', 'Grandpa is warm-hearted.', 'Grandpa has a heart of gold.', 'Grandfather has a heart of gold.'],
-      ['Ze złości prawie wyszłam z siebie.', 'I was almost beside myself with anger.', 'I nearly lost my temper completely.'],
+      ['Ze złości prawie wyszłam z siebie.', 'I was almost beside myself with anger.', 'I nearly lost my temper completely.', '~Ze złości prawie wyszedłem z siebie.'],
       ['Przed każdym koncertem mam motyle w brzuchu.', 'Before every concert I have butterflies in my stomach.', 'I have butterflies in my stomach before every concert.'],
     ]),
     L('Idioms of deceit', [
@@ -322,7 +322,7 @@ C.units.push(
       ['lać wodę', 'to waffle', 'to pad things out'],
     ], [
       ['Nie owijaj w bawełnę, mów wprost.', 'Do not beat about the bush, say it straight.', "Don't beat around the bush, say it straight."],
-      ['Dałam się nabić w butelkę.', 'I let myself be tricked.', 'I let myself be duped.', 'I got conned.'],
+      ['Dałam się nabić w butelkę.', 'I let myself be tricked.', 'I let myself be duped.', 'I got conned.', 'I got tricked.', 'I was conned.', '~Dałem się nabić w butelkę.'],
       ['Na egzaminie lał wodę przez dziesięć minut.', 'In the exam he waffled for ten minutes.', 'He waffled for ten minutes in the exam.'],
       ['Robią nas w konia.', 'They are making fools of us.', 'They are taking us for a ride.'],
     ]),
@@ -355,7 +355,7 @@ C.units.push(
       ['No jasne, że pamiętam!', 'Of course I remember!', 'Yeah, sure I remember!'],
       ['Serio? Nie żartujesz?', 'Seriously? You are not joking?', 'Really? You are not joking?'],
       ['Spoko, damy radę.', 'No worries, we will manage.', 'Cool, we will manage.'],
-      ['Wyszłam dosłownie na minutkę.', 'I went out for literally one minute.', 'I literally stepped out for a minute.'],
+      ['Wyszłam dosłownie na minutkę.', 'I went out for literally one minute.', 'I literally stepped out for a minute.', '~Wyszedłem dosłownie na minutkę.'],
     ]),
     L('Slang', [
       ['kasa', 'cash (slang) / till', 'cash', 'dough', 'money', 'till'],
@@ -366,8 +366,8 @@ C.units.push(
     ], [
       ['Nie mam kasy do pierwszego.', 'I have no cash until payday.', 'I am broke until the first of the month.', 'I have no money until the first.'],
       ['Ogarnij pokój, zanim przyjdą goście.', 'Sort out your room before the guests come.', 'Tidy up the room before the guests come.'],
-      ['Tańczący wujek to totalny obciach.', 'A dancing uncle is a total embarrassment.', 'The dancing uncle is a total embarrassment.'],
-      ['Nie ściemniaj, widziałam cię.', 'Do not fib, I saw you.', "Don't kid me, I saw you.", 'Stop bluffing, I saw you.'],
+      ['Tańczący wujek to totalny obciach.', 'A dancing uncle is a total embarrassment.', 'The dancing uncle is a total embarrassment.', 'A dancing uncle is totally embarrassing.'],
+      ['Nie ściemniaj, widziałam cię.', 'Do not fib, I saw you.', "Don't kid me, I saw you.", 'Stop bluffing, I saw you.', 'Stop lying, I saw you.', '~Nie ściemniaj, widziałem cię.'],
       ['Wkurzyło mnie to.', 'That annoyed me.', 'It ticked me off.', 'It annoyed me.'],
     ]),
     L('Reactions', [
@@ -378,9 +378,9 @@ C.units.push(
       ['trudno', 'too bad / oh well', 'too bad', 'oh well', 'tough'],
     ], [
       ['Daj spokój, to nic wielkiego.', 'Come off it, it is no big deal.', 'Drop it, it is no big deal.'],
-      ['Trudno, pójdziemy pieszo.', 'Oh well, we will walk.', 'Too bad, we will go on foot.'],
+      ['Trudno, pójdziemy pieszo.', 'Oh well, we will walk.', 'Too bad, we will go on foot.', 'Oh well, we will go on foot.', 'Never mind, we will walk.'],
       ['Dzięki za pomoc! Nie ma sprawy.', 'Thanks for the help! No problem.'],
-      ['Ale jaja, spotkałem ją w Japonii!', "You're kidding, I met her in Japan!", "That's wild, I ran into her in Japan!"],
+      ['Ale jaja, spotkałem ją w Japonii!', "You're kidding, I met her in Japan!", "That's wild, I ran into her in Japan!", '~Ale jaja, spotkałam ją w Japonii!'],
       ['Rano na drodze była masakra.', 'The road was a nightmare this morning.', 'It was a nightmare on the road this morning.'],
     ]),
   ], { title: 'Nauczyciel i slang', lines: [
@@ -423,7 +423,7 @@ C.units.push(
       ['Zmierzch zapadał powoli jak kurtyna.', 'Dusk fell slowly like a curtain.', 'Dusk was falling slowly, like a curtain.'],
       ['Jej szept był głośniejszy niż krzyk.', 'Her whisper was louder than a scream.', 'Her whisper was louder than a shout.'],
       ['Cień drzewa sięgał naszego okna.', 'The shadow of the tree reached our window.', "The tree's shadow reached our window."],
-      ['Nic dwa razy się nie zdarza.', 'Nothing happens twice.'],
+      ['Nic dwa razy się nie zdarza.', 'Nothing happens twice.', 'Nothing ever happens twice.'],
     ]),
     L('Style', [
       ['górnolotny', 'high-flown', 'lofty', 'grandiose'],
@@ -544,7 +544,7 @@ C.units.push(
       ['To było przejęzyczenie, słowo daję.', 'It was a slip of the tongue, I give you my word.', 'That was a slip of the tongue, I swear.'],
       ['Mówi biegle, choć z lekką naleciałością.', 'She speaks fluently, though with a slight trace of an accent.', 'He speaks fluently, though with a slight accent.'],
       ['Do przecinków trzeba mieć wyczucie.', 'You need a feel for commas.'],
-      ['Śnię już po polsku.', 'I already dream in Polish.', 'I dream in Polish now.'],
+      ['Śnię już po polsku.', 'I already dream in Polish.', 'I dream in Polish now.', '=Już śnię po polsku.'],
       ['W Szczebrzeszynie chrząszcz brzmi w trzcinie.', 'In Szczebrzeszyn a beetle buzzes in the reeds.'],
     ]),
   ], { title: 'Ostatnia lekcja', lines: [
@@ -577,7 +577,7 @@ Object.assign(C.gloss, {
   'zerwały': '(they) broke off', 'stosunki': 'relations', 'dyplomatyczne': 'diplomatic', 'przetrwał': 'survived / lasted', 'dobę': 'twenty-four hours',
   'zawarto': 'was concluded', 'ugodę': 'settlement', 'korzyść': 'benefit', 'obu': 'both', 'wydawca': 'publisher', 'poszedł': 'went',
   'autorce': 'author (woman)', 'ugramy': '(we) will gain', 'chudy': 'lean / thin', 'tłusty': 'fat', 'proces': 'trial / process',
-  'rozstali': '(they) parted', 'obopólnej': 'mutual', 'zgodzie': 'agreement', 'zegar': 'clock', 'trzysta': 'three hundred', 'antyk': 'antique',
+  'rozstali': '(they) parted', 'obopólną': 'mutual', 'zgodą': 'agreement', 'zegar': 'clock', 'trzysta': 'three hundred', 'antyk': 'antique',
   'tyłu': 'back (z tyłu = on the back)', 'made': '(English) made', 'in': '(English) in', 'china': 'China', 'chiny': 'China', 'stara': 'old',
   'starą': 'old', 'cywilizacja': 'civilisation', 'dorzucę': '(I) will throw in', 'historię': 'story', 'hrabinie': 'countess', 'hrabina': 'countess',
   'osiemdziesiąt': 'eighty', 'targowała': 'haggled', 'zażądał': 'demanded', 'wniósł': 'moved for / brought in', 'uniewinnienie': 'acquittal',
