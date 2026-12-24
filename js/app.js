@@ -3,7 +3,7 @@
 'use strict';
 
 const COURSES = window.OL_COURSES;
-const ORDER = ['sr', 'ru', 'zh', 'fr', 'es', 'pl'];
+const ORDER = ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk'];
 const DAY = 864e5, HEART_MS = 30 * 60 * 1000, MAXH = 5;
 const INT = [0, 1, 2, 4, 8, 16, 32];           // spaced-repetition intervals in days, per box
 const KEY = 'openlingo.v1';
@@ -22,6 +22,8 @@ const PUNCT = /[.,!?;:«»"“”„…()¿¡，。？！、：；—–]/g;
 // ---------- transliteration
 const SR_LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'đ', е: 'e', ж: 'ž', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj', м: 'm', н: 'n', њ: 'nj', о: 'o', п: 'p', р: 'r', с: 's', т: 't', ћ: 'ć', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'č', џ: 'dž', ш: 'š' };
 const RU_LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: 'ʺ', ы: 'y', ь: 'ʹ', э: 'e', ю: 'yu', я: 'ya' };
+const UK_LAT = { ...RU_LAT, г: 'h', ґ: 'g', є: 'ye', и: 'y', і: 'i', ї: 'yi' };
+const LAT = { ru: RU_LAT, uk: UK_LAT };   // courses that show a transliteration
 const translit = (s, map) => String(s).replace(/[Ѐ-ӿ]/g, ch => {
   const lo = ch.toLowerCase(), m = map[lo];
   if (m === undefined) return ch;
@@ -196,7 +198,7 @@ function show(t, c = C()) {
 function roman(t, r, c = C()) {
   if (!S.settings.roman) return '';
   if (c.id === 'zh') return r ? r.replace(/\|/g, ' ') : (c.tokPin[t] || '');
-  if (c.id === 'ru') return translit(t, RU_LAT);
+  if (LAT[c.id]) return translit(t, LAT[c.id]);
   if (c.id === 'sr') return S.settings.srLatin ? t : translit(t, SR_LAT);
   return '';
 }
@@ -211,7 +213,7 @@ function hinted(s, c = C()) {
   return parts.map((p, i) => {
     let g = gloss(c, p);
     if (zh && s.pins) g = s.pins[i] + (g ? ' · ' + g : '');
-    else if (c.id === 'ru' && S.settings.roman) g = translit(p.replace(PUNCT, ''), RU_LAT) + (g ? ' · ' + g : '');
+    else if (LAT[c.id] && S.settings.roman) g = translit(p.replace(PUNCT, ''), LAT[c.id]) + (g ? ' · ' + g : '');
     return g ? `<span class="tok" tabindex="0" data-g="${esc(g)}">${esc(show(p, c))}</span>` : esc(show(p, c));
   }).join(zh ? '' : ' ');
 }
@@ -327,6 +329,7 @@ const starPts = (cx, cy, r, rot = -90) => Array.from({ length: 10 }, (_, i) => {
   return `${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`;
 }).join(' ');
 const FLAG = {
+  uk: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#FFD700"/><rect width="30" height="10" fill="#0057B7"/></svg>',
   pl: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DC143C"/><rect width="30" height="10" fill="#fff"/></svg>',
   es: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
   fr: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EF4135"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#0055A4"/></svg>',
@@ -600,7 +603,7 @@ function buildLetters(c) {
       // read a whole word
       const others = shuffle(L.filter(y => y !== x)).slice(0, 3);
       const opts = shuffle([x, ...others]);
-      const tr = y => c.id === 'sr' ? translit(y[3], SR_LAT) : translit(y[3], RU_LAT);
+      const tr = y => c.id === 'sr' ? translit(y[3], SR_LAT) : translit(y[3], LAT[c.id]);
       out.push({ k: 'mc', title: 'How do you read this word?', speak: x[3], prompt: `<div class="word-prompt"><span class="tgt big">${esc(x[3])}</span></div>`,
         opts: opts.map(y => ({ html: esc(tr(y)) })), ans: opts.indexOf(x), sol: `${esc(tr(x))} · ${esc(x[4])}` });
     } else {
@@ -682,6 +685,7 @@ function verbTableHtml(c, v) {
     : c.id === 'fr' ? 'The past here is the passé composé: avoir plus the past participle.'
     : c.id === 'es' ? 'The past here is the pretérito, for finished actions. Usted takes the él / ella form, and ustedes takes the ellos / ellas form. Vosotros is used in Spain.'
     : c.id === 'pl' ? 'In the past, the first form is for a man and the second for a woman. In the plural, the first is for a group with at least one man. Pan and pani take the on / ona form.'
+    : c.id === 'uk' ? 'In the past, the ending shows gender: usually -в for a man, -ла for a woman, -ли for more than one person and for polite ви.'
     : c.id === 'ru' ? 'In the past, the ending shows gender: -л for a man, -ла for a woman, -ли for more than one person.'
     : 'In the past, the ending shows gender: -о for a man, -ла for a woman, -ли for more than one person.';
   return `<table class="verb-table"><thead><tr><th><span class="sr-only">Listen</span></th><th>Present</th><th>Past</th></tr></thead><tbody>${rows}</tbody></table><p class="muted small">${esc(show(note, c))}</p>`;
@@ -695,11 +699,15 @@ function mkConj(c, v, i, typed) {
   const opts = shuffle([form, ...pick([...new Set(v[2].filter(f => f !== form))], 3)]);
   return { k: 'mc', title: 'Choose the right form', prompt, opts: opts.map(o => ({ html: esc(show(o, c)) })), ans: opts.indexOf(form), sol, speakAfter: say };
 }
+const TYPES_PAST = ['es', 'pl', 'uk'];   // courses whose verb practice also types past forms
 function mkPast(c, v, typed) {
   const g = Math.random() * 3 | 0, i = g === 2 ? 5 : 2;
   let pron, right, wrong;
-  if (c.id === 'es' || c.id === 'pl') {
-    if (c.id === 'es') {
+  if (TYPES_PAST.includes(c.id)) {
+    if (c.id === 'uk') {
+      pron = ['він', 'вона', 'вони'][g]; right = v[3][g];
+      wrong = v[3].filter(f => f !== right);
+    } else if (c.id === 'es') {
       const k = Math.random() * 6 | 0;
       pron = c.gram.pron[k]; right = v[3][k];
       wrong = shuffle([...v[3], v[2][k]].filter(f => f !== right));
@@ -732,7 +740,7 @@ function buildConj(c, vi) {
   if (!vs.length) return null;
   return Array.from({ length: 10 }, (_, k) => {
     const v = vi != null ? vs[vi] : rnd(vs);
-    return k % 3 === 2 ? mkPast(c, v, (c.id === 'es' || c.id === 'pl') && k > 2) : mkConj(c, v, Math.random() * 6 | 0, k % 3 === 1);
+    return k % 3 === 2 ? mkPast(c, v, TYPES_PAST.includes(c.id) && k > 2) : mkConj(c, v, Math.random() * 6 | 0, k % 3 === 1);
   });
 }
 // ---- writing in the target language
@@ -754,6 +762,11 @@ function looseT(c, t) {
   if (c.id === 'es') { const u = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
   // so are ja, ty, my and wy in Polish
   if (c.id === 'pl') { const u = t.replace(/(^| )(ja|ty|my|wy)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
+  // я, ти, ми and ви can go too, and small Ukrainian words change shape with their neighbours: у/в, і/й, з/із/зі, вчора/учора, йти/іти
+  if (c.id === 'uk') {
+    t = t.replace(/(^| )(?:із|зі)(?= )/g, '$1з').replace(/(^| )в(?= |[бвгґджзйклмнпрстфхцчшщ])/g, '$1у').replace(/(^| )й(?= |[дтш])/g, '$1і');
+    const u = t.replace(/(^| )(я|ти|ми|ви)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u;
+  }
   return t;
 }
 function checkTarget(c, text, answers, item, strict) {
@@ -780,7 +793,12 @@ function checkTarget(c, text, answers, item, strict) {
     const lat = A.map(a => bare(translit(a, RU_LAT)));
     if (lat.some(a => a === bare(t) || nearT(a, bare(t)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
-  if (strict && (c.id === 'es' || c.id === 'pl')) return { ok: false };   // verb forms need their accents here: esta is not está, pije is not piję
+  if (c.id === 'uk' && !/[а-яіїєґ]/.test(t)) {
+    const plain = s => bare(s).replace(/[ʹ']/g, '').replace(/y/g, 'i').replace(/ii/g, 'i');
+    const raw = plain(t).replace(/(^| )(?:iz|zi)(?= )/g, '$1z').replace(/(^| )v(?= |[bcdfghjklmnpqrstvwxz])/g, '$1u'), me = raw.replace(/(^| )(ia|ti|mi|vi)(?= )/g, '$1').replace(/\s+/g, ' ').trim() || raw;   // spellings vary: Kyiv, yisty, ia or ya
+    if (me && A.some(a => { const w = plain(translit(a, UK_LAT)); return w === me || (!strict && nearT(w, me)); })) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+  }
+  if (strict && TYPES_PAST.includes(c.id)) return { ok: false };   // verb forms need their exact letters here: esta is not está, pije is not piję, їм is not ім
   if (A.some(a => bare(a) === bare(t))) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[0], c) };
   const k = strict ? -1 : A.findIndex(a => nearT(bare(a), bare(t)));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
@@ -792,15 +810,16 @@ const KEYS = {
   fr: 'é è ê à â ç ù û î ï ô ë œ'.split(' '),
   es: 'á é í ó ú ü ñ ¿ ¡'.split(' '),
   pl: 'ą ć ę ł ń ó ś ź ż'.split(' '),
+  uk: "а б в г ґ д е є ж з и і ї й к л м н о п р с т у ф х ц ч ш щ ь ю я '".split(' '),
 };
 function writeKeys(c) {
-  const k = c.id === 'ru' ? KEYS.ru : c.id === 'fr' ? KEYS.fr : c.id === 'es' ? KEYS.es : c.id === 'pl' ? KEYS.pl : c.id === 'sr' ? (S.settings.srLatin ? KEYS.srL : KEYS.srC) : null;
+  const k = c.id === 'ru' ? KEYS.ru : c.id === 'fr' ? KEYS.fr : c.id === 'es' ? KEYS.es : c.id === 'pl' ? KEYS.pl : c.id === 'uk' ? KEYS.uk : c.id === 'sr' ? (S.settings.srLatin ? KEYS.srL : KEYS.srC) : null;
   if (!k) return '<p class="muted small center">Type Chinese characters, or pinyin with or without tone marks.</p>';
   return `<div class="keys" role="group" aria-label="Special letters">${k.map(x => `<button class="key" data-key="${x}" lang="${c.id}">${x}</button>`).join('')}</div>${c.id === 'sr' ? '<p class="muted small center">Cyrillic or Latin both count.</p>' : ''}`;
 }
 // ---- speaking
 const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-const REC_LANG = { sr: 'sr-RS', ru: 'ru-RU', zh: 'zh-CN', fr: 'fr-FR', es: 'es-MX', pl: 'pl-PL' };
+const REC_LANG = { sr: 'sr-RS', ru: 'ru-RU', zh: 'zh-CN', fr: 'fr-FR', es: 'es-MX', pl: 'pl-PL', uk: 'uk-UA' };
 const mkSpeak = (c, s) => ({ k: 'speak', title: 'Say this out loud', item: s, speak: s.t, prompt: `${sentPrompt(c, s)}<p class="muted center">${esc(s.e)}</p>`, sol: solHtml(c, s) });
 let recog = null, mediaRec = null, recStream = null;
 function stopMic() {
@@ -1545,7 +1564,7 @@ function viewWelcome() {
   return `<div class="welcome">
     <div class="wel-hero">
       <div class="logo big">${I.fish}<span>OpenLingo</span></div>
-      <h1>Learn Serbian, Russian, Chinese, French, Spanish or Polish, a few minutes a day.</h1>
+      <h1>Learn Serbian, Russian, Chinese, French, Spanish, Polish or Ukrainian, a few minutes a day.</h1>
       <p>Sixty units per course, from greetings to poetry, covering the CEFR A1, A2, B1, B2, C1 and C2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, handwriting, flashcards and spaced review. Free and open, with no account: your progress stays on this computer.</p>
       <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
     </div>
@@ -1622,8 +1641,8 @@ function viewLetters() {
       <div class="tips card">${{ es: ES_RULES, pl: PL_RULES }[c.id] || FR_RULES}</div></div>`;
   }
   const lat = c.id === 'sr';
-  return `<div class="page"><header class="page-h"><div><h1>${lat ? 'Serbian Cyrillic' : 'The Russian alphabet'}</h1><p class="muted">${lat ? 'Thirty letters, one sound each. Tap a letter to hear its example word.' : 'Thirty-three letters. Tap a letter to hear its example word.'}</p></div><button class="btn primary" data-letters-quiz>Practice letters</button></header>${voiceNote}
-    <div class="letters">${c.letters.map(x => `<button class="letter" data-say="${esc(x[3])}"><b>${x[0]}<em>${x[0].toLowerCase()}</em></b><span>${esc(x[1])}</span><small>${esc(x[2])}</small><small class="ex">${esc(x[3])}${lat ? ` · ${esc(translit(x[3], SR_LAT))}` : ''} · ${esc(x[4])}</small></button>`).join('')}</div></div>`;
+  return `<div class="page"><header class="page-h"><div><h1>${lat ? 'Serbian Cyrillic' : `The ${esc(c.name)} alphabet`}</h1><p class="muted">${lat ? 'Thirty letters, one sound each. Tap a letter to hear its example word.' : 'Thirty-three letters. Tap a letter to hear its example word.'}</p></div><button class="btn primary" data-letters-quiz>Practice letters</button></header>${voiceNote}
+    <div class="letters">${c.letters.map(x => `<button class="letter" data-say="${esc(x[3])}"><b>${x[0]}<em>${x[0].toLowerCase()}</em></b><span>${esc(x[1])}</span><small>${esc(x[2])}</small><small class="ex">${esc(x[3])}${lat ? ` · ${esc(translit(x[3], SR_LAT))}` : ''} · ${esc(x[4])}</small></button>`).join('')}</div>${c.id === 'uk' ? `<div class="tips card letter-tips">${UK_RULES}</div>` : ''}</div>`;
 }
 
 const FR_RULES = `
@@ -1647,6 +1666,14 @@ const PL_RULES = `
   <h3>ą and ę change</h3><p>Before <b>b</b> and <b>p</b> they sound like “om” and “em” (<b>ząb</b>), before <b>t, d, c</b> and <b>k</b> like “on” and “en” (<b>ręka, pieniądze</b>). At the end of a word <b>ę</b> is simply “e”: <b>proszę</b>.</p>
   <h3>Consonants lose their voice</h3><p>At the end of a word <b>b, d, g, w, z, ż, rz</b> sound like <b>p, t, k, f, s, sz, sz</b>: <b>chleb</b> “hlep”, <b>lekarz</b> “lekash”. After <b>p, t, k, ch</b>, <b>rz</b> also sounds like <b>sz</b>: <b>przepraszam</b>.</p>
   <h3>Every vowel counts</h3><p>Vowels stay short and clear, even when unstressed. <b>i</b> before another vowel only softens the consonant: <b>nie</b> is one syllable.</p>`;
+const UK_RULES = `
+  <h3>What you see is what you say</h3><p>Every vowel keeps its full sound, even when unstressed: <b>молоко</b> is “moloko”, with three clear o's.</p>
+  <h3>Г and Ґ</h3><p><b>Г</b> is a breathy, voiced “h”, as in <b>гарно</b>. The hard “g” is the rare letter <b>Ґ</b>: <b>ґудзик, ґанок</b>.</p>
+  <h3>И, І and Ї</h3><p><b>И</b> is close to the i in “bit”, <b>І</b> is “ee”, and <b>Ї</b> is always “yee”: <b>дим</b> (smoke), <b>дім</b> (house), <b>їм</b> (I eat).</p>
+  <h3>В after a vowel</h3><p>At the end of a syllable <b>В</b> sounds like the w in “cow”, never like f: <b>любов, був, Львів</b>.</p>
+  <h3>The soft sign and the apostrophe</h3><p><b>Ь</b> softens the consonant before it: <b>день, сіль</b>. The apostrophe does the opposite and keeps the consonant hard before a clear “y”: <b>п'ять, м'ясо, ім'я</b>.</p>
+  <h3>Endings stay voiced</h3><p>Consonants keep their voice at the end of a word: <b>дуб</b> ends in b and <b>ніж</b> in zh.</p>
+  <h3>Stress</h3><p>Stress can fall on any syllable, is not written, and may move between forms: <b>рука́</b>, <b>ру́ки</b>. Listen and copy.</p>`;
 const SOURCES = {
   all: [
     ['Council of Europe: CEFR descriptors (A1 can-do statements)', 'https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search'],
@@ -1675,6 +1702,11 @@ const SOURCES = {
   pl: [
     ['PWN: Słownik języka polskiego (Polish dictionary, to look up any word)', 'https://sjp.pwn.pl/'],
     ['LibreOffice: Polish spelling dictionary (used to spell-check this course)', 'https://github.com/LibreOffice/dictionaries/tree/master/pl_PL'],
+  ],
+  uk: [
+    ['Slovnyk.ua (Ukrainian dictionary, to look up any word)', 'https://slovnyk.ua/'],
+    ['Goroh (Ukrainian word forms and stress)', 'https://goroh.pp.ua/'],
+    ['LibreOffice: Ukrainian spelling dictionary (used to spell-check this course)', 'https://github.com/LibreOffice/dictionaries/tree/master/uk_UA'],
   ],
   es: [
     ['Instituto Cervantes: Plan curricular (Spanish A1 to C2)', 'https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/'],
@@ -1820,7 +1852,7 @@ function viewSettings() {
     </section>
     <section class="set-group"><h2>Writing</h2>
       ${sw('set-srlatin', st.srLatin, 'Serbian in Latin script', 'Show Serbian as latinica instead of ћирилица')}
-      ${sw('set-roman', st.roman, 'Show pronunciation help', 'Pinyin for Chinese, transliteration for Russian, the other script for Serbian')}
+      ${sw('set-roman', st.roman, 'Show pronunciation help', 'Pinyin for Chinese, transliteration for Russian and Ukrainian, the other script for Serbian')}
     </section>
     <section class="set-group"><h2>Speaking</h2>
       ${SRec ? sw('set-speechrec', st.speechRec, 'Check my pronunciation automatically', 'Uses your browser’s speech recognition. In Chrome and Edge, your recording is sent to Google or Microsoft to be transcribed; Safari uses Apple. When this is off, you record yourself and compare, and nothing leaves your device.')
@@ -1829,7 +1861,7 @@ function viewSettings() {
     <section class="set-group"><h2>Audio</h2>
       <div class="row-set"><span><b>Speech speed</b></span><select id="set-rate" aria-label="Speech speed">${[[0.7, 'Slow'], [0.9, 'Normal'], [1, 'Fast']].map(([r, n]) => `<option value="${r}" ${st.rate === r ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       ${voiceRows}
-      <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French, Spanish (Mexico), Polish and Serbian or Croatian. Reload OpenLingo afterwards.</p>
+      <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French, Spanish (Mexico), Polish, Ukrainian and Serbian or Croatian. Reload OpenLingo afterwards.</p>
     </section>
     <section class="set-group"><h2>Your data</h2>
       <p class="muted small">Copy your progress to move it to another browser, or paste a copy here to restore it.</p>
@@ -1988,5 +2020,5 @@ setInterval(() => { if (!sess && view === 'learn' && S.course && !$('#sheet')) {
 
 route();
 // test hook (used by the automated checks in tests/)
-window.__OL = { checkTarget, audioPlan, buildGrammar, buildConj, get au() { return au; }, S: () => S, sanitize, normEn, checkEn, wordAccepts, translit, SR_LAT, RU_LAT, COURSES, startSession, get sess() { return sess; }, grade };
+window.__OL = { checkTarget, audioPlan, buildGrammar, buildConj, get au() { return au; }, S: () => S, sanitize, normEn, checkEn, wordAccepts, translit, SR_LAT, RU_LAT, UK_LAT, COURSES, startSession, get sess() { return sess; }, grade };
 }

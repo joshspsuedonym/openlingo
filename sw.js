@@ -1,7 +1,7 @@
 // OpenLingo service worker: keeps the app working offline. Files are served from the cache
 // and refreshed from the network in the background, so an update shows on the next visit.
 // tests/validate.mjs checks that FILES lists every script and stylesheet in index.html.
-const V = 'openlingo-7';
+const V = 'openlingo-8';
 const FILES = [
   './',
   'index.html',
@@ -74,12 +74,23 @@ const FILES = [
   'js/courses/pl-words.js',
   'js/courses/pl-read2.js',
   'js/courses/pl-read3.js',
+  'js/courses/uk.js',
+  'js/courses/uk-a2.js',
+  'js/courses/uk-b1.js',
+  'js/courses/uk-b2.js',
+  'js/courses/uk-c1.js',
+  'js/courses/uk-c2.js',
+  'js/courses/uk-read.js',
+  'js/courses/uk-words.js',
+  'js/courses/uk-read2.js',
+  'js/courses/uk-read3.js',
   'js/grammar.js',
   'js/grammar-ext.js',
   'js/grammar-b2.js',
   'js/grammar-c1.js',
   'js/grammar-es.js',
   'js/grammar-pl.js',
+  'js/grammar-uk.js',
   'js/app.js',
   'fonts/rubik-cyrillic-ext.woff2',
   'fonts/rubik-cyrillic.woff2',

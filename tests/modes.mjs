@@ -84,7 +84,7 @@ async function play(tag, wrongAt = -1) {
   throw new Error(tag + ' never ended');
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl']) {
+for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk']) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
@@ -194,6 +194,18 @@ const checks = await page.evaluate(() => {
     T('pl', 'Mam siostra', ['Mam brata.'], false),
     T('pl', 'pije', ['piję'], false, null, false, true),
     T('pl', 'mogl', ['mógł'], false, null, false, true),
+    T('uk', 'dyakuyu, ya vtomlenyi', ['Дякую, я втомлений.'], true, null, true),
+    T('uk', 'Ya zhyvu v Kyievi', ['Я живу в Києві.'], true, null, true),
+    T('uk', 'Ya lyublyu chai', ['Я люблю каву.'], false),
+    T('uk', 'Kava', ['Кава'], true, null, true),
+    T('uk', 'Я живу в Києві', ['Я живу у Києві.'], true, null, false),
+    T('uk', 'Оля і Марко йдуть зі мною', ['Оля й Марко ідуть із мною.'], true, null, false),
+    T('uk', 'Люблю каву', ['Я люблю каву.'], true),
+    T('uk', 'п’ять', ["п'ять"], true, null, false),
+    T('uk', 'Я люблю чай', ['Я люблю каву.'], false),
+    T('uk', 'ім', ['їм'], false, null, false, true),
+    T('uk', 'пишет', ['пише'], false, null, false, true),
+    T('uk', 'йдеш', ['ідеш'], true, null, false, true),
     T('pl', 'ja piję', ['piję'], true, null, false, true),
     T('sr', 'Ja sam student', ['Ја сам студент.'], true),
     T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
@@ -210,13 +222,13 @@ const checks = await page.evaluate(() => {
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 
-// Spanish and Polish verb practice types some past forms, accents required; other courses only choose them
+// Spanish, Polish and Ukrainian verb practice types some past forms, accents required; other courses only choose them
 const past = await page.evaluate(() => {
   const { buildConj, checkTarget, COURSES } = window.__OL, plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const errs = []; let typed = 0, accented = 0;
-  for (const id of ['es', 'pl', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
+  for (const id of ['es', 'pl', 'uk', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
     const c = COURSES[id], q = buildConj(c, null).filter(e => /past tense/.test(e.prompt)), w = q.filter(e => e.k === 'write');
-    if (q.length !== 3 || w.length !== (id === 'es' || id === 'pl' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
+    if (q.length !== 3 || w.length !== (['es', 'pl', 'uk'].includes(id) ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
     for (const e of w) {
       const a = e.answers[0], ok = t => checkTarget(c, t, e.answers, e.item, e.mode === 'conj').ok;
       typed++;
