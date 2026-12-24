@@ -4,12 +4,12 @@
 
 [![Screenshot of openlingo](.github/screenshot.png)](https://joshspsuedonym.github.io/openlingo/)
 
-Free, offline language courses for **Serbian**, **Russian**, **Mandarin Chinese**, **French** and **Spanish**.
+Free, offline language courses for **Serbian**, **Russian**, **Mandarin Chinese**, **French**, **Spanish** and **Polish**.
 
 > [!WARNING]
 > **This project is vibe-coded: the app and all of the course content were written with an AI model (Claude), and mistakes are likely.**
 > No native speaker or teacher has reviewed the sentences, translations, grammar tips or pronunciation notes yet.
-> (The AI did one proofreading pass over all five courses, which caught a few unnatural sentences, but that is no substitute for a native speaker.)
+> (The AI did one proofreading pass over all six courses, which caught a few unnatural sentences, but that is no substitute for a native speaker.)
 > Treat it as practice material, double-check anything important against a textbook or a native speaker,
 > and please [open an issue](../../issues) or a pull request when you spot an error. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -51,7 +51,7 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
 
   Units 51–60 (C2): nuance and irony, academic writing, negotiation and diplomacy, the courtroom, science and knowledge, proverbs and idioms (chengyu in Chinese), everyday slang, poetry and style, memory and legacy, and fine distinctions between near-synonyms and registers.
 - Grammar tips for every unit, in the order the syllabi below introduce it
-  (e.g. cases for Serbian and Russian, measure words and 了/过 for Chinese, passé composé for French, the subjunctive for Spanish)
+  (e.g. cases for Serbian, Russian and Polish, measure words and 了/过 for Chinese, passé composé for French, the subjunctive for Spanish)
 - Stories: a short dialogue per unit, revealed line by line with audio, hover hints and a
   tap-to-translate button, followed by comprehension questions
 - Exercises: new-word cards, multiple choice, matching pairs, word-bank translation both ways,
@@ -60,7 +60,7 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
   (pinyin, Russian transliteration, Serbian Cyrillic/Latin switch)
 - Hearts, XP, daily goal, streak, achievements, weekly chart
 - Spaced-repetition review of words and sentences (Leitner boxes), with a "weakest words" list
-- Alphabet drills (Serbian Cyrillic, Russian), tone training (Chinese), and French and Spanish sound guides
+- Alphabet drills (Serbian Cyrillic, Russian), tone training (Chinese), and French, Spanish and Polish sound guides
   with spelling-pattern and "which word do you hear" drills
 - Mistakes come back at the end of a lesson; typos in longer words are forgiven;
   "My answer should be accepted" remembers your alternative translation
@@ -72,7 +72,7 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
 - **Reading:** 25 texts per language, from A1 (my family, my day, my town) through A2–B1 (letters, a complaint, a concert review)
   and B2 (articles and opinion pieces on remote work, sleep, emigration and cities) to C1 (essays on saying no, the attention
   economy and gentrification) and C2 (a literary short story and an essay on translation), 10–14 sentences each,
-  with hover hints (Serbian, Russian, French, Spanish), pinyin (Chinese), an English toggle per sentence, read-aloud and comprehension questions.
+  with hover hints (Serbian, Russian, French, Spanish, Polish), pinyin (Chinese), an English toggle per sentence, read-aloud and comprehension questions.
   Each text opens once you pass the matching unit's checkpoint.
 - **Listening:** hear a unit dialogue or a reading text with the text hidden, at normal or slow speed, then answer the questions;
   open the text only if you get stuck. Needs a voice for the language on your device.
@@ -80,7 +80,7 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
   the economy, abstract ideas and more), about 800–890 extra words per course on top of the lessons. Each session teaches a few
   new words and reviews known ones; learned words then join Smart review and Flashcards.
 - **Grammar:** 26–27 topics per language (A1–C2) with explanations, tables and fill-in-the-gap drills
-  (about 700 drills in all). The C1 and C2 topics cover literary past tenses, participles, "no matter how"
+  (about 800 drills in all). The C1 and C2 topics cover literary past tenses, participles, "no matter how"
   constructions, register (formal, neutral and slang), written Chinese and four-character idioms, plus verb tables (present and past) and conjugation drills for 14–26
   common verbs per language. Chinese has no conjugation, so it gets particles, measure words and word order instead.
 - **Audio lessons**, in the style of Pimsleur: hands-free, about 8 minutes. You hear an English phrase,
@@ -90,14 +90,14 @@ or computer (Add to Home Screen in Safari, Install in Chrome or Edge).
   (in Chrome and Edge this sends your audio to Google or Microsoft; Safari uses Apple).
 - **Conversations**, in the style of Babbel: take one part in a unit dialogue and choose what to say.
 - **Writing:** dictation and translation typed in the target language, with on-screen keys for
-  Cyrillic letters and French and Spanish accents. Russian typed in Latin letters is accepted with a hint;
+  Cyrillic letters and French, Spanish and Polish accents. Russian typed in Latin letters is accepted with a hint;
   Chinese accepts characters or pinyin, with or without tone marks.
 - **Handwriting** (Serbian, Russian, Chinese): trace a word, then write it from memory, and compare.
   It is self-checked: the app doesn't recognise handwriting or stroke order.
 - **Flashcards:** recall, flip, and rate Again / Good / Easy; ratings feed the same spaced repetition.
 
 Audio uses your system voices. On a Mac: System Settings › Accessibility › Spoken Content ›
-System voice › Manage Voices, and add Russian, Chinese (China mainland), French, Spanish (Mexico) and Serbian or Croatian.
+System voice › Manage Voices, and add Russian, Chinese (China mainland), French, Spanish (Mexico), Polish and Serbian or Croatian.
 
 ## Sources
 The scope and order follow published syllabi; links are also in the app under Settings.
@@ -107,6 +107,7 @@ The scope and order follow published syllabi; links are also in the app under Se
 - Chinese: HSK 3.0 band 1 vocabulary; *Integrated Chinese* Level 1
 - French: DELF A1 (France Éducation International); French pronunciation guides
 - Spanish (Latin American): Instituto Cervantes, *Plan curricular* (A1–C2) as the reference syllabus
+- Polish: CEFR descriptors for the order of topics; every word spell-checked against the LibreOffice Polish dictionary
 
 No native speaker has reviewed the content yet (see the warning at the top). An AI proofreading pass found and fixed a handful of unnatural sentences in December 2026.
 
@@ -124,7 +125,7 @@ Corrections from native speakers are especially welcome.
   (the `-ext` files add lessons 3, units 7–10 and stories; new lessons are appended so saved progress stays valid)
 - `js/app.js`: the app; `css/style.css`: styles; `css/fonts.css` + `fonts/`: the bundled Rubik font
 - `sw.js`: the service worker that caches the app for offline use; `manifest.webmanifest` + `icons/`: install icons and the link preview image
-- `js/grammar.js`: grammar topics, drills and verb tables; `js/grammar-es.js` holds the Spanish ones
+- `js/grammar.js`: grammar topics, drills and verb tables; `js/grammar-es.js` and `js/grammar-pl.js` hold the Spanish and Polish ones
 - `tests/validate.mjs`: checks course and grammar data; `tests/e2e.mjs`: browser playthrough;
   `tests/modes.mjs`: grammar and practice modes
 

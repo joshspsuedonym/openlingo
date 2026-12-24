@@ -84,7 +84,7 @@ async function play(tag, wrongAt = -1) {
   throw new Error(tag + ' never ended');
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr', 'es']) {
+for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl']) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
@@ -188,6 +188,13 @@ const checks = await page.evaluate(() => {
     T('es', 'yo estoy', ['estoy'], true, null, false, true),
     T('es', 'Ella esta en casa', ['Ella está en casa.'], true, null, true),
     T('es', 'hablas', ['habla'], false, null, false, true),
+    T('pl', 'Dziekuje, jestem zmeczony', ['Dziękuję, jestem zmęczony.'], true, null, true),
+    T('pl', 'mały dom', ['Mały dom.'], true),
+    T('pl', 'Ja mam brata', ['Mam brata.'], true),
+    T('pl', 'Mam siostra', ['Mam brata.'], false),
+    T('pl', 'pije', ['piję'], false, null, false, true),
+    T('pl', 'mogl', ['mógł'], false, null, false, true),
+    T('pl', 'ja piję', ['piję'], true, null, false, true),
     T('sr', 'Ja sam student', ['Ја сам студент.'], true),
     T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
     T('sr', 'Живим у Београду', ['Живим у Београду.'], true),
@@ -203,17 +210,18 @@ const checks = await page.evaluate(() => {
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 
-// Spanish verb practice types some past forms, accents required; other courses only choose them
+// Spanish and Polish verb practice types some past forms, accents required; other courses only choose them
 const past = await page.evaluate(() => {
   const { buildConj, checkTarget, COURSES } = window.__OL, plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const errs = []; let typed = 0, accented = 0;
-  for (const id of ['es', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
+  for (const id of ['es', 'pl', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
     const c = COURSES[id], q = buildConj(c, null).filter(e => /past tense/.test(e.prompt)), w = q.filter(e => e.k === 'write');
-    if (q.length !== 3 || w.length !== (id === 'es' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
+    if (q.length !== 3 || w.length !== (id === 'es' || id === 'pl' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
     for (const e of w) {
       const a = e.answers[0], ok = t => checkTarget(c, t, e.answers, e.item, e.mode === 'conj').ok;
       typed++;
-      if (!c.gram.verbs.some(v => v[3].includes(a)) || !ok(a)) errs.push('rejected ' + a);
+      const known = c.gram.verbs.some(v => v[3].includes(a) || (id === 'pl' && v[3][1].replace(/a$/, 'y') === a));
+      if (!known || !ok(a)) errs.push('rejected ' + a);
       if (plain(a) !== a) { accented++; if (ok(plain(a))) errs.push('accepted without accent ' + a); }
     }
   }

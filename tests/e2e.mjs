@@ -97,7 +97,7 @@ async function playSession(mistakeAt = -1, shotPrefix) {
   return txt;
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr', 'es']) {
+for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl']) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
