@@ -95,7 +95,7 @@ C.units.push(
       ['gratuit', 'free (of charge)', 'free'],
       ['progrès', 'progress'],
     ], [
-      ['Je me suis inscrit à une formation en programmation.', 'I signed up for a programming course.', 'I enrolled in a programming course.', 'I signed up for a training course in programming.'],
+      ['Je me suis inscrit à une formation en programmation.', 'I signed up for a programming course.', 'I enrolled in a programming course.', 'I signed up for a training course in programming.', '~Je me suis inscrite à une formation en programmation.'],
       ['Les cours commencent à huit heures du matin.', 'Classes start at eight in the morning.', 'Lessons start at eight in the morning.', 'The classes start at eight in the morning.'],
       ['Le professeur nous donne beaucoup de devoirs.', 'The teacher gives us a lot of homework.', 'The teacher gives us lots of homework.'],
       ['La formation est gratuite pour les étudiants.', 'The course is free for students.', 'The training is free for students.'],
@@ -156,7 +156,7 @@ C.units.push(
     ], [
       ['Je voudrais faire une réclamation.', 'I would like to make a complaint.', 'I want to make a complaint.'],
       ['Pourriez-vous appeler le responsable ?', 'Could you call the manager?', 'Could you call the person in charge?'],
-      ['Je suis très mécontent du service.', 'I am very dissatisfied with the service.', 'I am very unhappy with the service.'],
+      ['Je suis très mécontent du service.', 'I am very dissatisfied with the service.', 'I am very unhappy with the service.', '~Je suis très mécontente du service.'],
       ['La qualité est bien pire qu\'avant.', 'The quality is much worse than before.'],
       ['Le vendeur s\'est excusé et m\'a rendu mon argent.', 'The shop assistant apologised and gave me my money back.', 'The shop assistant apologized and gave me my money back.', 'The salesman apologised and gave me my money back.', 'The seller apologized and gave me my money back.'],
       ['Il se plaint tout le temps de tout.', 'He complains about everything all the time.', 'He is always complaining about everything.'],
@@ -173,7 +173,7 @@ C.units.push(
       ['La livraison prend de trois à cinq jours.', 'Delivery takes three to five days.', 'Delivery takes from three to five days.'],
       ['Ma commande n\'est pas encore arrivée.', 'My order has not arrived yet.', 'My order still has not arrived.'],
       ['Pendant les soldes, il y a des réductions jusqu\'à cinquante pour cent.', 'During the sales there are discounts of up to fifty percent.', 'During the sales there are discounts of up to fifty per cent.', 'During the sales, there are discounts up to fifty percent.'],
-      ['Si tu commandes avant midi, tu seras livré demain.', 'If you order before noon, it will be delivered tomorrow.', 'If you order before noon, you will get it tomorrow.', 'If you order before midday, it will be delivered tomorrow.'],
+      ['Si tu commandes avant midi, tu seras livré demain.', 'If you order before noon, it will be delivered tomorrow.', 'If you order before noon, you will get it tomorrow.', 'If you order before midday, it will be delivered tomorrow.', '~Si tu commandes avant midi, tu seras livrée demain.'],
     ]),
   ], { title: 'La mauvaise veste', lines: [
     ['La cliente', 'Bonjour. J\'ai commandé une veste noire, et j\'ai reçu une veste verte.', 'Hello. I ordered a black jacket, and I received a green one.'],
@@ -201,7 +201,7 @@ C.units.push(
     ], [
       ['Ça te dirait de venir à ma fête samedi ?', 'Would you like to come to my party on Saturday?', 'How about coming to my party on Saturday?'],
       ['Merci pour l\'invitation, je viendrai avec plaisir.', 'Thanks for the invitation, I will come with pleasure.', 'Thank you for the invitation, I will gladly come.', 'Thanks for the invitation, I would love to come.'],
-      ['Désolé, je dois refuser, je ne suis pas libre ce soir-là.', 'Sorry, I have to decline, I am not free that evening.', 'Sorry, I must refuse, I am not free that evening.', 'Sorry, I have to say no, I am not free that night.'],
+      ['Désolé, je dois refuser, je ne suis pas libre ce soir-là.', 'Sorry, I have to decline, I am not free that evening.', 'Sorry, I must refuse, I am not free that evening.', 'Sorry, I have to say no, I am not free that night.', '~Désolée, je dois refuser, je ne suis pas libre ce soir-là.'],
       ['Qu\'est-ce que je lui offre comme cadeau ?', 'What should I give him as a present?', 'What should I give her as a present?', 'What gift should I give him?', 'What gift should I give her?'],
       ['On va fêter son anniversaire au restaurant.', 'We are going to celebrate her birthday at a restaurant.', 'We are going to celebrate his birthday at a restaurant.', 'We are going to celebrate his birthday at the restaurant.', 'We are going to celebrate her birthday at the restaurant.'],
     ]),
@@ -218,7 +218,7 @@ C.units.push(
       ['Je crois que je te dois des excuses.', 'I think I owe you an apology.', 'I believe I owe you an apology.'],
       ['Tu peux me pardonner ?', 'Can you forgive me?', 'Will you forgive me?', 'Could you forgive me?'],
       ['Sans confiance, il n\'y a pas d\'amitié.', 'Without trust there is no friendship.', 'Without trust, there is no friendship.'],
-      ['Il s\'est fâché parce que je suis arrivée en retard.', 'He got angry because I arrived late.', 'He got angry because I was late.'],
+      ['Il s\'est fâché parce que je suis arrivée en retard.', 'He got angry because I arrived late.', 'He got angry because I was late.', "~Il s'est fâché parce que je suis arrivé en retard."],
     ]),
     L('Love', [
       ['tomber amoureux', 'to fall in love'],
@@ -228,7 +228,7 @@ C.units.push(
       ['se séparer', 'to break up', 'to split up', 'to separate'],
       ['rencontrer', 'to meet'],
     ], [
-      ['Nous nous sommes rencontrés à la fac.', 'We met at university.', 'We met at college.', 'We met at uni.'],
+      ['Nous nous sommes rencontrés à la fac.', 'We met at university.', 'We met at college.', 'We met at uni.', '~Nous nous sommes rencontrées à la fac.'],
       ['Elle est tombée amoureuse de lui au premier regard.', 'She fell in love with him at first sight.'],
       ['Ils sont en couple depuis cinq ans.', 'They have been together for five years.', 'They have been a couple for five years.', 'They have been in a relationship for five years.'],
       ['Son copain habite dans une autre ville.', 'Her boyfriend lives in another city.', 'Her boyfriend lives in another town.', 'Her boyfriend lives in a different city.'],
@@ -495,7 +495,7 @@ C.units.push(
       ['tout à coup', 'suddenly', 'all of a sudden'],
     ], [
       ['Je faisais du vélo quand tout à coup, il a commencé à pleuvoir.', 'I was riding my bike when suddenly it started to rain.', 'I was cycling when suddenly it started to rain.', 'I was riding my bike when all of a sudden it started to rain.'],
-      ['Je suis tombé et je me suis blessé à la jambe.', 'I fell and hurt my leg.', 'I fell and injured my leg.'],
+      ['Je suis tombé et je me suis blessé à la jambe.', 'I fell and hurt my leg.', 'I fell and injured my leg.', '~Je suis tombée et je me suis blessée à la jambe.'],
       ['Quelqu\'un a appelé une ambulance.', 'Someone called an ambulance.', 'Somebody called an ambulance.'],
       ['Heureusement, ce n\'était pas grave.', 'Luckily, it was not serious.', 'Fortunately, it was not serious.'],
       ['La police est arrivée dix minutes plus tard.', 'The police arrived ten minutes later.', 'The police came ten minutes later.'],

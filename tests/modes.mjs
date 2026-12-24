@@ -9,6 +9,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
 const SHOTS = path.join(here, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
+const ALL = ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk'];
+const RUN = process.env.COURSE ? process.env.COURSE.split(',') : ALL;       // COURSE=es runs one course
+if (!RUN.every(id => ALL.includes(id))) { console.error('Use COURSE=sr,ru,zh,fr,es,pl,uk'); process.exit(2); }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
@@ -84,7 +87,7 @@ async function play(tag, wrongAt = -1) {
   throw new Error(tag + ' never ended');
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl']) {
+for (const cid of RUN) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
@@ -195,6 +198,18 @@ const checks = await page.evaluate(() => {
     T('pl', 'Mam siostra', ['Mam brata.'], false),
     T('pl', 'pije', ['piję'], false, null, false, true),
     T('pl', 'mogl', ['mógł'], false, null, false, true),
+    T('uk', 'dyakuyu, ya vtomlenyi', ['Дякую, я втомлений.'], true, null, true),
+    T('uk', 'Ya zhyvu v Kyievi', ['Я живу в Києві.'], true, null, true),
+    T('uk', 'Ya lyublyu chai', ['Я люблю каву.'], false),
+    T('uk', 'Kava', ['Кава'], true, null, true),
+    T('uk', 'Я живу в Києві', ['Я живу у Києві.'], true, null, false),
+    T('uk', 'Оля і Марко йдуть зі мною', ['Оля й Марко ідуть із мною.'], true, null, false),
+    T('uk', 'Люблю каву', ['Я люблю каву.'], true),
+    T('uk', 'п’ять', ["п'ять"], true, null, false),
+    T('uk', 'Я люблю чай', ['Я люблю каву.'], false),
+    T('uk', 'ім', ['їм'], false, null, false, true),
+    T('uk', 'пишет', ['пише'], false, null, false, true),
+    T('uk', 'йдеш', ['ідеш'], true, null, false, true),
     T('pl', 'ja piję', ['piję'], true, null, false, true),
     T('sr', 'Ja sam student', ['Ја сам студент.'], true),
     T('sr', 'Zivim u Beogradu', ['Живим у Београду.'], true, null, true),
@@ -205,6 +220,29 @@ const checks = await page.evaluate(() => {
     T('zh', 'wǒ shì xuésheng', ['我|是|学生。'], true, zhItem),
     T('zh', 'wǒ shí xuésheng', ['我|是|学生。'], true, zhItem, true),
     T('zh', 'ni shi xuesheng', ['我|是|学生。'], false, zhItem),
+    // sentences about the speaker accept a man's and a woman's form
+    ...[['sr', 'Болестан сам.', 'Болесна сам'], ['ru', 'Я устала после работы.', 'Я устал после работы'], ['fr', 'Je suis étudiant.', 'Je suis étudiante'], ['es', 'Estoy enfermo.', 'Estoy enferma'], ['uk', 'Я голодний.', 'Я голодна']]
+      .map(([id, s, typed]) => T(id, typed, COURSES[id].sents.filter(x => x.t === s).flatMap(x => [x.t, ...x.also]), true)),
+    // a wrong ending or another real word is a mistake; a slip that makes no word is a typo
+    T('sr', 'Пијем кафа', ['Пијем кафу.'], false),
+    T('sr', 'Живим Београду', ['Живим у Београду.'], false),
+    T('ru', 'Он читает книга каждый день', ['Он читает книгу каждый день.'], false),
+    T('ru', 'Она читает книгу каждый день', ['Он читает книгу каждый день.'], false),
+    T('ru', 'On chitayet knigu', ['Он читает книгу.'], true, null, true),
+    T('fr', 'Je peux un café', ['Je veux un café.'], false),
+    T('fr', 'Je voudrias un café', ['Je voudrais un café.'], false),
+    T('fr', 'Je voudrais un caffé', ['Je voudrais un café.'], true),
+    T('es', 'Quiero uma cervezza', ['Quiero una cerveza.'], false),
+    T('es', 'Quiero una cervezza', ['Quiero una cerveza.'], true),
+    T('es', 'Quiero unacerveza', ['Quiero una cerveza.'], true),
+    T('es', 'Tenga dos hermanos', ['Tengo dos hermanos.'], false),
+    T('uk', 'Я живу у великий квартирі', ['Я живу у великій квартирі.'], false),
+    T('uk', 'Я працюю в офіссі', ['Я працюю в офісі.'], true),
+    T('pl', 'Mam brat', ['Mam brata.'], false),
+    T('pl', 'Dziękuję, jestem zmęczomy', ['Dziękuję, jestem zmęczony.'], true),
+    T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], false),
+    T('zh', '他是我的好朋友', ['她|是|我|的|好|朋友。'], true, { heard: true }),
+    T('zh', '我喜欢喝中国茶', ['我|不|喜欢|喝|中国|茶。'], false),
     T('zh', '你是学生', ['我|是|学生。'], false, zhItem),
   ];
 });
@@ -217,13 +255,13 @@ if (forms.exact.typo || forms.exact.note || forms.plain.fix !== 'Jestem zmęczon
 const bad = checks.filter(c => !c.ok);
 console.log(bad.length ? 'target checks FAILED ' + JSON.stringify(bad) : `target-language checks: all ${checks.length} passed`);
 
-// Spanish and Polish verb practice types some past forms, accents required; other courses only choose them
+// Spanish, Polish and Ukrainian verb practice types some past forms, accents required; other courses only choose them
 const past = await page.evaluate(() => {
   const { buildConj, checkTarget, COURSES } = window.__OL, plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const errs = []; let typed = 0, accented = 0;
-  for (const id of ['es', 'pl', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
+  for (const id of ['es', 'pl', 'uk', 'fr', 'ru', 'sr']) for (let n = 0; n < 60; n++) {
     const c = COURSES[id], q = buildConj(c, null).filter(e => /past tense/.test(e.prompt)), w = q.filter(e => e.k === 'write');
-    if (q.length !== 3 || w.length !== (id === 'es' || id === 'pl' ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
+    if (q.length !== 3 || w.length !== (['es', 'pl', 'uk'].includes(id) ? 2 : 0)) errs.push(`${id}: ${w.length} of ${q.length} past questions typed`);
     for (const e of w) {
       const a = e.answers[0], ok = t => checkTarget(c, t, e.answers, e.item, e.mode === 'conj').ok;
       typed++;
@@ -236,6 +274,34 @@ const past = await page.evaluate(() => {
 });
 if (past.errs.length || !past.accented) throw new Error('typed past forms FAILED ' + JSON.stringify(past));
 console.log(`typed past forms: ${past.typed} passed, ${past.accented} with accents`);
+
+// navigation, dialogs, theme and backups
+{
+  const ok = (cond, what) => { if (!cond) errors.push('app check: ' + what); };
+  const go = async v => { await page.evaluate(h => { location.hash = h; }, v); await page.waitForSelector(`.nav a.on[href="#${v}"]`); };
+  await go('words'); await page.evaluate(() => window.scrollTo(0, 900));
+  await go('practice');
+  ok(await page.evaluate(() => scrollY === 0), 'a new page opens at its top');
+  await page.click('[data-packs]');
+  for (let i = 0; i < 30; i++) await page.keyboard.press('Tab');
+  ok(await page.evaluate(() => document.querySelector('#sheet').contains(document.activeElement)), 'Tab stays in the dialog');
+  await page.keyboard.press('Escape');
+  ok(await page.evaluate(() => !document.querySelector('#sheet') && document.activeElement.hasAttribute('data-packs')), 'closing a dialog gives the focus back');
+  await go('settings');
+  await page.selectOption('#set-theme', 'dark');
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme === 'dark'), 'dark theme');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#data-save')]);
+  const file = path.join(SHOTS, 'backup.json'); await dl.saveAs(file);
+  const xp = await page.evaluate(() => window.__OL.S().xp);
+  await page.evaluate(() => { window.__OL.S().xp = 7; });
+  await page.setInputFiles('#data-file', file);
+  await page.click('#restore-go');
+  ok(await page.evaluate(n => window.__OL.S().xp === n && window.__OL.S().settings.theme === 'dark', xp), 'a backup file restores progress');
+  await page.setInputFiles('#data-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('nope') });
+  await page.waitForFunction(() => /does not look like/.test(document.querySelector('#toast')?.textContent));
+  await page.selectOption('#set-theme', 'auto');
+  ok(await page.evaluate(() => !document.documentElement.hasAttribute('data-theme')), 'automatic theme');
+}
 
 // mobile and dark screens
 await page.setViewportSize({ width: 390, height: 844 });

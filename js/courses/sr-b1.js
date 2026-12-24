@@ -51,7 +51,7 @@ C.units.push(
       ['простран', 'spacious', 'roomy'],
     ], [
       ['Селидба је заказана за суботу.', 'The move is planned for Saturday.', 'The move is scheduled for Saturday.', 'The move is booked for Saturday.'],
-      ['Још нисам спаковао све кутије.', 'I have not packed all the boxes yet.', 'I still have not packed all the boxes.'],
+      ['Још нисам спаковао све кутије.', 'I have not packed all the boxes yet.', 'I still have not packed all the boxes.', '~Још нисам спаковала све кутије.'],
       ['Нови стан је простран, али намештај је стар.', 'The new flat is spacious, but the furniture is old.', 'The new apartment is spacious, but the furniture is old.'],
       ['Комшилук је миран и има много зеленила.', 'The neighbourhood is quiet and has a lot of greenery.', 'The neighborhood is quiet and has a lot of greenery.', 'The neighbourhood is quiet and there is a lot of greenery.', 'The neighborhood is quiet and there is a lot of greenery.'],
       ['Помогли су нам пријатељи који имају комби.', 'Friends who have a van helped us.', 'Our friends who have a van helped us.', 'We were helped by friends who have a van.'],
@@ -81,7 +81,7 @@ C.units.push(
       ['рок', 'deadline (exam period)', 'deadline', 'exam period'],
     ], [
       ['Сутра полажем испит из историје.', 'Tomorrow I am taking a history exam.', 'Tomorrow I have a history exam.', 'I am taking a history exam tomorrow.', 'I have a history exam tomorrow.'],
-      ['Положила сам све испите у јуну.', 'I passed all my exams in June.', 'I passed all the exams in June.'],
+      ['Положила сам све испите у јуну.', 'I passed all my exams in June.', 'I passed all the exams in June.', '~Положио сам све испите у јуну.'],
       ['Ако не учиш, пашћеш.', 'If you do not study, you will fail.'],
       ['Добио је најбољу оцену у групи.', 'He got the best grade in the group.', 'He got the best mark in the group.', 'He got the best grade in the class.'],
       ['Који ти је омиљени предмет?', 'What is your favourite subject?', 'What is your favorite subject?', 'Which is your favourite subject?', 'Which is your favorite subject?'],
@@ -95,7 +95,7 @@ C.units.push(
       ['бесплатан', 'free (of charge)', 'free'],
       ['напредовати', 'to make progress', 'to progress', 'to improve'],
     ], [
-      ['Уписао сам се на обуку за програмере.', 'I enrolled in a training course for programmers.', 'I signed up for a programming course.', 'I enrolled in a course for programmers.'],
+      ['Уписао сам се на обуку за програмере.', 'I enrolled in a training course for programmers.', 'I signed up for a programming course.', 'I enrolled in a course for programmers.', '~Уписала сам се на обуку за програмере.'],
       ['Предавања почињу у осам ујутру.', 'Lectures start at eight in the morning.', 'The lectures start at eight in the morning.', 'Classes start at eight in the morning.'],
       ['Наставник нам даје много домаћих задатака.', 'The teacher gives us a lot of homework.', 'The teacher gives us lots of homework.'],
       ['Обука је бесплатна за студенте.', 'The training is free for students.', 'The course is free for students.'],
@@ -139,7 +139,7 @@ C.units.push(
       ['повраћај новца', 'refund'],
       ['каса', 'checkout (till)', 'checkout', 'till', 'cash desk'],
     ], [
-      ['Желео бих да вратим ове ципеле.', 'I would like to return these shoes.'],
+      ['Желео бих да вратим ове ципеле.', 'I would like to return these shoes.', '~Желела бих да вратим ове ципеле.'],
       ['Величина није добра, могу ли да их заменим?', 'The size is not right, can I exchange them?', 'The size is wrong, can I exchange them?'],
       ['Кутија је стигла оштећена.', 'The box arrived damaged.'],
       ['Имате ли рачун?', 'Do you have the receipt?', 'Have you got the receipt?'],
@@ -156,7 +156,7 @@ C.units.push(
     ], [
       ['Желим да уложим жалбу.', 'I want to make a complaint.', 'I would like to make a complaint.', 'I want to file a complaint.'],
       ['Да ли бисте могли да позовете менаџера?', 'Could you call the manager?', 'Could you please call the manager?'],
-      ['Веома сам незадовољан услугом.', 'I am very dissatisfied with the service.', 'I am very unhappy with the service.'],
+      ['Веома сам незадовољан услугом.', 'I am very dissatisfied with the service.', 'I am very unhappy with the service.', '~Веома сам незадовољна услугом.'],
       ['Квалитет је много гори него раније.', 'The quality is much worse than before.'],
       ['Продавац се извинио и вратио ми новац.', 'The shop assistant apologised and gave me my money back.', 'The shop assistant apologized and gave me my money back.', 'The seller apologised and returned my money.', 'The salesman apologized and gave me my money back.'],
       ['Стално се жали на све.', 'He is always complaining about everything.', 'She is always complaining about everything.', 'He complains about everything all the time.'],
@@ -169,7 +169,7 @@ C.units.push(
       ['распродаја', 'sale (clearance)', 'sale', 'clearance sale'],
       ['посто', 'percent', 'per cent'],
     ], [
-      ['Наручио сам јакну преко интернета.', 'I ordered a jacket online.', 'I ordered a jacket on the internet.', 'I ordered a jacket over the internet.'],
+      ['Наручио сам јакну преко интернета.', 'I ordered a jacket online.', 'I ordered a jacket on the internet.', 'I ordered a jacket over the internet.', '~Наручила сам јакну преко интернета.'],
       ['Достава траје три до пет дана.', 'Delivery takes three to five days.'],
       ['Моја поруџбина још није стигла.', 'My order has not arrived yet.', 'My order still has not arrived.'],
       ['За време распродаје има попуста до педесет посто.', 'During the sale there are discounts of up to fifty percent.', 'During the sale there are discounts of up to fifty per cent.', 'During the sale there are discounts up to fifty percent.'],
@@ -199,7 +199,7 @@ C.units.push(
       ['поклон', 'present', 'gift'],
       ['одбити', 'to refuse', 'to decline', 'to turn down'],
     ], [
-      ['Да ли би волео да дођеш на моју журку у суботу?', 'Would you like to come to my party on Saturday?'],
+      ['Да ли би волео да дођеш на моју журку у суботу?', 'Would you like to come to my party on Saturday?', '~Да ли би волела да дођеш на моју журку у суботу?'],
       ['Хвала на позиву, радо ћу доћи.', 'Thanks for the invitation, I will gladly come.', 'Thank you for the invitation, I will gladly come.', 'Thanks for the invitation, I would love to come.'],
       ['Нажалост, морам да одбијем, имам обавезе.', 'Unfortunately, I have to decline, I have other commitments.', 'Unfortunately, I must decline, I have obligations.', 'Unfortunately, I have to say no, I have commitments.'],
       ['Шта да му купим за поклон?', 'What should I buy him as a present?', 'What should I buy him for a present?', 'What should I get him as a gift?'],
@@ -218,7 +218,7 @@ C.units.push(
       ['Мислим да ти дугујем извињење.', 'I think I owe you an apology.'],
       ['Можеш ли да ми опростиш?', 'Can you forgive me?', 'Will you forgive me?', 'Could you forgive me?'],
       ['Без поверења нема пријатељства.', 'Without trust there is no friendship.'],
-      ['Наљутио се јер сам закаснила.', 'He got angry because I was late.', 'He got angry because I came late.'],
+      ['Наљутио се јер сам закаснила.', 'He got angry because I was late.', 'He got angry because I came late.', '~Наљутио се јер сам закаснио.'],
     ]),
     L('Love', [
       ['заљубити се', 'to fall in love'],
@@ -274,7 +274,7 @@ C.units.push(
     ], [
       ['Управо читам роман једног српског писца.', 'I am currently reading a novel by a Serbian writer.', 'I am reading a novel by a Serbian writer right now.', 'I am currently reading a novel by a Serbian author.'],
       ['Можеш ли да ми препоручиш неку добру књигу?', 'Can you recommend a good book?', 'Can you recommend a good book to me?', 'Could you recommend a good book?', 'Can you recommend me a good book?'],
-      ['Прочитао сам је за два дана, нисам могао да престанем.', 'I read it in two days, I could not stop.'],
+      ['Прочитао сам је за два дана, нисам могао да престанем.', 'I read it in two days, I could not stop.', '~Прочитала сам је за два дана, нисам могла да престанем.'],
       ['Сваке недеље позајмљујем књиге из библиотеке.', 'Every week I borrow books from the library.', 'I borrow books from the library every week.'],
       ['Последње поглавље је најузбудљивије.', 'The last chapter is the most exciting.'],
     ]),
@@ -409,7 +409,7 @@ C.units.push(
       ['Хајде да поделимо рачун.', 'Let us split the bill.', 'Let us share the bill.'],
       ['У Србији се обично оставља бакшиш од десет посто.', 'In Serbia people usually leave a ten percent tip.', 'In Serbia you usually leave a ten percent tip.', 'In Serbia people usually leave a ten per cent tip.'],
       ['Немам ситно, можете ли да ми вратите кусур?', 'I do not have small change, can you give me change?', 'I have no small change, can you give me change?'],
-      ['Заборавио сам новчаник код куће.', 'I left my wallet at home.', 'I forgot my wallet at home.'],
+      ['Заборавио сам новчаник код куће.', 'I left my wallet at home.', 'I forgot my wallet at home.', '~Заборавила сам новчаник код куће.'],
     ]),
   ], { title: 'Ко плаћа?', lines: [
     ['Ђорђе', 'Конобар, рачун, молим вас!', 'Waiter, the bill, please!'],
@@ -438,7 +438,7 @@ C.units.push(
       ['Мој сан је да живим поред мора.', 'My dream is to live by the sea.', 'My dream is to live next to the sea.'],
       ['Надам се да ћу једног дана остварити свој циљ.', 'I hope I will achieve my goal one day.', 'I hope that one day I will achieve my goal.', 'I hope I will reach my goal one day.'],
       ['Која ти је највећа жеља?', 'What is your biggest wish?', 'What is your greatest wish?'],
-      ['Волела бих да научим да свирам гитару.', 'I would like to learn to play the guitar.', 'I would love to learn to play the guitar.', 'I would like to learn how to play the guitar.'],
+      ['Волела бих да научим да свирам гитару.', 'I would like to learn to play the guitar.', 'I would love to learn to play the guitar.', 'I would like to learn how to play the guitar.', '~Волео бих да научим да свирам гитару.'],
       ['Надамо се да ће време бити лепо.', 'We hope the weather will be nice.', 'We hope that the weather will be nice.', 'We hope the weather will be good.'],
     ]),
     L('What would you do?', [
@@ -449,11 +449,11 @@ C.units.push(
       ['свет', 'world'],
       ['заувек', 'forever'],
     ], [
-      ['Шта би урадио да добијеш на лутрији?', 'What would you do if you won the lottery?'],
-      ['Да имам више времена, више бих читао.', 'If I had more time, I would read more.'],
-      ['Дала бих отказ и отпутовала око света.', 'I would quit my job and travel around the world.', 'I would quit and travel around the world.', 'I would resign and travel around the world.'],
-      ['Кад бих могао, живео бих на селу заувек.', 'If I could, I would live in the countryside forever.', 'If I could, I would live in the country forever.'],
-      ['Не бих ништа променио.', 'I would not change anything.', 'I would change nothing.'],
+      ['Шта би урадио да добијеш на лутрији?', 'What would you do if you won the lottery?', '~Шта би урадила да добијеш на лутрији?'],
+      ['Да имам више времена, више бих читао.', 'If I had more time, I would read more.', '~Да имам више времена, више бих читала.'],
+      ['Дала бих отказ и отпутовала око света.', 'I would quit my job and travel around the world.', 'I would quit and travel around the world.', 'I would resign and travel around the world.', '~Дао бих отказ и отпутовао око света.'],
+      ['Кад бих могао, живео бих на селу заувек.', 'If I could, I would live in the countryside forever.', 'If I could, I would live in the country forever.', '~Кад бих могла, живела бих на селу заувек.'],
+      ['Не бих ништа променио.', 'I would not change anything.', 'I would change nothing.', '~Не бих ништа променила.'],
     ]),
     L('The future', [
       ['будућност', 'future'],
@@ -463,7 +463,7 @@ C.units.push(
       ['иностранство', 'abroad (foreign countries)', 'abroad'],
       ['планирати', 'to plan'],
     ], [
-      ['Још нисам одлучио шта ћу да студирам.', 'I have not decided yet what I will study.', 'I still have not decided what I will study.', 'I have not yet decided what to study.', 'I have not decided yet what to study.'],
+      ['Још нисам одлучио шта ћу да студирам.', 'I have not decided yet what I will study.', 'I still have not decided what I will study.', 'I have not yet decided what to study.', 'I have not decided yet what to study.', '~Још нисам одлучила шта ћу да студирам.'],
       ['Многи млади одлазе у иностранство.', 'Many young people go abroad.', 'Many young people move abroad.', 'Many young people are leaving for abroad.'],
       ['Планирамо да за пет година купимо кућу.', 'We are planning to buy a house in five years.', 'We plan to buy a house in five years.', 'We are planning to buy a house within five years.'],
       ['Ова фирма нуди добре могућности за каријеру.', 'This company offers good career opportunities.', 'This firm offers good career opportunities.', 'This company offers good opportunities for a career.'],
@@ -493,8 +493,8 @@ C.units.push(
       ['полиција', 'police'],
       ['одједном', 'suddenly', 'all of a sudden'],
     ], [
-      ['Док сам возио бицикл, одједном је почела киша.', 'While I was riding my bike, it suddenly started to rain.', 'While I was riding my bike, suddenly it started to rain.', 'While I was cycling, it suddenly started to rain.'],
-      ['Пао сам и повредио ногу.', 'I fell and hurt my leg.', 'I fell and injured my leg.', 'I fell and hurt my foot.'],
+      ['Док сам возио бицикл, одједном је почела киша.', 'While I was riding my bike, it suddenly started to rain.', 'While I was riding my bike, suddenly it started to rain.', 'While I was cycling, it suddenly started to rain.', '~Док сам возила бицикл, одједном је почела киша.'],
+      ['Пао сам и повредио ногу.', 'I fell and hurt my leg.', 'I fell and injured my leg.', 'I fell and hurt my foot.', '~Пала сам и повредила ногу.'],
       ['Неко је позвао хитну помоћ.', 'Someone called an ambulance.', 'Somebody called an ambulance.'],
       ['Срећом, ништа није било озбиљно.', 'Luckily, nothing was serious.', 'Fortunately, nothing was serious.'],
       ['Полиција је стигла после десет минута.', 'The police arrived after ten minutes.', 'The police arrived ten minutes later.'],
@@ -507,10 +507,10 @@ C.units.push(
       ['срести', 'to meet (run into)', 'to meet', 'to run into', 'to bump into'],
       ['невероватан', 'incredible', 'unbelievable'],
     ], [
-      ['Нећеш веровати кога сам срео у возу!', 'You will not believe who I met on the train!', 'You will not believe who I ran into on the train!', 'You will not believe whom I met on the train!'],
+      ['Нећеш веровати кога сам срео у возу!', 'You will not believe who I met on the train!', 'You will not believe who I ran into on the train!', 'You will not believe whom I met on the train!', '~Нећеш веровати кога сам срела у возу!'],
       ['Случајно смо се срели после десет година.', 'We met by chance after ten years.', 'We ran into each other by chance after ten years.'],
       ['Пријатељи су ми приредили журку изненађења.', 'My friends threw me a surprise party.', 'My friends organised a surprise party for me.', 'My friends organized a surprise party for me.'],
-      ['Баш си ме изненадио!', 'You really surprised me!'],
+      ['Баш си ме изненадио!', 'You really surprised me!', '~Баш си ме изненадила!'],
       ['То је невероватна прича.', 'That is an incredible story.', 'That is an unbelievable story.', 'It is an incredible story.'],
     ]),
     L('What people said', [
@@ -525,7 +525,7 @@ C.units.push(
       ['Питао ме је где живим.', 'He asked me where I live.', 'He asked me where I lived.'],
       ['Објаснио ми је како да дођем до станице.', 'He explained to me how to get to the station.', 'He explained how to get to the station.'],
       ['Није ми одговорила на поруку.', 'She did not answer my message.', 'She did not reply to my message.', 'She has not answered my message.', 'She has not replied to my message.'],
-      ['Обећао си да нећеш лагати.', 'You promised you would not lie.', 'You promised that you would not lie.', 'You promised not to lie.'],
+      ['Обећао си да нећеш лагати.', 'You promised you would not lie.', 'You promised that you would not lie.', 'You promised not to lie.', '~Обећала си да нећеш лагати.'],
     ]),
   ], { title: 'Чудан дан', lines: [
     ['Ања', 'Како си провео викенд?', 'How was your weekend?'],
@@ -552,7 +552,7 @@ C.units.push(
       ['одмарати се', 'to rest'],
     ], [
       ['Требало би да мање радиш и да се више одмараш.', 'You should work less and rest more.'],
-      ['На твом месту, разговарао бих са шефом.', 'If I were you, I would talk to the boss.', 'If I were you, I would speak to the boss.', 'In your place, I would talk to the boss.'],
+      ['На твом месту, разговарао бих са шефом.', 'If I were you, I would talk to the boss.', 'If I were you, I would speak to the boss.', 'In your place, I would talk to the boss.', '~На твом месту, разговарала бих са шефом.'],
       ['Немој да бринеш, све ће бити у реду.', 'Do not worry, everything will be fine.', 'Do not worry, everything will be all right.', 'Do not worry, everything will be OK.'],
       ['Пробај да спаваш бар осам сати.', 'Try to sleep at least eight hours.', 'Try to get at least eight hours of sleep.'],
       ['Можеш ли да ми даш савет?', 'Can you give me some advice?', 'Can you give me advice?', 'Could you give me some advice?'],

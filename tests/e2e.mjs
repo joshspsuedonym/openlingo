@@ -1,6 +1,7 @@
 // Plays every lesson, story, checkpoint, practice and drill in every course in a real browser.
 // Run: npm install && npx playwright install chromium && npm run e2e
 // Screenshots go to tests/screenshots/. Set CHROME_PATH to use a browser you already have.
+// The full run is slow. To split it, set COURSE=es (or es,fr) and UNITS=1-15; parts can run at the same time.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +10,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
 const SHOTS = path.join(here, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
+const ALL = ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk'];
+const RUN = process.env.COURSE ? process.env.COURSE.split(',') : ALL;
+const [FROM, TO] = (process.env.UNITS || '1-999').split('-').map(Number);
+if (!RUN.every(id => ALL.includes(id)) || !(FROM >= 1 && TO >= FROM)) { console.error('Use COURSE=sr,ru,zh,fr,es,pl,uk and UNITS=first-last'); process.exit(2); }
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
@@ -97,14 +102,26 @@ async function playSession(mistakeAt = -1, shotPrefix) {
   return txt;
 }
 
-for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl']) {
+for (const cid of RUN) {
   await page.evaluate(() => { location.hash = 'learn'; });
   if (await page.$(`.wel-card[data-course="${cid}"]`)) await page.click(`.wel-card[data-course="${cid}"]`);
   else { await page.click('#course-btn'); await page.click(`#menu [data-course="${cid}"]`); }
   await page.waitForSelector('.path');
   if (cid === 'sr') await shot('02-learn');
   const units = await page.evaluate(id => window.__OL.COURSES[id].units.map(U => U.lessons.length), cid);
-  for (let u = 0; u < units.length; u++) {
+  if (FROM > units.length) throw new Error(`${cid} has only ${units.length} units`);
+  if (FROM > 1) {          // starting part way: mark the earlier units as passed
+    await page.evaluate(n => {
+      const c = window.__OL.S().c, id = window.__OL.S().course;
+      const cs = c[id] ||= { les: {}, cp: {}, srs: {}, acc: {}, xp: 0 };
+      for (let u = 0; u < n; u++) { cs.cp[u] = true; window.__OL.COURSES[id].units[u].lessons.forEach((_, l) => { cs.les[`${u}.${l}`] = 1; }); }
+      location.hash = 'profile';
+    }, FROM - 1);
+    await page.waitForSelector('.tiles');
+    await page.evaluate(() => { location.hash = 'learn'; });
+    await page.waitForSelector('.path');
+  }
+  for (let u = FROM - 1; u < Math.min(TO, units.length); u++) {
     for (let l = 0; l < units[u]; l++) {
       await page.click(`[data-node="${u}.${l}"]`);
       if (cid === 'sr' && u === 0 && l === 0) await shot('03-sheet');
@@ -128,6 +145,7 @@ for (const cid of ['sr', 'ru', 'zh', 'fr', 'es', 'pl']) {
   await shot('40-' + cid + '-letters');
   const disabled = await page.$eval('[data-letters-quiz]', b => b.disabled);
   if (!disabled) { await page.click('[data-letters-quiz]'); await playSession(-1); }
+  await page.evaluate(() => { location.hash = 'learn'; });
   const st = await page.evaluate(id => { const S = window.__OL.S(); return { les: Object.keys(S.c[id].les).length, cp: Object.keys(S.c[id].cp).length, story: Object.keys(S.c[id].story || {}).length, xp: S.c[id].xp }; }, cid);
   console.log(cid, JSON.stringify(st));
 }
@@ -162,6 +180,24 @@ const checks = await page.evaluate(() => {
     T('Where is hotel', ['Where is the hotel?'], true),
     T('Tomorow is Saturday', ['Tomorrow is Saturday.'], true),
     T('Tomorrow is Sunday', ['Tomorrow is Saturday.'], false),
+    T('I could go', ['I would go.'], false),          // another real word is a mistake, not a typo
+    T('These are my books', ['Those are my books.'], false),
+    T('I have two apple', ['I have two apples.'], false),
+    T("He's eaten", ['He has eaten.'], true),
+    T("He's tired", ['He is tired.'], true),
+    T("He's tired", ['He was tired.'], false),
+    T("She'd like tea", ['She would like tea.'], true),
+    T("They'll come", ['They will come.'], true),
+    T("Ana's here", ['Ana is here.'], true),
+    T("Ana's book", ["Ana's book."], true),
+    T('I am 21', ['I am twenty-one.'], true),
+    T('It costs 1,000 dinars', ['It costs 1000 dinars.'], true),
+    T('It costs a hundred dinars', ['It costs one hundred dinars.'], true),
+    T('The cat is gray', ['The cat is grey.'], true),
+    T('My favorite color', ['My favourite colour.'], true),
+    T('We met at the cafe', ['We met at the café.'], true),
+    T('Tomorow I go to school', ['Tomorrow I go to the school.'], true),
+    T('the', ['a'], false),
   ];
 });
 const bad = checks.filter(c => !c.ok);

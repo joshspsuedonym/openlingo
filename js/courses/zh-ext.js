@@ -39,7 +39,7 @@ const L3 = [
       ['奶奶', 'nǎinai', 'grandmother', 'grandma'],
     ],
     sents: [
-      ['你|多大？', 'nǐ|duō dà', 'How old are you?'],
+      ['你|多大？', 'nǐ|duō dà', 'How old are you?', 'What is your age?'],
       ['我|二十|岁。', 'wǒ|èrshí|suì', 'I am twenty years old.', 'I am twenty.', 'I am 20.', 'I am 20 years old.'],
       ['我|爷爷|很|老。', 'wǒ|yéye|hěn|lǎo', 'My grandfather is old.', 'My grandpa is old.', 'My grandfather is very old.'],
       ['他|很|帅。', 'tā|hěn|shuài', 'He is handsome.', 'He is very handsome.'],
@@ -127,8 +127,8 @@ const L3 = [
       ['办公室', 'bàngōngshì', 'office'],
     ],
     sents: [
-      ['我|是|医生。', 'wǒ|shì|yīshēng', 'I am a doctor.'],
-      ['她|是|老师。', 'tā|shì|lǎoshī', 'She is a teacher.'],
+      ['我|是|医生。', 'wǒ|shì|yīshēng', 'I am a doctor.', 'I am a physician.'],
+      ['她|是|老师。', 'tā|shì|lǎoshī', 'She is a teacher.', 'She works as a teacher.'],
       ['他|在|办公室|工作。', 'tā|zài|bàngōngshì|gōngzuò', 'He works in an office.', 'He works in the office.'],
       ['我|哥哥|是|工程师。', 'wǒ|gēge|shì|gōngchéngshī', 'My older brother is an engineer.', 'My big brother is an engineer.', 'My elder brother is an engineer.'],
       ['我|在|大学|学习。', 'wǒ|zài|dàxué|xuéxí', 'I study at the university.', 'I study at university.', 'I study at a university.', 'I am studying at university.', 'I am studying at the university.'],
@@ -166,12 +166,12 @@ C.units.push(
           ['颜色', 'yánsè', 'colour', 'color'],
         ],
         sents: [
-          ['这|辆|车|是|红色|的。', 'zhè|liàng|chē|shì|hóngsè|de', 'This car is red.'],
+          ['这|辆|车|是|红色|的。', 'zhè|liàng|chē|shì|hóngsè|de', 'This car is red.', 'This is a red car.'],
           ['我|喜欢|蓝色。', 'wǒ|xǐhuan|lánsè', 'I like blue.', 'I like the color blue.', 'I like the colour blue.', 'I love blue.'],
           ['房子|是|白色|的。', 'fángzi|shì|báisè|de', 'The house is white.'],
           ['天|很|蓝。', 'tiān|hěn|lán', 'The sky is blue.', 'The sky is very blue.'],
           ['你|喜欢|什么|颜色？', 'nǐ|xǐhuan|shénme|yánsè', 'What color do you like?', 'What colour do you like?', 'Which color do you like?', 'What is your favorite color?'],
-          ['他|有|一|只|黑|猫。', 'tā|yǒu|yì|zhī|hēi|māo', 'He has a black cat.'],
+          ['他|有|一|只|黑|猫。', 'tā|yǒu|yì|zhī|hēi|māo', 'He has a black cat.', 'He has got a black cat.'],
         ],
       },
       {
@@ -191,7 +191,7 @@ C.units.push(
           ['这|双|鞋|很|漂亮。', 'zhè|shuāng|xié|hěn|piàoliang', 'These shoes are beautiful.', 'These shoes are pretty.', 'These shoes are very nice.', 'These shoes are nice.', 'This pair of shoes is beautiful.'],
           ['他|穿|黑色|的|大衣。', 'tā|chuān|hēisè|de|dàyī', 'He is wearing a black coat.', 'He wears a black coat.'],
           ['我|要|买|裤子。', 'wǒ|yào|mǎi|kùzi', 'I want to buy trousers.', 'I want to buy pants.', 'I need to buy trousers.', 'I need to buy pants.'],
-          ['我|的|衣服|在|哪儿？', 'wǒ|de|yīfu|zài|nǎr', 'Where are my clothes?'],
+          ['我|的|衣服|在|哪儿？', 'wǒ|de|yīfu|zài|nǎr', 'Where are my clothes?', 'Where is my clothing?'],
         ],
       },
       {
@@ -266,7 +266,7 @@ C.units.push(
           ['我|七|点|起床。', 'wǒ|qī|diǎn|qǐchuáng', 'I get up at seven.', 'I get up at seven o’clock.', 'I wake up at seven.'],
           ['早上|我|喝|咖啡。', 'zǎoshang|wǒ|hē|kāfēi', 'In the morning I drink coffee.', 'I drink coffee in the morning.'],
           ['她|睡|得|很|晚。', 'tā|shuì|de|hěn|wǎn', 'She goes to bed late.', 'She goes to sleep late.'],
-          ['他|每天|工作。', 'tā|měi tiān|gōngzuò', 'He works every day.'],
+          ['他|每天|工作。', 'tā|měi tiān|gōngzuò', 'He works every day.', 'He works each day.'],
           ['我们|常常|在|饭馆|吃饭。', 'wǒmen|chángcháng|zài|fànguǎn|chīfàn', 'We often eat at restaurants.', 'We often eat at the restaurant.', 'We often eat out.', 'We often eat at a restaurant.'],
           ['晚上|我|总是|看|书。', 'wǎnshang|wǒ|zǒngshì|kàn|shū', 'In the evening I always read.', 'I always read in the evening.', 'In the evening I always read books.', 'I always read books in the evening.'],
         ],

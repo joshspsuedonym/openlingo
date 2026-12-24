@@ -153,7 +153,7 @@ C.units.push(
       ["Finalement, ils ont conclu une transaction à l'amiable.", 'In the end they reached an amicable settlement.', 'Finally they settled out of court.'],
       ["Votre proposition peut constituer un bon point de départ.", 'Your proposal can be a good starting point.', 'Your proposal could be a good point of departure.'],
       ["Ce délai n'est pas acceptable pour nous.", 'This deadline is not acceptable to us.', 'That deadline is not acceptable for us.'],
-      ["Nous serions disposés à examiner un autre modèle.", 'We would be willing to examine another model.', 'We would be prepared to look at a different model.'],
+      ["Nous serions disposés à examiner un autre modèle.", 'We would be willing to examine another model.', 'We would be prepared to look at a different model.', '~Nous serions disposées à examiner un autre modèle.'],
       ["Nous n'excluons pas non plus cette possibilité.", 'We do not rule out that possibility either.', 'We do not exclude that possibility either.'],
     ]),
   ], { title: 'Le dernier round', lines: [

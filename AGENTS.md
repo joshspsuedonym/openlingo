@@ -2,7 +2,7 @@
 
 Guide for AI coding agents (and people) changing or forking this repo. Read it before editing.
 
-OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mandarin Chinese, French, Spanish and Polish, from CEFR A1 to C2. Live at https://joshspsuedonym.github.io/openlingo/.
+OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mandarin Chinese, French, Spanish, Polish and Ukrainian, from CEFR A1 to C2. Live at https://joshspsuedonym.github.io/openlingo/.
 
 ## Layout
 
@@ -26,7 +26,7 @@ OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mand
 - Word: `[word, english, ...altEnglish]`. Chinese: `[hanzi, pinyin, english, ...]`.
 - Sentence: `[target, english, ...altEnglish]`. Chinese sentences are pipe-tokenised: `['我|喜欢|茶。', 'wǒ|xǐhuan|chá', 'I like tea.']`.
 - Story: `{ title, lines: [[speaker, line, english], ...], q: [...] }` (Chinese lines add pinyin).
-- Glosses (hover hints): `Object.assign(C.gloss, { word: 'meaning' })`. French tokens with apostrophes stay whole (`l'oubli`). Spanish and Polish glosses are lowercase, without `¿ ¡` or `„ ”`.
+- Glosses (hover hints): `Object.assign(C.gloss, { word: 'meaning' })`. French tokens with apostrophes stay whole (`l'oubli`). Spanish and Polish glosses are lowercase, without `¿ ¡` or `„ ”`. Ukrainian glosses are lowercase and keep the straight apostrophe (`п'ять`).
 
 ## Tests
 
@@ -34,6 +34,7 @@ OpenLingo is a free language-learning web app: Serbian (Cyrillic), Russian, Mand
 node tests/validate.mjs   # always; fast
 node tests/modes.mjs      # after app.js, practice, reading, grammar or pack changes
 node tests/e2e.mjs        # after unit changes; slow
+COURSE=es UNITS=1-20 node tests/e2e.mjs   # one part; run several at once to save time
 ```
 
 ## Rules specific to this repo

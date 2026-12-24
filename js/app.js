@@ -3,7 +3,7 @@
 'use strict';
 
 const COURSES = window.OL_COURSES;
-const ORDER = ['sr', 'ru', 'zh', 'fr', 'es', 'pl'];
+const ORDER = ['sr', 'ru', 'zh', 'fr', 'es', 'pl', 'uk'];
 const DAY = 864e5, HEART_MS = 30 * 60 * 1000, MAXH = 5;
 const INT = [0, 1, 2, 4, 8, 16, 32];           // spaced-repetition intervals in days, per box
 const KEY = 'openlingo.v1';
@@ -22,6 +22,8 @@ const PUNCT = /[.,!?;:«»"“”„…()¿¡，。？！、：；—–]/g;
 // ---------- transliteration
 const SR_LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'đ', е: 'e', ж: 'ž', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj', м: 'm', н: 'n', њ: 'nj', о: 'o', п: 'p', р: 'r', с: 's', т: 't', ћ: 'ć', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'č', џ: 'dž', ш: 'š' };
 const RU_LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: 'ʺ', ы: 'y', ь: 'ʹ', э: 'e', ю: 'yu', я: 'ya' };
+const UK_LAT = { ...RU_LAT, г: 'h', ґ: 'g', є: 'ye', и: 'y', і: 'i', ї: 'yi' };
+const LAT = { ru: RU_LAT, uk: UK_LAT };   // courses that show a transliteration
 const translit = (s, map) => String(s).replace(/[Ѐ-ӿ]/g, ch => {
   const lo = ch.toLowerCase(), m = map[lo];
   if (m === undefined) return ch;
@@ -29,19 +31,61 @@ const translit = (s, map) => String(s).replace(/[Ѐ-ӿ]/g, ch => {
 });
 
 // ---------- English answer checking
-const CONTR = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are', "what's": 'what is', "where's": 'where is', "that's": 'that is', "there's": 'there is', "how's": 'how is', "don't": 'do not', "doesn't": 'does not', "isn't": 'is not', "aren't": 'are not', "can't": 'cannot', "won't": 'will not', "i'd": 'i would', "you'd": 'you would', "we'd": 'we would', "let's": 'let us', "i've": 'i have', "we've": 'we have', "didn't": 'did not', "wasn't": 'was not', "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not', "couldn't": 'could not', "wouldn't": 'would not', "shouldn't": 'should not', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "it'll": 'it will', "they've": 'they have', "you've": 'you have' };
-const NUM = { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
-function normEn(s) {
-  s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  s = s.split(' ').map(w => CONTR[w] || NUM[w] || w).join(' ');
-  return s.replace(/\bcan not\b/g, 'cannot').replace(/\bokay\b/g, 'ok').replace(/\bmum\b/g, 'mom').replace(/'/g, '').replace(/\s+/g, ' ').trim();
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+function numWords(n) {                         // 0–999; larger numbers stay as digits
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[n / 10 | 0] + (n % 10 ? ' ' + ONES[n % 10] : '');
+  return ONES[n / 100 | 0] + ' hundred' + (n % 100 ? ' ' + numWords(n % 100) : '');
 }
+// British and American spellings, and pairs that always mean the same, count as one word.
+const SAME = { mum: 'mom', mums: 'moms', okay: 'ok', tv: 'television', grey: 'gray', cheque: 'check', cheques: 'checks', programme: 'program', programmes: 'programs', licence: 'license', defence: 'defense', offence: 'offense', practise: 'practice', practised: 'practiced', practising: 'practicing', catalogue: 'catalog', jewellery: 'jewelry', tyre: 'tire', tyres: 'tires', pyjamas: 'pajamas', sceptical: 'skeptical', sceptic: 'skeptic', ageing: 'aging', enrol: 'enroll', fulfil: 'fulfill', judgement: 'judgment', learnt: 'learned', burnt: 'burned', dreamt: 'dreamed', spelt: 'spelled', spoilt: 'spoiled', whilst: 'while', towards: 'toward', alright: 'all right', everybody: 'everyone', somebody: 'someone', anybody: 'anyone', nobody: 'no one' };
+function sameWord(w) {
+  return SAME[w] || w
+    .replace(/^(dis|mis|un)?(col|fav|neighb|behavi|hon|lab|hum|rum|harb|flav|endeav)our/, '$1$2or')
+    .replace(/^(centi|kilo|milli)?(cent|theat|met|lit|fib)re(s?)$/, '$1$2er$3')
+    .replace(/^(\w*(?:organ|recogn|real|apolog|critic|memor|emphas|modern|minim|maxim|summar|special|priorit|general|civil|final|util|author|symbol))is(e|ed|es|er|ers|ing|ation|ations)$/, '$1iz$2')
+    .replace(/^(anal|paral)ys(e|ed|es|ing)$/, '$1yz$2')
+    .replace(/^(travel|cancel|model|label|quarrel|signal)l(ed|ing|er|ers)$/, '$1$2');
+}
+// Every plain reading of an English answer: "he's" can be "he is" or "he has", "I'd" can be "I would" or "I had".
+function readings(s) {
+  s = String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`´]/g, "'").replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/%/g, ' percent ')
+    .replace(/[^a-z0-9' ]+/g, ' ').replace(/(^| )'+|'+(?= |$)/g, '$1').replace(/\s+/g, ' ').trim();
+  let out = [''];
+  for (const w of s.split(' ')) {
+    let m, v;
+    if (w === "can't") v = ['cannot'];
+    else if (w === "won't") v = ['will not'];
+    else if (w === "let's") v = ['let us'];
+    else if ((m = /^(\w+)n't$/.exec(w))) v = [m[1] + ' not'];
+    else if ((m = /^(\w+)'(m|re|ve|ll)$/.exec(w))) v = [m[1] + { m: ' am', re: ' are', ve: ' have', ll: ' will' }[m[2]]];
+    else if ((m = /^(\w+)'d$/.exec(w))) v = [m[1] + ' would', m[1] + ' had'];
+    else if ((m = /^(he|she|it|that|there|here|what|where|who|when|how|why|everything|everyone|someone|nothing)'s$/.exec(w))) v = [m[1] + ' is', m[1] + ' has'];
+    else if ((m = /^(\w+)'s$/.exec(w))) v = [m[1] + 's', m[1] + ' is', m[1] + ' has'];
+    else v = [/^\d{1,3}$/.test(w) ? numWords(+w) : sameWord(w.replace(/'/g, ''))];
+    if (out.length * v.length > 64) v = v.slice(0, 1);
+    out = out.flatMap(x => v.map(y => x ? x + ' ' + y : y));
+  }
+  return out.map(x => x.replace(/\bcan not\b/g, 'cannot').replace(/\bper cent\b/g, 'percent').replace(/\ba (hundred|thousand|million)\b/g, 'one $1').replace(/\bhundred and\b/g, 'hundred').replace(/\s+/g, ' ').trim());
+}
+const normEn = s => readings(s)[0];
 function lev(a, b) {
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
   for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[m][n];
+}
+// Every English word the courses use, so that a slip into another real word ("could" for "would") isn't forgiven as a typo.
+let enWords;
+function isEnWord(w) {
+  if (!enWords) {
+    enWords = new Set();
+    const add = t => readings(t).forEach(r => r.split(' ').forEach(x => enWords.add(x)));
+    ORDER.forEach(id => { const c = COURSES[id]; c.sents.forEach(x => [x.e, ...x.a].forEach(add)); c.words.forEach(x => [x.e, ...x.a].forEach(add)); });
+  }
+  return enWords.has(w);
 }
 // Words may differ by one letter only when both are 5+ letters long, so "he"/"she" are never confused.
 function typoMatch(a, b) {
@@ -50,18 +94,22 @@ function typoMatch(a, b) {
   let t = 0;
   for (let i = 0; i < A.length; i++) {
     if (A[i] === B[i]) continue;
-    if (A[i].length < 5 || B[i].length < 5 || lev(A[i], B[i]) > 1) return false;
+    if (A[i].length < 5 || B[i].length < 5 || lev(A[i], B[i]) > 1 || isEnWord(A[i])) return false;
     t++;
   }
   return t > 0;
 }
 const noArt = s => s.replace(/\b(a|an|the)\b/g, ' ').replace(/\s+/g, ' ').trim();
 function checkEn(ans, accepts) {
-  const n = normEn(ans);
-  if (!n) return { ok: false };
-  for (const x of accepts) if (normEn(x) === n) return { ok: true };
-  for (const x of accepts) if (typoMatch(n, normEn(x))) return { ok: true, typo: x };
-  for (const x of accepts) if (noArt(n) === noArt(normEn(x))) return { ok: true, art: x };
+  const N = readings(ans);
+  if (!N[0]) return { ok: false };
+  const all = accepts.map(x => [x, readings(x)]);
+  const find = f => all.find(([, R]) => R.some(r => N.some(n => f(n, r))))?.[0];
+  let x;
+  if (find((n, r) => n === r) !== undefined) return { ok: true };
+  if ((x = find(typoMatch)) !== undefined) return { ok: true, typo: x };
+  if ((x = find((n, r) => noArt(n) !== '' && noArt(n) === noArt(r))) !== undefined) return { ok: true, art: x };
+  if ((x = find((n, r) => typoMatch(noArt(n), noArt(r)))) !== undefined) return { ok: true, typo: x };
   return { ok: false };
 }
 const enToks = e => e.split(/\s+/).map(w => w.replace(/[.,!?;:"“”]/g, '')).filter(Boolean);
@@ -123,7 +171,7 @@ const SR_AUX = ['сам', 'си', 'је', 'смо', 'сте', 'су'];
 // ---------- state
 const DEF = () => ({
   course: null,
-  settings: { sound: true, goal: 20, unlimited: false, srLatin: false, roman: true, autoplay: true, rate: 0.9, speechRec: false },
+  settings: { sound: true, goal: 20, unlimited: false, srLatin: false, roman: true, autoplay: true, rate: 0.9, speechRec: false, theme: 'auto' },
   hearts: MAXH, heartAt: Date.now(), xp: 0, streak: 0, best: 0, last: null, days: {}, ach: {}, noListenUntil: 0, c: {},
 });
 let S;
@@ -145,6 +193,7 @@ function sanitize(o) {
       sound: bool('sound'), unlimited: bool('unlimited'), srLatin: bool('srLatin'), roman: bool('roman'), autoplay: bool('autoplay'), speechRec: bool('speechRec'),
       goal: [10, 20, 30, 50].includes(st.goal) ? st.goal : ds.goal,
       rate: [0.7, 0.9, 1].includes(st.rate) ? st.rate : ds.rate,
+      theme: ['auto', 'light', 'dark'].includes(st.theme) ? st.theme : ds.theme,
     },
     hearts: int(o.hearts, MAXH, 0, MAXH), heartAt: num(o.heartAt, now, 0, now),
     xp: int(o.xp, 0), streak: int(o.streak, 0), best: int(o.best, 0),
@@ -197,7 +246,7 @@ function show(t, c = C()) {
 function roman(t, r, c = C()) {
   if (!S.settings.roman) return '';
   if (c.id === 'zh') return r ? r.replace(/\|/g, ' ') : (c.tokPin[t] || '');
-  if (c.id === 'ru') return translit(t, RU_LAT);
+  if (LAT[c.id]) return translit(t, LAT[c.id]);
   if (c.id === 'sr') return S.settings.srLatin ? t : translit(t, SR_LAT);
   return '';
 }
@@ -212,7 +261,7 @@ function hinted(s, c = C()) {
   return parts.map((p, i) => {
     let g = gloss(c, p);
     if (zh && s.pins) g = s.pins[i] + (g ? ' · ' + g : '');
-    else if (c.id === 'ru' && S.settings.roman) g = translit(p.replace(PUNCT, ''), RU_LAT) + (g ? ' · ' + g : '');
+    else if (LAT[c.id] && S.settings.roman) g = translit(p.replace(PUNCT, ''), LAT[c.id]) + (g ? ' · ' + g : '');
     return g ? `<span class="tok" tabindex="0" data-g="${esc(g)}">${esc(show(p, c))}</span>` : esc(show(p, c));
   }).join(zh ? '' : ' ');
 }
@@ -328,6 +377,7 @@ const starPts = (cx, cy, r, rot = -90) => Array.from({ length: 10 }, (_, i) => {
   return `${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`;
 }).join(' ');
 const FLAG = {
+  uk: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#FFD700"/><rect width="30" height="10" fill="#0057B7"/></svg>',
   pl: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DC143C"/><rect width="30" height="10" fill="#fff"/></svg>',
   es: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
   fr: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EF4135"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#0055A4"/></svg>',
@@ -601,7 +651,7 @@ function buildLetters(c) {
       // read a whole word
       const others = shuffle(L.filter(y => y !== x)).slice(0, 3);
       const opts = shuffle([x, ...others]);
-      const tr = y => c.id === 'sr' ? translit(y[3], SR_LAT) : translit(y[3], RU_LAT);
+      const tr = y => c.id === 'sr' ? translit(y[3], SR_LAT) : translit(y[3], LAT[c.id]);
       out.push({ k: 'mc', title: 'How do you read this word?', speak: x[3], prompt: `<div class="word-prompt"><span class="tgt big">${esc(x[3])}</span></div>`,
         opts: opts.map(y => ({ html: esc(tr(y)) })), ans: opts.indexOf(x), sol: `${esc(tr(x))} · ${esc(x[4])}` });
     } else {
@@ -683,6 +733,7 @@ function verbTableHtml(c, v) {
     : c.id === 'fr' ? 'The past here is the passé composé: avoir plus the past participle.'
     : c.id === 'es' ? 'The past here is the pretérito, for finished actions. Usted takes the él / ella form, and ustedes takes the ellos / ellas form. Vosotros is used in Spain.'
     : c.id === 'pl' ? 'In the past, the first form is for a man and the second for a woman. In the plural, the first is for a group with at least one man. Pan and pani take the on / ona form.'
+    : c.id === 'uk' ? 'In the past, the ending shows gender: usually -в for a man, -ла for a woman, -ли for more than one person and for polite ви.'
     : c.id === 'ru' ? 'In the past, the ending shows gender: -л for a man, -ла for a woman, -ли for more than one person.'
     : 'In the past, the ending shows gender: -о for a man, -ла for a woman, -ли for more than one person.';
   return `<table class="verb-table"><thead><tr><th><span class="sr-only">Listen</span></th><th>Present</th><th>Past</th></tr></thead><tbody>${rows}</tbody></table><p class="muted small">${esc(show(note, c))}</p>`;
@@ -696,11 +747,15 @@ function mkConj(c, v, i, typed) {
   const opts = shuffle([form, ...pick([...new Set(v[2].filter(f => f !== form))], 3)]);
   return { k: 'mc', title: 'Choose the right form', prompt, opts: opts.map(o => ({ html: esc(show(o, c)) })), ans: opts.indexOf(form), sol, speakAfter: say };
 }
+const TYPES_PAST = ['es', 'pl', 'uk'];   // courses whose verb practice also types past forms
 function mkPast(c, v, typed) {
   const g = Math.random() * 3 | 0, i = g === 2 ? 5 : 2;
   let pron, right, wrong;
-  if (c.id === 'es' || c.id === 'pl') {
-    if (c.id === 'es') {
+  if (TYPES_PAST.includes(c.id)) {
+    if (c.id === 'uk') {
+      pron = ['він', 'вона', 'вони'][g]; right = v[3][g];
+      wrong = v[3].filter(f => f !== right);
+    } else if (c.id === 'es') {
       const k = Math.random() * 6 | 0;
       pron = c.gram.pron[k]; right = v[3][k];
       wrong = shuffle([...v[3], v[2][k]].filter(f => f !== right));
@@ -733,7 +788,7 @@ function buildConj(c, vi) {
   if (!vs.length) return null;
   return Array.from({ length: 10 }, (_, k) => {
     const v = vi != null ? vs[vi] : rnd(vs);
-    return k % 3 === 2 ? mkPast(c, v, (c.id === 'es' || c.id === 'pl') && k > 2) : mkConj(c, v, Math.random() * 6 | 0, k % 3 === 1);
+    return k % 3 === 2 ? mkPast(c, v, TYPES_PAST.includes(c.id) && k > 2) : mkConj(c, v, Math.random() * 6 | 0, k % 3 === 1);
   });
 }
 // ---- writing in the target language
@@ -746,7 +801,34 @@ function mkWrite(c, s, mode) {
 }
 const buildWriting = c => metItems(c, 's', 8).slice(0, 8).map((s, i) => mkWrite(c, s, i % 2 ? 'tr' : 'dict'));
 const bare = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/dj/g, 'd').replace(/ł/g, 'l');
-const nearT = (a, b) => lev(a, b) <= (a.length >= 20 ? 2 : a.length >= 6 ? 1 : 0);
+// Every form of the target language that appears in the course. A wrong ending or a different word is a mistake, not a typo.
+const formSets = {};
+function knownForms(c) {
+  if (formSets[c.id]) return formSets[c.id];
+  const set = formSets[c.id] = new Set();
+  const add = t => { const l = looseT(c, t); [l, String(t).toLowerCase()].forEach(v => looseWords(c, v).forEach(w => set.add(w))); };
+  c.words.forEach(w => add(w.t)); c.sents.forEach(x => add(x.t)); Object.keys(c.gloss).forEach(add);
+  c.units.forEach(U => U.story?.lines.forEach(x => add(x[1]))); (c.readings || []).forEach(rd => rd.lines.forEach(x => add(x[0])));
+  c.gram.verbs.forEach(v => [v[0], v[2], v[3], v[4]].flat().forEach(f => f && add(f)));
+  c.gram.topics.forEach(t => t.d.forEach(d => d[1].forEach(add)));
+  return set;
+}
+const looseWords = (c, t) => bare(looseT(c, c.id === 'ru' ? translit(t, RU_LAT) : t)).split(' ').filter(Boolean);
+// The same forms in Latin letters, for Ukrainian typed without a Cyrillic keyboard.
+const latinSets = {};
+const latinForms = (c, plain) => latinSets[c.id] ||= new Set([...knownForms(c)].map(w => plain(translit(w, UK_LAT))));
+// Compares word by word. A slip is one letter in a word of 4+ letters that doesn't make another known form; a missing space is fine too.
+function nearWords(A, B, known) {
+  if (A.length !== B.length) return A.join('') === B.join('');
+  let slips = 0;
+  for (let i = 0; i < A.length; i++) {
+    if (A[i] === B[i]) continue;
+    if (B[i].length < 4 || lev(A[i], B[i]) > 1 || known(A[i])) return false;
+    slips++;
+  }
+  return slips <= 2;
+}
+const nearT = (c, typed, want) => nearWords(looseWords(c, typed), looseWords(c, want), w => knownForms(c).has(w));
 function looseT(c, t) {
   t = String(t).normalize('NFC').replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
   if (c.id === 'ru') t = t.replace(/ё/g, 'е');
@@ -755,6 +837,11 @@ function looseT(c, t) {
   if (c.id === 'es') { const u = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
   // so are ja, ty, my and wy in Polish
   if (c.id === 'pl') { const u = t.replace(/(^| )(ja|ty|my|wy)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
+  // я, ти, ми and ви can go too, and small Ukrainian words change shape with their neighbours: у/в, і/й, з/із/зі, вчора/учора, йти/іти
+  if (c.id === 'uk') {
+    t = t.replace(/(^| )(?:із|зі)(?= )/g, '$1з').replace(/(^| )в(?= |[бвгґджзйклмнпрстфхцчшщ])/g, '$1у').replace(/(^| )й(?= |[дтш])/g, '$1і');
+    const u = t.replace(/(^| )(я|ти|ми|ви)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u;
+  }
   return t;
 }
 function checkTarget(c, text, answers, item, strict) {
@@ -763,7 +850,9 @@ function checkTarget(c, text, answers, item, strict) {
     if (/[㐀-鿿]/.test(text)) {
       const A = answers.map(strip), t = strip(text);
       if (A.includes(t)) return { ok: true };
-      const k = A.findIndex(a => a.length >= 6 && lev(a, t) <= 1);
+      // he, she and it sound the same, so dictation can't tell them apart; otherwise only a small particle may be missing or extra
+      const he = x => x.replace(/[她它]/g, '他'), small = x => x.replace(/[的了儿]/g, '');
+      const k = A.findIndex(a => (item?.heard && he(a) === he(t)) || (a.length >= 6 && lev(a, t) <= 1 && small(a) === small(t)));
       return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
     }
     if (!item?.pins) return { ok: false };
@@ -779,12 +868,17 @@ function checkTarget(c, text, answers, item, strict) {
   if (A.includes(t)) return { ok: true };
   if (c.id === 'ru' && !/[а-я]/.test(t)) {
     const lat = A.map(a => bare(translit(a, RU_LAT)));
-    if (lat.some(a => a === bare(t) || nearT(a, bare(t)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+    if (lat.some(a => a === bare(t)) || A.some(a => nearT(c, t, a))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
-  if (strict && (c.id === 'es' || c.id === 'pl')) return { ok: false };   // verb forms need their accents here: esta is not está, pije is not piję
+  if (c.id === 'uk' && !/[а-яіїєґ]/.test(t)) {
+    const plain = s => bare(s).replace(/[ʹ']/g, '').replace(/y/g, 'i').replace(/ii/g, 'i');
+    const raw = plain(t).replace(/(^| )(?:iz|zi)(?= )/g, '$1z').replace(/(^| )v(?= |[bcdfghjklmnpqrstvwxz])/g, '$1u'), me = raw.replace(/(^| )(ia|ti|mi|vi)(?= )/g, '$1').replace(/\s+/g, ' ').trim() || raw;   // spellings vary: Kyiv, yisty, ia or ya
+    if (me && A.some(a => { const w = plain(translit(a, UK_LAT)); return w === me || (!strict && nearWords(me.split(' '), w.split(' '), x => latinForms(c, plain).has(x))); })) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+  }
+  if (strict && TYPES_PAST.includes(c.id)) return { ok: false };   // verb forms need their exact letters here: esta is not está, pije is not piję, їм is not ім
   const m = A.findIndex(a => bare(a) === bare(t));
   if (m >= 0) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[m], c) };
-  const k = strict ? -1 : A.findIndex(a => nearT(bare(a), bare(t)));   // verb forms must be exact: one letter is the point
+  const k = strict ? -1 : A.findIndex(a => nearT(c, t, a));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
 }
 const KEYS = {
@@ -794,15 +888,16 @@ const KEYS = {
   fr: 'é è ê à â ç ù û î ï ô ë œ'.split(' '),
   es: 'á é í ó ú ü ñ ¿ ¡'.split(' '),
   pl: 'ą ć ę ł ń ó ś ź ż'.split(' '),
+  uk: "а б в г ґ д е є ж з и і ї й к л м н о п р с т у ф х ц ч ш щ ь ю я '".split(' '),
 };
 function writeKeys(c) {
-  const k = c.id === 'ru' ? KEYS.ru : c.id === 'fr' ? KEYS.fr : c.id === 'es' ? KEYS.es : c.id === 'pl' ? KEYS.pl : c.id === 'sr' ? (S.settings.srLatin ? KEYS.srL : KEYS.srC) : null;
+  const k = c.id === 'ru' ? KEYS.ru : c.id === 'fr' ? KEYS.fr : c.id === 'es' ? KEYS.es : c.id === 'pl' ? KEYS.pl : c.id === 'uk' ? KEYS.uk : c.id === 'sr' ? (S.settings.srLatin ? KEYS.srL : KEYS.srC) : null;
   if (!k) return '<p class="muted small center">Type Chinese characters, or pinyin with or without tone marks.</p>';
   return `<div class="keys" role="group" aria-label="Special letters">${k.map(x => `<button class="key" data-key="${x}" lang="${c.id}">${x}</button>`).join('')}</div>${c.id === 'sr' ? '<p class="muted small center">Cyrillic or Latin both count.</p>' : ''}`;
 }
 // ---- speaking
 const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-const REC_LANG = { sr: 'sr-RS', ru: 'ru-RU', zh: 'zh-CN', fr: 'fr-FR', es: 'es-MX', pl: 'pl-PL' };
+const REC_LANG = { sr: 'sr-RS', ru: 'ru-RU', zh: 'zh-CN', fr: 'fr-FR', es: 'es-MX', pl: 'pl-PL', uk: 'uk-UA' };
 const mkSpeak = (c, s) => ({ k: 'speak', title: 'Say this out loud', item: s, speak: s.t, prompt: `${sentPrompt(c, s)}<p class="muted center">${esc(s.e)}</p>`, sol: solHtml(c, s) });
 let recog = null, mediaRec = null, recStream = null;
 function stopMic() {
@@ -1225,7 +1320,7 @@ function grade(e) {
   const c = sess.c;
   if (e.k === 'mc') return { ok: e.sel === e.ans };
   if (e.k === 'type') return checkEn(e.text, e.accepts);
-  if (e.k === 'write') return checkTarget(c, e.text, e.answers, e.item, e.mode === 'conj');
+  if (e.k === 'write') return checkTarget(c, e.text, e.answers, e.mode === 'dict' ? { ...e.item, heard: true } : e.item, e.mode === 'conj');
   if (e.k === 'bank') {
     const got = e.picked.map(i => e.tiles[i].t);
     if (e.mode === 'en') return checkEn(got.join(' '), e.accepts);
@@ -1328,7 +1423,7 @@ function finish() {
   } else if (s.kind === 'practice') {
     xp = 10; headline = 'Practice complete!';
     if (hearts() < MAXH) { S.hearts++; if (S.hearts >= MAXH) S.heartAt = Date.now(); }
-  } else if (s.kind === 'letters') { xp = 5; headline = 'Nice reading!'; }
+  } else if (s.kind === 'letters') { xp = 5; headline = c.id === 'zh' ? 'Tone training complete!' : hasSounds(c) ? 'Sound drill complete!' : 'Alphabet drill complete!'; }
   else if (s.kind === 'story') { (cs.story ||= {})[s.o.u] = true; xp = 15; headline = 'Story complete!'; award('story', newAch); }
   else if (EXTRA[s.kind]) {
     [xp, headline] = EXTRA[s.kind];
@@ -1350,7 +1445,7 @@ function finish() {
     ${streakUp ? `<p class="streak-up">${I.flame}<span>${curStreak()} day streak</span></p>` : ''}
     ${goalHit ? '<p class="goal-hit">Daily goal reached</p>' : ''}
     <div class="stats3">
-      <div><small>Total XP</small><b>${xp}</b></div>
+      <div><small>XP earned</small><b>+${xp}</b></div>
       <div><small>Accuracy</small><b>${acc}%</b></div>
       <div><small>Time</small><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b></div>
     </div>
@@ -1507,7 +1602,7 @@ function onKey(ev) {
     return;
   }
   if (sess && sess.ended && ev.key === 'Enter') { if (ev.target.tagName === 'BUTTON') return; ev.preventDefault(); closeSession(); return; }
-  if (ev.key === 'Escape') { closeSheet(); $('#menu')?.remove(); }
+  if (ev.key === 'Escape') { closeSheet(); if ($('#menu')) { $('#menu').remove(); $('#course-btn')?.focus(); } }
 }
 
 // ================= main views =================
@@ -1516,8 +1611,12 @@ const VIEWS = [
   ['learn', 'Learn', 'path'], ['letters', 'Letters', 'letters'], ['grammar', 'Grammar', 'grammar'], ['practice', 'Practice', 'dumbbell'],
   ['words', 'Words', 'cards'], ['profile', 'Profile', 'user'], ['settings', 'Settings', 'gear'],
 ];
+function applyTheme() {
+  const t = S.settings.theme, r = document.documentElement;
+  if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
+}
 function render() {
-  hearts();
+  hearts(); applyTheme();
   const app = $('#app');
   if (!S.course || !COURSES[S.course]) { app.innerHTML = viewWelcome(); document.documentElement.style.removeProperty('--cc'); return; }
   const c = C();
@@ -1537,9 +1636,9 @@ function render() {
     </header>
     <div class="shell">
       <nav class="nav" aria-label="Main">${VIEWS.map(([id, label, ic]) => (label = id === 'letters' ? lettersLabel(c) : label, `<a href="#${id}" class="${view === id ? 'on' : ''}" ${view === id ? 'aria-current="page"' : ''}>${I[ic]}<span>${label}</span></a>`)).join('')}</nav>
-      <main class="main" id="main">${({ learn: viewLearn, letters: viewLetters, grammar: viewGrammar, practice: viewPractice, words: viewWords, profile: viewProfile, settings: viewSettings })[view]()}</main>
+      <main class="main" id="main" tabindex="-1">${({ learn: viewLearn, letters: viewLetters, grammar: viewGrammar, practice: viewPractice, words: viewWords, profile: viewProfile, settings: viewSettings })[view]()}</main>
     </div>`;
-  if (view === 'learn') { const cur = $('.node.current'); if (cur && !render.scrolled) { cur.scrollIntoView({ block: 'center' }); render.scrolled = true; } }
+  if (view === 'learn') { const cur = $('.node.current'); if (cur && !render.scrolled) { window.scrollTo(0, 0); if (cur.getBoundingClientRect().bottom > innerHeight - 140) cur.scrollIntoView({ block: 'center' }); render.scrolled = true; } }
 }
 
 const lettersLabel = c => c.id === 'zh' ? 'Tones' : hasSounds(c) ? 'Sounds' : 'Letters';
@@ -1547,14 +1646,16 @@ function viewWelcome() {
   return `<div class="welcome">
     <div class="wel-hero">
       <div class="logo big">${I.fish}<span>OpenLingo</span></div>
-      <h1>Learn Serbian, Russian, Chinese, French, Spanish or Polish, a few minutes a day.</h1>
-      <p>Sixty units per course, from greetings to poetry, covering the CEFR A1, A2, B1, B2, C1 and C2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, handwriting, flashcards and spaced review. Free and open, with no account: your progress stays on this computer.</p>
-      <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
+      <h1>Learn Serbian, Russian, Chinese, French, Spanish, Polish or Ukrainian, a few minutes a day.</h1>
+      <p>Free, open and without an account. Pick a language and start.</p>
     </div>
     <h2 class="wel-h">I want to learn</h2>
     <div class="wel-courses">${ORDER.map(id => { const c = COURSES[id]; return `<button class="wel-card" data-course="${id}" style="--cc:${c.color}">${FLAG[id]}<b>${esc(c.name)}</b><span lang="${id}">${esc(c.native)}</span><small>${c.units.length} units · ${c.words.length} words · ${c.sents.length} sentences</small></button>`; }).join('')}</div>
+    <p class="note">This app and its courses were vibe-coded with AI and have not yet been checked by native speakers, so mistakes are likely. Double-check anything important.</p>
     <h2 class="wel-h">Daily goal</h2>
     <div class="goal-pick">${[[10, 'Casual'], [20, 'Regular'], [30, 'Serious'], [50, 'Intense']].map(([g, n]) => `<button class="goal-opt ${S.settings.goal === g ? 'on' : ''}" data-goal="${g}"><b>${n}</b><span>${g} XP a day</span></button>`).join('')}</div>
+    <h2 class="wel-h">What’s inside</h2>
+    <p class="wel-more">Sixty units per course, from greetings to poetry, covering the CEFR A1, A2, B1, B2, C1 and C2 levels. Short lessons, grammar with drills and verb tables, stories, conversations, hands-free audio lessons, speaking, writing, flashcards and spaced review. Your progress stays on this device.</p>
   </div>`;
 }
 
@@ -1624,8 +1725,8 @@ function viewLetters() {
       <div class="tips card">${{ es: ES_RULES, pl: PL_RULES }[c.id] || FR_RULES}</div></div>`;
   }
   const lat = c.id === 'sr';
-  return `<div class="page"><header class="page-h"><div><h1>${lat ? 'Serbian Cyrillic' : 'The Russian alphabet'}</h1><p class="muted">${lat ? 'Thirty letters, one sound each. Tap a letter to hear its example word.' : 'Thirty-three letters. Tap a letter to hear its example word.'}</p></div><button class="btn primary" data-letters-quiz>Practice letters</button></header>${voiceNote}
-    <div class="letters">${c.letters.map(x => `<button class="letter" data-say="${esc(x[3])}"><b>${x[0]}<em>${x[0].toLowerCase()}</em></b><span>${esc(x[1])}</span><small>${esc(x[2])}</small><small class="ex">${esc(x[3])}${lat ? ` · ${esc(translit(x[3], SR_LAT))}` : ''} · ${esc(x[4])}</small></button>`).join('')}</div></div>`;
+  return `<div class="page"><header class="page-h"><div><h1>${lat ? 'Serbian Cyrillic' : `The ${esc(c.name)} alphabet`}</h1><p class="muted">${lat ? 'Thirty letters, one sound each. Tap a letter to hear its example word.' : 'Thirty-three letters. Tap a letter to hear its example word.'}</p></div><button class="btn primary" data-letters-quiz>Practice letters</button></header>${voiceNote}
+    <div class="letters">${c.letters.map(x => `<button class="letter" data-say="${esc(x[3])}"><b>${x[0]}<em>${x[0].toLowerCase()}</em></b><span>${esc(x[1])}</span><small>${esc(x[2])}</small><small class="ex">${esc(x[3])}${lat ? ` · ${esc(translit(x[3], SR_LAT))}` : ''} · ${esc(x[4])}</small></button>`).join('')}</div>${c.id === 'uk' ? `<div class="tips card letter-tips">${UK_RULES}</div>` : ''}</div>`;
 }
 
 const FR_RULES = `
@@ -1649,6 +1750,14 @@ const PL_RULES = `
   <h3>ą and ę change</h3><p>Before <b>b</b> and <b>p</b> they sound like “om” and “em” (<b>ząb</b>), before <b>t, d, c</b> and <b>k</b> like “on” and “en” (<b>ręka, pieniądze</b>). At the end of a word <b>ę</b> is simply “e”: <b>proszę</b>.</p>
   <h3>Consonants lose their voice</h3><p>At the end of a word <b>b, d, g, w, z, ż, rz</b> sound like <b>p, t, k, f, s, sz, sz</b>: <b>chleb</b> “hlep”, <b>lekarz</b> “lekash”. After <b>p, t, k, ch</b>, <b>rz</b> also sounds like <b>sz</b>: <b>przepraszam</b>.</p>
   <h3>Every vowel counts</h3><p>Vowels stay short and clear, even when unstressed. <b>i</b> before another vowel only softens the consonant: <b>nie</b> is one syllable.</p>`;
+const UK_RULES = `
+  <h3>What you see is what you say</h3><p>Every vowel keeps its full sound, even when unstressed: <b>молоко</b> is “moloko”, with three clear o's.</p>
+  <h3>Г and Ґ</h3><p><b>Г</b> is a breathy, voiced “h”, as in <b>гарно</b>. The hard “g” is the rare letter <b>Ґ</b>: <b>ґудзик, ґанок</b>.</p>
+  <h3>И, І and Ї</h3><p><b>И</b> is close to the i in “bit”, <b>І</b> is “ee”, and <b>Ї</b> is always “yee”: <b>дим</b> (smoke), <b>дім</b> (house), <b>їм</b> (I eat).</p>
+  <h3>В after a vowel</h3><p>At the end of a syllable <b>В</b> sounds like the w in “cow”, never like f: <b>любов, був, Львів</b>.</p>
+  <h3>The soft sign and the apostrophe</h3><p><b>Ь</b> softens the consonant before it: <b>день, сіль</b>. The apostrophe does the opposite and keeps the consonant hard before a clear “y”: <b>п'ять, м'ясо, ім'я</b>.</p>
+  <h3>Endings stay voiced</h3><p>Consonants keep their voice at the end of a word: <b>дуб</b> ends in b and <b>ніж</b> in zh.</p>
+  <h3>Stress</h3><p>Stress can fall on any syllable, is not written, and may move between forms: <b>рука́</b>, <b>ру́ки</b>. Listen and copy.</p>`;
 const SOURCES = {
   all: [
     ['Council of Europe: CEFR descriptors (A1 can-do statements)', 'https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search'],
@@ -1677,6 +1786,11 @@ const SOURCES = {
   pl: [
     ['PWN: Słownik języka polskiego (Polish dictionary, to look up any word)', 'https://sjp.pwn.pl/'],
     ['LibreOffice: Polish spelling dictionary (used to spell-check this course)', 'https://github.com/LibreOffice/dictionaries/tree/master/pl_PL'],
+  ],
+  uk: [
+    ['Slovnyk.ua (Ukrainian dictionary, to look up any word)', 'https://slovnyk.ua/'],
+    ['Goroh (Ukrainian word forms and stress)', 'https://goroh.pp.ua/'],
+    ['LibreOffice: Ukrainian spelling dictionary (used to spell-check this course)', 'https://github.com/LibreOffice/dictionaries/tree/master/uk_UA'],
   ],
   es: [
     ['Instituto Cervantes: Plan curricular (Spanish A1 to C2)', 'https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/'],
@@ -1793,17 +1907,17 @@ function viewWords() {
 }
 function viewProfile() {
   const week = Array.from({ length: 7 }, (_, i) => { const d = daysAgo(6 - i); return { l: d.toLocaleDateString(undefined, { weekday: 'short' }), xp: S.days[dayKey(d)] || 0 }; });
-  const max = Math.max(S.settings.goal, ...week.map(d => d.xp));
+  const max = Math.max(S.settings.goal, ...week.map(d => d.xp)) * 1.15;      // headroom, so the goal line stays clear of the numbers
   const totalWords = ORDER.reduce((n, id) => n + learnedWords(COURSES[id]), 0);
-  return `<div class="page"><header class="page-h"><div><h1>Your progress</h1><p class="muted">Everything is saved in this browser on this computer.</p></div></header>
+  return `<div class="page"><header class="page-h"><div><h1>Your progress</h1><p class="muted">Everything is saved in this browser, on this device only.</p></div></header>
     <div class="tiles">
       <div class="tile-stat">${I.flame}<b>${curStreak()}</b><span>Day streak</span></div>
       <div class="tile-stat">${I.star}<b>${S.best}</b><span>Best streak</span></div>
       <div class="tile-stat">${I.bolt}<b>${S.xp}</b><span>Total XP</span></div>
       <div class="tile-stat">${I.cards}<b>${totalWords}</b><span>Words learned</span></div>
     </div>
-    <h2 class="sec-h">This week</h2>
-    <div class="weekchart">${week.map(d => `<div class="wc-col"><span class="wc-v">${d.xp}</span><div class="wc-bar"><i style="height:${d.xp / max * 100}%"></i></div><small>${esc(d.l)}</small></div>`).join('')}<div class="wc-goal" style="bottom:calc(${S.settings.goal / max} * var(--wc-h) + 40px)"><span>Goal ${S.settings.goal}</span></div></div>
+    <h2 class="sec-h">This week <small class="muted">Goal: ${S.settings.goal} XP a day</small></h2>
+    <div class="weekchart">${week.map(d => `<div class="wc-col"><span class="wc-v">${d.xp || ''}</span><div class="wc-bar"><i style="height:${d.xp / max * 100}%"></i></div><small>${esc(d.l)}</small></div>`).join('')}<div class="wc-goal" style="bottom:calc(${S.settings.goal / max} * var(--wc-h) + 40px)"></div></div>
     <h2 class="sec-h">Courses</h2>
     <div class="course-prog">${ORDER.map(id => { const c = COURSES[id], p = Math.round(courseProgress(c) * 100); return `<button class="cp-row" data-course="${id}" style="--cc:${c.color}">${FLAG[id]}<div><b>${esc(c.name)}</b><small>${learnedWords(c)} words · ${S.c[id]?.xp | 0} XP</small></div><div class="meter"><i style="width:${p}%"></i></div><span>${p}%</span></button>`; }).join('')}</div>
     <h2 class="sec-h">Achievements</h2>
@@ -1820,9 +1934,12 @@ function viewSettings() {
       ${sw('set-autoplay', st.autoplay, 'Play audio automatically')}
       ${sw('set-unlimited', st.unlimited, 'Unlimited hearts', 'Mistakes never stop a lesson')}
     </section>
+    <section class="set-group"><h2>Appearance</h2>
+      <div class="row-set"><span><b>Theme</b></span><select id="set-theme" aria-label="Theme">${[['auto', 'Same as device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, n]) => `<option value="${v}" ${st.theme === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    </section>
     <section class="set-group"><h2>Writing</h2>
       ${sw('set-srlatin', st.srLatin, 'Serbian in Latin script', 'Show Serbian as latinica instead of ћирилица')}
-      ${sw('set-roman', st.roman, 'Show pronunciation help', 'Pinyin for Chinese, transliteration for Russian, the other script for Serbian')}
+      ${sw('set-roman', st.roman, 'Show pronunciation help', 'Pinyin for Chinese, transliteration for Russian and Ukrainian, the other script for Serbian')}
     </section>
     <section class="set-group"><h2>Speaking</h2>
       ${SRec ? sw('set-speechrec', st.speechRec, 'Check my pronunciation automatically', 'Uses your browser’s speech recognition. In Chrome and Edge, your recording is sent to Google or Microsoft to be transcribed; Safari uses Apple. When this is off, you record yourself and compare, and nothing leaves your device.')
@@ -1831,10 +1948,12 @@ function viewSettings() {
     <section class="set-group"><h2>Audio</h2>
       <div class="row-set"><span><b>Speech speed</b></span><select id="set-rate" aria-label="Speech speed">${[[0.7, 'Slow'], [0.9, 'Normal'], [1, 'Fast']].map(([r, n]) => `<option value="${r}" ${st.rate === r ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       ${voiceRows}
-      <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French, Spanish (Mexico), Polish and Serbian or Croatian. Reload OpenLingo afterwards.</p>
+      <p class="muted small">Voices come from your system. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices, then add Russian, Chinese (China mainland), French, Spanish (Mexico), Polish, Ukrainian and Serbian or Croatian. Reload OpenLingo afterwards.</p>
     </section>
     <section class="set-group"><h2>Your data</h2>
-      <p class="muted small">Copy your progress to move it to another browser, or paste a copy here to restore it.</p>
+      <p class="muted small">Your progress is only in this browser, so clearing its data erases it. Save a backup now and then, or use one to move to another device.</p>
+      <div class="end-btns left"><button class="btn primary" id="data-save">Save a backup file</button><button class="btn light" id="data-open">Restore from a file</button><input type="file" id="data-file" accept=".json,application/json" aria-label="Backup file" hidden></div>
+      <p class="muted small">You can also copy your progress as text and paste it in the other browser.</p>
       <textarea id="data-box" rows="3" placeholder="Paste a progress copy here" aria-label="Progress data"></textarea>
       <div class="end-btns left"><button class="btn light" id="data-copy">Copy my progress</button><button class="btn light" id="data-load">Restore from box</button><button class="btn ghost danger-text" id="data-reset">Reset all progress</button></div>
     </section>
@@ -1847,12 +1966,30 @@ function viewSettings() {
 }
 
 // ---------- sheets, menus, toasts
-function closeSheet() { $('#sheet')?.remove(); }
+let sheetFrom = null;       // the control that opened the dialog gets the focus back
+function closeSheet() {
+  if (!$('#sheet')) return;
+  $('#sheet').remove();
+  if (sheetFrom?.isConnected) sheetFrom.focus({ preventScroll: true });
+  sheetFrom = null;
+}
+function trapTab(ev) {      // Tab stays inside an open dialog
+  const box = $('#quit-dlg') || $('#sheet');
+  if (ev.key !== 'Tab' || !box) return;
+  const f = $$('button:not(:disabled), a[href], input, select, textarea, summary', box);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], out = !box.contains(document.activeElement);
+  if (ev.shiftKey ? out || document.activeElement === first : out || document.activeElement === last) { ev.preventDefault(); (ev.shiftKey ? last : first).focus(); }
+}
 function sheet(html) {
+  const from = $('#sheet') ? sheetFrom : document.activeElement;
   closeSheet();
+  sheetFrom = from;
   const d = document.createElement('div');
   d.id = 'sheet'; d.className = 'dlg';
-  d.innerHTML = `<div class="dlg-box" role="dialog" aria-modal="true">${html}</div>`;
+  d.innerHTML = `<div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="sheet-t">${html}</div>`;
+  const h = d.querySelector('h3');
+  if (h) h.id = 'sheet-t';
   document.body.appendChild(d);
   setTimeout(() => d.querySelector('.btn.primary, .btn')?.focus(), 30);
 }
@@ -1902,6 +2039,18 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600);
 }
 
+// ---------- backup
+function restore(text) {
+  let o;
+  try { o = JSON.parse(text); } catch (e) { o = null; }
+  if (!o || typeof o !== 'object' || !o.settings || !o.c) return toast('That does not look like an OpenLingo progress copy.');
+  const next = sanitize(o);
+  const go = () => { S = next; save(); closeSheet(); render(); toast('Progress restored.'); };
+  if (!S.xp) return go();
+  sheet(`<h3>Replace your progress?</h3><p class="muted">The backup has ${next.xp} XP and this browser has ${S.xp} XP. Restoring replaces everything saved here.</p><div class="end-btns"><button class="btn primary" id="restore-go">Replace</button><button class="btn ghost" data-close>Cancel</button></div>`);
+  $('#restore-go').onclick = ev => { ev.stopPropagation(); go(); };
+}
+
 // ---------- global events
 document.addEventListener('click', ev => {
   if ($('#sess') && !$('#sess').hidden && $('#sess').contains(ev.target)) return onSessClick(ev);
@@ -1946,12 +2095,14 @@ document.addEventListener('click', ev => {
     (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => toast('Progress copied.'), () => { $('#data-box').select(); toast('Select the text in the box and copy it.'); });
     return;
   }
-  if (t.id === 'data-load') {
-    try {
-      const o = JSON.parse($('#data-box').value);
-      if (!o || typeof o !== 'object' || !o.settings || !o.c) throw new Error('bad');
-      S = sanitize(o); save(); render(); toast('Progress restored.');
-    } catch (e) { toast('That does not look like an OpenLingo progress copy.'); }
+  if (t.id === 'data-load') return restore($('#data-box').value);
+  if (t.id === 'data-open') return $('#data-file').click();
+  if (t.id === 'data-save') {
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+    a.href = url; a.download = `openlingo-${dayKey()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast('Backup file saved.');
     return;
   }
   if (t.id === 'data-reset') {
@@ -1970,6 +2121,8 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target, st = S.settings;
+  if (t.id === 'data-file') { const f = t.files[0]; t.value = ''; if (f) f.text().then(restore, () => toast('That file could not be read.')); return; }
+  if (t.id === 'set-theme') { st.theme = t.value; save(); applyTheme(); return; }
   if (t.id === 'au-showtext') { if (au) { au.showText = t.checked; auUI(); } return; }
   if (t.id === 'verb-sel') { verbSel = +t.value; render(); $('#verb-sel')?.focus(); return; }
   const map = { 'set-sound': 'sound', 'set-autoplay': 'autoplay', 'set-unlimited': 'unlimited', 'set-srlatin': 'srLatin', 'set-roman': 'roman', 'set-speechrec': 'speechRec' };
@@ -1977,18 +2130,20 @@ document.addEventListener('change', ev => {
   if (t.id === 'set-goal') { st.goal = +t.value; save(); render(); }
   if (t.id === 'set-rate') { st.rate = +t.value; save(); speak(C().units[0].lessons[0].words[0].t); }
 });
+document.addEventListener('keydown', trapTab);
 document.addEventListener('keydown', onKey);
 function route() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1), from = view;
   if (VIEWS.some(v => v[0] === h)) view = h;
   closeSheet();
+  if (view !== from) { window.scrollTo(0, 0); render.scrolled = false; }       // a new page starts at its top; Learn opens at your next lesson
   render();
-  $('#main')?.focus?.();
+  if (view !== from) $('#main')?.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', route);
 setInterval(() => { if (!sess && view === 'learn' && S.course && !$('#sheet')) { const before = S.hearts; hearts(); if (S.hearts !== before) render(); } }, 60000);
 
 route();
 // test hook (used by the automated checks in tests/)
-window.__OL = { checkTarget, audioPlan, buildGrammar, buildConj, get au() { return au; }, S: () => S, sanitize, normEn, checkEn, wordAccepts, translit, SR_LAT, RU_LAT, COURSES, startSession, get sess() { return sess; }, grade };
+window.__OL = { checkTarget, audioPlan, buildGrammar, buildConj, get au() { return au; }, S: () => S, sanitize, normEn, checkEn, wordAccepts, translit, SR_LAT, RU_LAT, UK_LAT, COURSES, startSession, get sess() { return sess; }, grade };
 }

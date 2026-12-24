@@ -204,7 +204,7 @@ C.units.push(
       ['изразити', 'to express', 'to show'],
     ], [
       ['Стид је често јачи од страха.', 'Shame is often stronger than fear.', 'Embarrassment is often stronger than fear.'],
-      ['Осећам кривицу што се нисам јавио.', 'I feel guilty that I did not get in touch.', 'I feel guilty for not getting in touch.', 'I feel guilty that I did not call.'],
+      ['Осећам кривицу што се нисам јавио.', 'I feel guilty that I did not get in touch.', 'I feel guilty for not getting in touch.', 'I feel guilty that I did not call.', '~Осећам кривицу што се нисам јавила.'],
       ['Анксиозност је постала честа међу младима.', 'Anxiety has become common among young people.', 'Anxiety has become frequent among the young.'],
       ['Ако потискујеш осећања, она ће се вратити.', 'If you suppress your feelings, they will come back.', 'If you repress your feelings, they will return.'],
       ['Деца морају да науче како да изразе бес.', 'Children have to learn how to express anger.', 'Children must learn how to express anger.', 'Children need to learn how to express their anger.'],
@@ -399,7 +399,7 @@ C.units.push(
       ['пренесено значење', 'figurative meaning', 'figurative sense'],
       ['препричати', 'to retell', 'to recount'],
     ], [
-      ['Добио сам стан у центру: пала ми је секира у мед!', 'I got a flat in the centre: I struck lucky!', 'I got a flat in the centre; I struck lucky!', 'I got a flat in the center: I hit the jackpot!'],
+      ['Добио сам стан у центру: пала ми је секира у мед!', 'I got a flat in the centre: I struck lucky!', 'I got a flat in the centre; I struck lucky!', 'I got a flat in the center: I hit the jackpot!', '~Добила сам стан у центру: пала ми је секира у мед!'],
       ['Када је видео колико посла има, бацио је пешкир.', 'When he saw how much work there was, he threw in the towel.', 'When he saw how much work there was, he gave up.'],
       ['Неке пословице не могу да се преведу дословно.', 'Some proverbs cannot be translated literally.', 'Some sayings cannot be translated word for word.'],
       ['У пренесеном значењу, „тешка глава“ значи главобољу.', 'In the figurative sense, “heavy head” means a headache.', 'Figuratively, “heavy head” means a headache.'],
