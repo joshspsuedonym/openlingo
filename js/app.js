@@ -829,16 +829,30 @@ function nearWords(A, B, known) {
   return slips <= 2;
 }
 const nearT = (c, typed, want) => nearWords(looseWords(c, typed), looseWords(c, want), w => knownForms(c).has(w));
-function looseT(c, t) {
+// Which subject a Spanish verb form goes with, as places in c.gram.pron: soy → 0, leo → 0, come → 2. Empty when the course can't tell.
+let esPersons;
+function esPerson(c, form) {
+  if (!esPersons) {
+    esPersons = {};
+    const add = (f, i) => (esPersons[f] ||= new Set()).add(i);
+    c.gram.verbs.forEach(v => [v[2], v[3]].forEach(forms => forms.forEach(add)));
+    const ends = { ar: ['o', 'as', 'a', 'amos', 'áis', 'an'], er: ['o', 'es', 'e', 'emos', 'éis', 'en'], ir: ['o', 'es', 'e', 'imos', 'ís', 'en'] };
+    [...Object.keys(c.gloss), ...c.words.map(w => w.t.toLowerCase())].forEach(w => {
+      const m = w.match(/^([^ ]{2,})(ar|er|ir)$/);
+      if (m) ends[m[2]].forEach((e, i) => add(m[1] + e, i));
+    });
+  }
+  return esPersons[form] || new Set();
+}
+function looseT(c, t, keepSubject) {
   t = String(t).normalize('NFC').replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
   if (c.id === 'ru') t = t.replace(/ё/g, 'е');
   if (c.id === 'sr') t = translit(t, SR_LAT);
-  // Drop a subject only when the following verb agrees with it.
-  if (c.id === 'es') {
+  // yo, tú, nosotros and usted are optional in Spanish, unless the verb clearly belongs to someone else: tú soy
+  if (c.id === 'es' && !keepSubject) {
     const person = { yo: 0, tú: 1, usted: 2, nosotros: 3, nosotras: 3, ustedes: 5 };
-    t = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes) (?=(?:no )?(?:me |te |se |nos )?([^ ]+))/g,
-      (match, space, subject, verb) => c.gram.verbs.some(v =>
-        v[2][person[subject]] === verb || v[3][person[subject]] === verb) ? space : match);
+    t = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes) (?=(?:no )?(?:(?:me|te|se|nos|lo|la|los|las|le|les) )*([^ ]+))/g,
+      (match, space, subject, verb) => { const p = esPerson(c, verb); return !p.size || p.has(person[subject]) ? space : match; });
   }
   // Polish subjects ja, ty, my and wy are optional
   if (c.id === 'pl') { const u = t.replace(/(^| )(ja|ty|my|wy)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
@@ -849,7 +863,20 @@ function looseT(c, t) {
   }
   return t;
 }
-const sameYi = (a, b) => a.split('ї').length === b.split('ї').length;
+// ї typed as і is a slip (Украіна), unless it makes another word of the course: іду (I walk) is not їду (I ride)
+const yiForms = {};
+function yiWords(c) {
+  if (yiForms.cyr) return yiForms;
+  const set = yiForms.cyr = new Set(), add = t => looseT(c, t).split(' ').forEach(w => set.add(w));
+  c.words.forEach(w => add(w.t)); c.sents.forEach(x => add(x.t)); Object.keys(c.gloss).forEach(add);
+  c.gram.verbs.forEach(v => [v[0], v[2], v[3]].flat().forEach(f => f && add(f)));
+  return yiForms;
+}
+function yiSwap(typed, want, known) {
+  const T = typed.split(' '), W = want.split(' '), flat = w => w.replace(/[їi]/g, 'і');
+  if (T.length !== W.length) return typed.split('ї').length !== want.split('ї').length;
+  return T.some((w, i) => w !== W[i] && flat(w) === flat(W[i]) && known.has(w));
+}
 function checkTarget(c, text, answers, item, strict) {
   if (c.id === 'zh') {
     const strip = t => String(t).replace(/\|/g, '').replace(PUNCT, '').replace(/\s+/g, '');
@@ -865,12 +892,23 @@ function checkTarget(c, text, answers, item, strict) {
     const pz = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/v/g, 'u').replace(/[^a-z]/g, '');
     const want = item.pins.join(' ');
     if (pz(text) !== pz(want)) return { ok: false };
-    // Align both styles at the end of the vowel group: xué and xue2,
-    // shèng and sheng4. Keep the letters so tones cannot shift across syllables.
-    const tones = t => t.toLowerCase().normalize('NFD').replace(/\u0308/g, '').replace(/v/g, 'u')
-      .replace(/([\u0304\u0301\u030c\u0300])([aeiou]*)/g,
-        (_, mark, vowels) => vowels + (1 + '\u0304\u0301\u030c\u0300'.indexOf(mark)))
-      .replace(/(ng|n|r)([1-4])/g, '$2$1').replace(/[^a-z1-46-9]/g, '');
+    // The letters match, so compare the tones vowel group by vowel group: xué and xue2, shèng and sheng4.
+    // The groups come from the answer, because typed pinyin may leave out spaces and apostrophes: nǚér.
+    const groups = [];
+    want.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[aeiou]+|[^aeiou]/g, x => {
+      if (/[aeiou]/.test(x)) { const g = (groups.at(-1) ?? 0) + 1; for (const _ of x) groups.push(g); }
+      else if (/[a-z]/.test(x)) groups.push(groups.at(-1) ?? 0);
+      return x;
+    });
+    const tones = t => {
+      const out = {}; let n = 0, g = 0;
+      for (const ch of t.toLowerCase().normalize('NFD')) {
+        const k = '\u0304\u0301\u030c\u0300'.indexOf(ch);
+        if (/[a-z]/.test(ch)) g = groups[n++];
+        else if (k >= 0 || /[1-46-9]/.test(ch)) out[g] = (out[g] || '') + (k >= 0 ? k + 1 : ch);
+      }
+      return JSON.stringify(out);
+    };
     const toned = /[0-9\u0304\u0301\u030c\u0300]/.test(text.normalize('NFD'));
     if (toned && tones(text) !== tones(want)) return { ok: true, note: 'Check the tones:', fix: want };
     return toned ? { ok: true } : { ok: true, note: 'Correct. With tones it is', fix: want };
@@ -885,11 +923,13 @@ function checkTarget(c, text, answers, item, strict) {
     // Keep word-initial yi (ї) distinct from i (і), even in relaxed spelling.
     const plain = s => bare(s).replace(/(^| )yi/g, '$1ї').replace(/[ʹ']/g, '').replace(/y/g, 'i').replace(/ii/g, 'i');
     const raw = plain(t).replace(/(^| )(?:iz|zi)(?= )/g, '$1z').replace(/(^| )v(?= |[bcdfghjklmnpqrstvwxz])/g, '$1u'), me = raw.replace(/(^| )(ia|ti|mi|vi)(?= )/g, '$1').replace(/\s+/g, ' ').trim() || raw;   // spellings vary: Kyiv, yisty, ia or ya
-    if (me && A.some(a => { const w = plain(translit(a, UK_LAT)); return w === me || (!strict && sameYi(w, me) && nearWords(me.split(' '), w.split(' '), x => latinForms(c, plain).has(x))); })) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+    const known = yiWords(c).lat ||= new Set([...yiWords(c).cyr].map(w => plain(translit(w, UK_LAT)))), noYi = x => x.replace(/ї/g, 'i').split(' ');
+    if (me && A.some(a => { const w = plain(translit(a, UK_LAT)); return w === me || (!strict && !yiSwap(me, w, known) && nearWords(noYi(me), noYi(w), x => latinForms(c, plain).has(x))); })) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
   if (strict && TYPES_PAST.includes(c.id)) return { ok: false };   // verb forms need their exact letters here: esta is not está, pije is not piję, їм is not ім
-  const comparable = a => c.id !== 'uk' || sameYi(a, t);
-  const m = A.findIndex(a => comparable(a) && bare(a) === bare(t));
+  const comparable = a => c.id !== 'uk' || !yiSwap(t, a, yiWords(c).cyr);
+  const whole = x => bare(looseT(c, x, true));   // tú hermano for tu hermano is an accent slip, not a subject
+  const m = A.findIndex((a, i) => comparable(a) && (bare(a) === bare(t) || (c.id === 'es' && whole(answers[i]) === whole(text))));
   if (m >= 0) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[m], c) };
   const k = strict ? -1 : A.findIndex(a => comparable(a) && nearT(c, t, a));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };

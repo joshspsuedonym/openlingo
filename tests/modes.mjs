@@ -187,6 +187,23 @@ const checks = await page.evaluate(() => {
       const r = checkTarget(COURSES.zh, text, [answer], { pins });
       return { text, ok: r.ok && !r.note, r };
     }),
+    // the subject is optional with every verb, not only those in the verb tables
+    T('es', 'Yo leo un libro', ['Leo un libro.'], true),
+    T('es', 'Yo no entiendo', ['No entiendo.'], true),
+    T('es', 'Nosotros cenamos a las ocho', ['Cenamos a las ocho.'], true),
+    T('es', 'No renunciaría a mi trabajo', ['Yo no renunciaría a mi trabajo.'], true),
+    T('es', 'Tú leo un libro', ['Leo un libro.'], false),
+    T('es', 'Tú hermano es alto', ['Tu hermano es alto.'], true, null, true),
+    // ї typed as і is a slip unless it makes another word
+    T('uk', 'Я з Украіни', ['Я з України.'], true, null, true),
+    T('uk', 'Поізд швидкий', ['Поїзд швидкий.'], true, null, true),
+    T('uk', 'Ya im khlib', ['Я їм хліб.'], true, null, true),
+    T('uk', 'Ya idu dodomu', ['Я їду додому.'], false),
+    // pinyin may leave out spaces and apostrophes, with marks or numbers
+    ...[['wǒnǚérhěnxiǎo', true], ['wǒ nǚér hěn xiǎo', true], ['wo3nv3er2hen3xiao3', true], ['wǒnǔerhěnxiǎo', false], ['wǒ nǘěr hěn xiǎo', false]].map(([text, clean]) => {
+      const r = checkTarget(COURSES.zh, text, ['我女儿很小。'], { pins: ['wǒ', "nǚ'ér", 'hěn', 'xiǎo'] });
+      return { text, ok: r.ok && !r.note === clean, r };
+    }),
     T('ru', 'Я студент', ['Я студент.'], true),
     T('ru', 'ya student', ['Я студент.'], true, null, true),
     T('ru', 'Мы живем в Москве', ['Мы живём в Москве.'], true),
