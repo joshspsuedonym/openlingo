@@ -171,6 +171,22 @@ const checks = await page.evaluate(() => {
   const zhItem = { pins: ['wǒ', 'shì', 'xuésheng'] };
   const T = (id, text, ans, exp, item, wantNote, strict) => { const r = checkTarget(COURSES[id], text, ans, item, strict); return { id, text, ok: r.ok === exp && (!wantNote || !!(r.note || r.typo)), r }; };
   return [
+    T('ru', 'chitaem', ['читает'], false, null, false, true),
+    T('ru', 'chitaet', ['читает'], true, null, true, true),
+    T('uk', 'idu', ['їду'], false, null, false, true),
+    T('uk', 'yidu', ['їду'], true, null, true, true),
+    T('uk', 'іду', ['їду'], false),
+    T('uk', 'Я їду додому', ['Я іду додому'], false),
+    T('es', 'Tú soy Ana.', ['Soy Ana.'], false),
+    T('es', 'Yo soy Ana.', ['Soy Ana.'], true),
+    T('es', 'Tú eres Luis.', ['Eres Luis.'], true),
+    T('zh', 'ma3', ['妈'], true, { pins: ['mā'] }, true),
+    T('zh', 'wo3 shi4 xue5sheng2', ['我是学生'], true, zhItem, true),
+    ...[['ma1', '妈', ['mā']], ['wo3 shi4 xue2sheng5', '我是学生', zhItem.pins],
+        ['zhong1guo2', '中国', ['zhōngguó']]].map(([text, answer, pins]) => {
+      const r = checkTarget(COURSES.zh, text, [answer], { pins });
+      return { text, ok: r.ok && !r.note, r };
+    }),
     T('ru', 'Я студент', ['Я студент.'], true),
     T('ru', 'ya student', ['Я студент.'], true, null, true),
     T('ru', 'Мы живем в Москве', ['Мы живём в Москве.'], true),

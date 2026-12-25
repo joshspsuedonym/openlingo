@@ -833,9 +833,14 @@ function looseT(c, t) {
   t = String(t).normalize('NFC').replace(/\|/g, '').toLowerCase().replace(/[’`]/g, "'").replace(PUNCT, ' ').replace(/-/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
   if (c.id === 'ru') t = t.replace(/ё/g, 'е');
   if (c.id === 'sr') t = translit(t, SR_LAT);
-  // yo, tú, nosotros and usted are optional in Spanish: the verb already shows them
-  if (c.id === 'es') { const u = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
-  // so are ja, ty, my and wy in Polish
+  // Drop a subject only when the following verb agrees with it.
+  if (c.id === 'es') {
+    const person = { yo: 0, tú: 1, usted: 2, nosotros: 3, nosotras: 3, ustedes: 5 };
+    t = t.replace(/(^| )(yo|tú|nosotros|nosotras|usted|ustedes) (?=(?:no )?(?:me |te |se |nos )?([^ ]+))/g,
+      (match, space, subject, verb) => c.gram.verbs.some(v =>
+        v[2][person[subject]] === verb || v[3][person[subject]] === verb) ? space : match);
+  }
+  // Polish subjects ja, ty, my and wy are optional
   if (c.id === 'pl') { const u = t.replace(/(^| )(ja|ty|my|wy)(?= )/g, '$1').replace(/\s+/g, ' ').trim(); if (u) t = u; }
   // я, ти, ми and ви can go too, and small Ukrainian words change shape with their neighbours: у/в, і/й, з/із/зі, вчора/учора, йти/іти
   if (c.id === 'uk') {
@@ -844,6 +849,7 @@ function looseT(c, t) {
   }
   return t;
 }
+const sameYi = (a, b) => a.split('ї').length === b.split('ї').length;
 function checkTarget(c, text, answers, item, strict) {
   if (c.id === 'zh') {
     const strip = t => String(t).replace(/\|/g, '').replace(PUNCT, '').replace(/\s+/g, '');
@@ -859,26 +865,33 @@ function checkTarget(c, text, answers, item, strict) {
     const pz = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/v/g, 'u').replace(/[^a-z]/g, '');
     const want = item.pins.join(' ');
     if (pz(text) !== pz(want)) return { ok: false };
-    const toned = /[̄́̌̀]/.test(text.normalize('NFD')) || /[1-4]/.test(text);
-    const marks = t => String(t).toLowerCase().normalize('NFD').replace(/̈/g, '').replace(/[^̄́̌̀]/g, '');
-    if (toned && /[̄́̌̀]/.test(text.normalize('NFD')) && marks(text) !== marks(want)) return { ok: true, note: 'Check the tones:', fix: want };
+    // Align both styles at the end of the vowel group: xué and xue2,
+    // shèng and sheng4. Keep the letters so tones cannot shift across syllables.
+    const tones = t => t.toLowerCase().normalize('NFD').replace(/\u0308/g, '').replace(/v/g, 'u')
+      .replace(/([\u0304\u0301\u030c\u0300])([aeiou]*)/g,
+        (_, mark, vowels) => vowels + (1 + '\u0304\u0301\u030c\u0300'.indexOf(mark)))
+      .replace(/(ng|n|r)([1-4])/g, '$2$1').replace(/[^a-z1-46-9]/g, '');
+    const toned = /[0-9\u0304\u0301\u030c\u0300]/.test(text.normalize('NFD'));
+    if (toned && tones(text) !== tones(want)) return { ok: true, note: 'Check the tones:', fix: want };
     return toned ? { ok: true } : { ok: true, note: 'Correct. With tones it is', fix: want };
   }
   const t = looseT(c, text), A = answers.map(a => looseT(c, a));
   if (A.includes(t)) return { ok: true };
   if (c.id === 'ru' && !/[а-я]/.test(t)) {
     const lat = A.map(a => bare(translit(a, RU_LAT)));
-    if (lat.some(a => a === bare(t)) || A.some(a => nearT(c, t, a))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+    if (lat.some(a => a === bare(t)) || (!strict && A.some(a => nearT(c, t, a)))) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
   if (c.id === 'uk' && !/[а-яіїєґ]/.test(t)) {
-    const plain = s => bare(s).replace(/[ʹ']/g, '').replace(/y/g, 'i').replace(/ii/g, 'i');
+    // Keep word-initial yi (ї) distinct from i (і), even in relaxed spelling.
+    const plain = s => bare(s).replace(/(^| )yi/g, '$1ї').replace(/[ʹ']/g, '').replace(/y/g, 'i').replace(/ii/g, 'i');
     const raw = plain(t).replace(/(^| )(?:iz|zi)(?= )/g, '$1z').replace(/(^| )v(?= |[bcdfghjklmnpqrstvwxz])/g, '$1u'), me = raw.replace(/(^| )(ia|ti|mi|vi)(?= )/g, '$1').replace(/\s+/g, ' ').trim() || raw;   // spellings vary: Kyiv, yisty, ia or ya
-    if (me && A.some(a => { const w = plain(translit(a, UK_LAT)); return w === me || (!strict && nearWords(me.split(' '), w.split(' '), x => latinForms(c, plain).has(x))); })) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
+    if (me && A.some(a => { const w = plain(translit(a, UK_LAT)); return w === me || (!strict && sameYi(w, me) && nearWords(me.split(' '), w.split(' '), x => latinForms(c, plain).has(x))); })) return { ok: true, note: 'Accepted. Next time try the Cyrillic keys below the box:', fix: answers[0] };
   }
   if (strict && TYPES_PAST.includes(c.id)) return { ok: false };   // verb forms need their exact letters here: esta is not está, pije is not piję, їм is not ім
-  const m = A.findIndex(a => bare(a) === bare(t));
+  const comparable = a => c.id !== 'uk' || sameYi(a, t);
+  const m = A.findIndex(a => comparable(a) && bare(a) === bare(t));
   if (m >= 0) return { ok: true, note: hasSounds(c) ? 'Watch the accents:' : 'Watch the letters:', fix: show(answers[m], c) };
-  const k = strict ? -1 : A.findIndex(a => nearT(c, t, a));   // verb forms must be exact: one letter is the point
+  const k = strict ? -1 : A.findIndex(a => comparable(a) && nearT(c, t, a));   // verb forms must be exact: one letter is the point
   return k >= 0 ? { ok: true, typo: show(answers[k], c) } : { ok: false };
 }
 const KEYS = {

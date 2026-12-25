@@ -179,7 +179,7 @@ window.OL_GRAMMAR.uk = {
         ['Сьогодні погода ___, ніж учора.', ['гірша', 'погана', 'найгірша'], 'The weather is worse today than yesterday.'],
       ] },
     { id: 'imperative', t: 'Commands: читай, читайте, ходімо', lv: 'B1',
-      body: `<p>Start from the <b>вони</b> form: <b>читають → читай</b>, <b>пишуть → пиши</b>, <b>роблять → роби</b>. Add <b>-те</b> for <b>ви</b>: <b>читайте, пишіть, робіть</b>.</p>
+      body: `<p>Start from the <b>вони</b> form: <b>читають → читай</b>, <b>пишуть → пиши</b>, <b>роблять → роби</b>. For plural or polite <b>ви</b>, add <b>-те</b> after <b>-й</b> (<b>читай → читайте</b>). Replace final <b>-и</b> with <b>-іть</b> (<b>пиши → пишіть</b>, <b>роби → робіть</b>).</p>
 <p>“Let us” has its own ending: <b>ходімо</b> (let's go), <b>читаймо, зробімо</b>. “Let him” is <b>хай</b> or <b>нехай</b>: <b>Хай увійде.</b></p>
 <p>Negative commands normally use the imperfective: <b>Зачини вікно!</b> but <b>Не зачиняй вікна!</b></p>`,
       d: [
